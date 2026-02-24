@@ -2,6 +2,8 @@ import random
 import datetime
 import ipaddress
 import csv
+import os
+from pathlib import Path
 
 alert_types = [
     "disguised_exe_alert", "file_hash_alert", "domain_name_alert", "email_attachment_alert",    # STAGE 0: INITIAL ACCESS
@@ -167,7 +169,7 @@ def generate_alert():
 
     return alert
 
-# Generate dataset
+# Generate dataset generation
 def generate_dataset(n_random=10):
     data = []
 
@@ -194,5 +196,9 @@ print(f"Data Generation Start at: {0}", datetime.datetime.now())
 size = 10000
 ip_os_map = {}
 alerts = generate_dataset(size)
-write_alerts_to_csv(alerts, f"dataset_generated_{size}.csv")
+
+project_root = Path(__file__).resolve().parents[3]
+file_path = project_root / "src" / "apt" / "dataset" / f"dataset_generated_{size}.csv"
+
+write_alerts_to_csv(alerts, file_path)
 print(f"Data Generation Done at: {0}", datetime.datetime.now())

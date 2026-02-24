@@ -7,4 +7,4 @@ __pycache__/
 dist/
 build/
 *.egg-info/
-src/apt/dataset/dataset_generated_*.csv
+src/apt/dataset/*.csv
