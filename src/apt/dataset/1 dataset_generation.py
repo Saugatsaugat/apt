@@ -1,0 +1,198 @@
+import random
+import datetime
+import ipaddress
+import csv
+
+alert_types = [
+    "disguised_exe_alert", "file_hash_alert", "domain_name_alert", "email_attachment_alert",    # STAGE 0: INITIAL ACCESS
+    "unauth_file_registry_alert", "dll_hijack_alert", "backdoor_alert", "powershell_exe_alert", # STAGE 1: ESTABLISH FOOTHOLD
+    "log_tamper_alert", "obfuscated_call_alert", "lolbins_alert", "process_injection_alert",    # STAGE 2: COVERING TRACKS
+    "brute_force_alert", "credential_dump_alert",                                               # STAGE 3: PRIVILEGE ESCALATION
+    "pass_hash_alert", "wmi_alert", "rdp_alert",                                                # STAGE 4: LATERAL MOVEMENT
+    "large_file_access_alert", "compressed_encrypted_data_alert", "data_stage_alert",           # STAGE 5: DATA COLLECTION AND PREPARATION
+    "smtp_alert", "dns_tunnel_alert", "tor_alert",                                              # STAGE 6: DATA EXFILTRATION
+    "binary_modify_alert"     # powershell_exe_alert, backdoor_alert (Duplicates)              # STAGE 7: PERSISTENCE
+]
+
+tor_server_list = [f"198.51.100.{i}" for i in range(1, 100)]
+
+# outside default unit
+def random_public_ip(exclude_prefixes=[]):
+    while True:
+        ip_int = random.randint(1, (1 << 32) - 1)
+        ip = ipaddress.IPv4Address(ip_int)
+        ip_str = str(ip)
+        if not (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_multicast or ip.is_link_local):
+            if not any(ip_str.startswith(prefix) for prefix in exclude_prefixes):
+                return ip_str
+
+def random_ip(campus=True):
+    if campus:
+        # Default Unit Network: 149.170.0.0/16
+        base = int(ipaddress.IPv4Address("149.170.0.0"))
+        offset = random.randint(1, (254 * 256) - 2)
+        return str(ipaddress.IPv4Address(base + offset))
+    else:
+        return random_public_ip(["149.170.", "198.51.100."])
+
+def random_timestamp():
+    start = datetime.datetime(2025, 8, 1)
+    end = datetime.datetime(2026, 3, 31, 23, 59, 59)
+    return (start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).strftime("%Y-%m-%d %H:%M:%S")
+
+    # return (start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).isoformat()
+    # return int((start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).timestamp())
+
+'''
+Calculate the IP address based on the alert types.
+3 options: i) Outside Science Department ii) Inside Science Department iii) TOR Server List
+'''
+def calculate_dst_ip(alert_type):
+    dst_ip = None
+
+    if alert_type in ["disguised_exe_alert", "file_hash_alert", "domain_name_alert", "email_attachment_alert",
+                      "smtp_alert", "dns_tunnel_alert"]:
+        dst_ip = random_ip(campus=False)
+
+    elif alert_type in ['unauth_file_registry_alert', 'dll_hijack_alert', 'backdoor_alert', 'powershell_exe_alert',
+                        'log_tamper_alert', 'obfuscated_call_alert', 'lolbins_alert',
+                        'process_injection_alert', 'brute_force_alert', 'credential_dump_alert', 'pass_hash_alert',
+                        'wmi_alert', 'rdp_alert', 'large_file_access_alert',
+                        'compressed_encrypted_data_alert', 'data_stage_alert', 'binary_modify_alert']:
+        dst_ip = random_ip(campus=True)
+
+    elif alert_type == "tor_alert":
+        dst_ip = random.choice(tor_server_list)
+
+    return dst_ip
+
+'''
+Calculating the port addresses for alert types.
+'''
+def calculate_dst_port(alert_type):
+    dst_port = 0
+
+    if alert_type in ['disguised_exe_alert', 'file_hash_alert']:
+        dst_port = 80
+    elif alert_type in ['domain_name_alert', 'dns_tunnel_alert']:
+        dst_port = 53
+    elif alert_type in ['email_attachment_alert']:
+        dst_port = random.choice([143, 993, 443])
+    elif alert_type in ['backdoor_alert']:
+        dst_port = random.randint(1025, 65531)
+    elif alert_type in ['powershell_exe_alert', 'tor_alert']:
+        dst_port = random.choice([443, 80])
+    elif alert_type in ['brute_force_alert']:
+        dst_port = random.choice([21, 22])
+    elif alert_type in ['pass_hash_alert']:
+        dst_port = 445
+    elif alert_type in ['wmi_alert']:
+        dst_port = 135
+    elif alert_type in ['rdp_alert']:
+        dst_port = 3389
+    else:
+        dst_port = None
+
+    return dst_port
+
+# Converts IpV4 address to Mac address. example, 192.168.0.1 -> 19:21:68:00:00:01
+def ip_to_mac(prefix: str, ip: str) -> str:
+    digit_string = "".join("{:03d}".format(int(o)) for o in ip.split("."))
+    # print(digit_string)
+    last_24_bytes =  ":".join(digit_string[i:i+2] for i in range(6, 12, 2))
+    return prefix + last_24_bytes
+
+# This method return the equivalent Stage name
+def getStage(alert_type):
+    if alert_type in ["disguised_exe_alert", "file_hash_alert", "domain_name_alert", "email_attachment_alert"]:
+        return 0
+    elif alert_type in ["unauth_file_registry_alert", "dll_hijack_alert", "backdoor_alert", "powershell_exe_alert"]:
+        return 1
+    elif alert_type in ["log_tamper_alert", "obfuscated_call_alert", "lolbins_alert", "process_injection_alert"]:
+        return 2
+    elif alert_type in ["brute_force_alert", "credential_dump_alert"]:
+        return 3
+    elif alert_type in ["pass_hash_alert", "wmi_alert", "rdp_alert"]:
+        return 4
+    elif alert_type in ["large_file_access_alert", "compressed_encrypted_data_alert", "data_stage_alert"]:
+        return 5
+    elif alert_type in ["smtp_alert", "dns_tunnel_alert", "tor_alert"]:
+        return 6
+    elif alert_type in ["binary_modify_alert"]:
+        return 7
+    # elif alert_type in ["nc_alert"]:
+    #     return 8
+
+def get_os(ip):
+    os_exists = ip_os_map.get(ip, False)
+    if os_exists == False:
+        os_exists = random.choice(["windows", "linux", "mac"])
+        ip_os_map[ip] = os_exists
+    return os_exists
+
+def generate_alert():
+    alert_type = random.choice(alert_types)
+    timestamp = random_timestamp()
+    src_ip = random_ip(campus=True)
+    src_port = random.randint(49152, 65535)
+
+    src_os = get_os(src_ip)
+    # print(type(src_ip), src_ip)
+    src_mac = ip_to_mac("AA:BB:CC:", src_ip)
+    # print(src_mac)
+    
+    dst_ip = calculate_dst_ip(alert_type)
+    dst_port = calculate_dst_port(alert_type)
+    # dst_os = random.choice(["windows", "linux", "mac"])
+    dst_os = get_os(dst_ip)
+    dst_mac = ip_to_mac("XX:YY:ZZ:", dst_ip)
+
+    stage = getStage(alert_type)
+    infected_host = src_ip
+
+    alert = {
+        "alert_type": alert_type,
+        "timestamp": timestamp,
+        "src_ip": src_ip,
+        "src_port": src_port,
+        "src_os": src_os,
+        "src_mac": src_mac,
+        "dst_ip": dst_ip,
+        "dst_port": dst_port,
+        "dst_os": dst_os,
+        "dst_mac": dst_mac,
+        "infected_host": infected_host,
+        "stage": stage
+    }
+
+    return alert
+
+# Generate dataset
+def generate_dataset(n_random=10):
+    data = []
+
+    for _ in range(n_random):
+        data.append(generate_alert())
+
+    return data
+
+# Write to CSV
+def write_alerts_to_csv(alerts, filename):
+    fieldnames = [
+        "alert_id", "alert_type", "timestamp", "src_ip", "src_port", "src_os", "src_mac",
+        "dst_ip", "dst_port", "dst_os", "dst_mac", "infected_host", "stage"
+    ]
+    with open(filename, mode='w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for i, alert in enumerate(alerts, start=1):
+            alert_row = {"alert_id": i, **alert}
+            writer.writerow(alert_row)
+
+# Run the generator
+print(f"Data Generation Start at: {0}", datetime.datetime.now())
+size = 10000
+ip_os_map = {}
+alerts = generate_dataset(size)
+write_alerts_to_csv(alerts, f"dataset_generated_{size}.csv")
+print(f"Data Generation Done at: {0}", datetime.datetime.now())
