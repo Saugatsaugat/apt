@@ -3,11 +3,11 @@ from pathlib import Path
 import pandas as pd
 from datetime import timedelta
 
-size = 10000  # File size
+size = 30000  # File size
 project_root = Path(__file__).resolve().parents[3]
-CORR_FILE = project_root / "src" / "apt" / "dataset" / "correlation_dataset.csv"
-ALERTS_FILE = project_root / "src" / "apt" / "dataset" / f"dataset_generated_{size}.csv"
-OUTPUT_FILE = project_root / "src" / "apt" / "dataset" / "ordered_timestamp_FCI_dataset_final.csv"
+CORR_FILE = project_root / "backup" / "apt" / "dataset" / "correlation_dataset.csv"
+ALERTS_FILE = project_root / "backup" / "apt" / "dataset" / f"dataset_generated_{size}.csv"
+OUTPUT_FILE = project_root / "backup" / "apt" / "dataset" / "ordered_timestamp_FCI_dataset_final_30000.csv"
 
 CORRELATION_TIME = timedelta(days=7)
 

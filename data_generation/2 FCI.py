@@ -1,17 +1,34 @@
-from pathlib import Path
-
 import pandas as pd
 from datetime import datetime, timedelta
 import time
+from config.constants import FilePaths
 
 
-size = 10000  # File size
-project_root = Path(__file__).resolve().parents[3]
+size = FilePaths.FILE_SIZE  # File size
+INPUT_FILE = FilePaths.FOLDER_PATH / f"dataset_generated_{size}.csv"
+OUTPUT_FILTERED = FilePaths.FOLDER_PATH / f"filtered_alerts_to_AC_{size}.csv"
+if not OUTPUT_FILTERED.exists():
+    OUTPUT_FILTERED.parent.mkdir(parents=True, exist_ok=True)  # create folders if needed
+    OUTPUT_FILTERED.touch()  # creates empty file
+    print(f"File created: {OUTPUT_FILTERED}")
 
-INPUT_FILE = project_root / "src" / "apt" / "dataset" / f"dataset_generated_{size}.csv"
-OUTPUT_FILTERED = project_root / "src" / "apt" / "dataset" / "filtered_alerts_to_AC.csv"
-OUTPUT_CLUSTERED = project_root / "src" / "apt" / "dataset" / "clustered_dataset.csv"
-OUTPUT_CORRELATION = project_root / "src" / "apt" / "dataset" / "correlation_dataset.csv"
+OUTPUT_CLUSTERED =  FilePaths.FOLDER_PATH / f"clustered_dataset_{size}.csv"
+if not OUTPUT_CLUSTERED.exists():
+    OUTPUT_CLUSTERED.parent.mkdir(parents=True, exist_ok=True)  # create folders if needed
+    OUTPUT_CLUSTERED.touch()  # creates empty file
+    print(f"File created: {OUTPUT_CLUSTERED}")
+
+OUTPUT_CLUSTERED_FILTERED =  FilePaths.FOLDER_PATH / f"clustered_filtered_dataset_{size}.csv"
+if not OUTPUT_CLUSTERED_FILTERED.exists():
+    OUTPUT_CLUSTERED_FILTERED.parent.mkdir(parents=True, exist_ok=True)  # create folders if needed
+    OUTPUT_CLUSTERED_FILTERED.touch()  # creates empty file
+    print(f"File created: {OUTPUT_CLUSTERED_FILTERED}")
+
+OUTPUT_CORRELATION =  FilePaths.FOLDER_PATH / f"correlation_dataset_{size}.csv"
+if not OUTPUT_CORRELATION.exists():
+    OUTPUT_CORRELATION.parent.mkdir(parents=True, exist_ok=True)  # create folders if needed
+    OUTPUT_CORRELATION.touch()  # creates empty file
+    print(f"File created: {OUTPUT_CORRELATION}")
 
 CORRELATION_TIME = timedelta(days=7)
 
@@ -74,13 +91,14 @@ def alerts_clustering(alerts_to_AC):
         new_time = new_alert["timestamp"]
         new_infected = new_alert.get("infected_host", None)
         step = alert_steps.get(new_type)
+        added = False
 
-        if step == "S0":
-            cluster = {"S0": new_alert, "S1": None, "S2": None, "S3": None, "S4": None, "S5": None, "S6": None, "S7": None}
+        if len(clustered_dataset) == 0:
+            cluster = {}
+            cluster[step] = new_alert
             clustered_dataset.append(cluster)
             continue
 
-        added = False
         for cluster in clustered_dataset:
             a0, a1, a2, a3, a4, a5, a6, a7 = (cluster.get("S0"), cluster.get("S1"), cluster.get("S2"), cluster.get("S3"), cluster.get("S4"), cluster.get("S5"), cluster.get("S6"), cluster.get("S7"))
 
@@ -88,7 +106,7 @@ def alerts_clustering(alerts_to_AC):
                 continue
 
             # prev_alerts = [a for a in [a4, a3, a2, a1] if a is not None]
-            prev_alerts = [a for a in [a0, a1, a2, a3, a4, a5, a6, a7] if a is not None]
+            prev_alerts = [a for a in [a7, a6, a5, a4, a3, a2, a1, a0] if a is not None]
             last_alert = prev_alerts[0]
             last_time = last_alert["timestamp"]
             last_infected = last_alert["infected_host"]
@@ -100,7 +118,7 @@ def alerts_clustering(alerts_to_AC):
 
             # check if cluster has step already or not.
             if within_window and infected_match:
-                if cluster.get(step) is not None:
+                if (cluster.get(step) is not None) or (len(cluster) == 8):
                     break
                 cluster[step] = new_alert
                 added = True
@@ -117,11 +135,43 @@ def alerts_clustering(alerts_to_AC):
                                for c in clustered_dataset]).to_csv(OUTPUT_CLUSTERED, index=False)
     return clustered_dataset
 
-#(CI)
-def correlation_indexing(clustered_dataset):
-    correlation_dataset = []
+#Filter Alert Clustering
+
+def filter_clustered_dataset(clustered_dataset):
+    filtered_clustered_dataset = []
 
     for cluster in clustered_dataset:
+        if len(cluster) == 1:
+            filtered_clustered_dataset.append(cluster)
+            continue
+
+        keys = list(cluster.keys())
+        decimals = [int(k[1]) for k in keys]
+        if keys[0] == "S7":
+            continue
+
+        for i in range(len(keys)):
+            current = decimals[i]
+            next_val = decimals[i+1]
+
+            diff = (next_val - current)
+            if diff <= 0:
+                continue
+            else:
+                filtered_clustered_dataset.append(cluster)
+
+    print(f"AC Filter completed: {len(filtered_clustered_dataset)} clusters formed.")
+
+    pd.DataFrame.from_records([{k: v['alert_type'] if v is not None else None for k, v in c.items()}
+                               for c in filtered_clustered_dataset]).to_csv(OUTPUT_CLUSTERED_FILTERED, index=False)
+
+    return filtered_clustered_dataset
+
+# (CI)
+def correlation_indexing(filtered_clustered_dataset):
+    correlation_dataset = []
+
+    for cluster in filtered_clustered_dataset:
         a0 = cluster.get("S0")
         a1 = cluster.get("S1")
         a2 = cluster.get("S2")
@@ -140,19 +190,19 @@ def correlation_indexing(clustered_dataset):
         inf6 = a6["infected_host"] if a6 is not None else None
         inf7 = a7["infected_host"] if a7 is not None else None
 
-        corr_01 = 1 if (a0 is not None and a1 is not None and inf0 == inf1) else 0
-        corr_12 = 1 if (a2 is not None and ((inf0 == inf2) or (inf1 == inf2))) else 0
-        corr_23 = 1 if (a3 is not None and ((inf0 == inf3) or (inf1 == inf3) or (inf2 == inf3))) else 0
-        corr_34 = 1 if (a4 is not None and (
+        corr_01 = 1 if (a0 is not None and a1 is not None and (inf0 == inf1)) else 0
+        corr_12 = 1 if (a1 is not None and a2 is not None and ((inf0 == inf2) or (inf1 == inf3))) else 0
+        corr_23 = 1 if (a2 is not None and a3 is not None and ((inf0 == inf3) or (inf1 == inf3) or (inf2 == inf3))) else 0
+        corr_34 = 1 if (a4 is not None and a3 is not None and (
                 (inf0 == inf4) or (inf1 == inf4) or (inf2 == inf4) or (inf3 == inf4)
         )) else 0
-        corr_45 = 1 if (a5 is not None and (
+        corr_45 = 1 if (a5 is not None and a4 is not None and (
                 (inf0 == inf5) or (inf1 == inf5) or (inf2 == inf5) or (inf3 == inf5) or (inf4 == inf5)
         )) else 0
-        corr_56 = 1 if (a6 is not None and (
+        corr_56 = 1 if (a6 is not None and a5 is not None and (
                 (inf0 == inf6) or (inf1 == inf6) or (inf2 == inf6) or (inf3 == inf6) or (inf4 == inf6) or (inf5 == inf6)
         )) else 0
-        corr_67 = 1 if (a7 is not None and (
+        corr_67 = 1 if (a7 is not None and a6 is not None and (
                 (inf0 == inf7) or (inf1 == inf7) or (inf2 == inf7) or (inf3 == inf7) or (inf4 == inf7) or (inf5 == inf7) or (inf6 == inf7)
         )) else 0
 
@@ -215,7 +265,13 @@ if __name__ == "__main__":
     print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
     t0 = time.time()
-    correlation_indexing(clustered)
+    filtered_clustered_dataset = filter_clustered_dataset(clustered)
+    t1 = time.time()
+    print(f"\nAC Filter completed in {t1 - t0:.3f} seconds")
+    print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+
+    t0 = time.time()
+    correlation_indexing(filtered_clustered_dataset)
     t1 = time.time()
     print(f"\nCI completed in {t1 - t0:.3f} seconds")
     print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
