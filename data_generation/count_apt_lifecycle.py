@@ -23,8 +23,8 @@ current_cycle = []
 for index, row in df.iterrows():
     current_cycle.append(row)
 
-    # When nc_alert found → lifecycle ends
-    if row["alert_type"] == "nc_alert":
+    #nc_alert found? or stage is 7 then lifecycle ends
+    if row["alert_type"] == "nc_alert" or row["stage"] == 7:
         lifecycles.append(pd.DataFrame(current_cycle))
         current_cycle = []
 

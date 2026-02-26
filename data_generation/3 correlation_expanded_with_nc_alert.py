@@ -105,7 +105,7 @@ def expand_correlation_first_window(corr_df: pd.DataFrame,
                 "dst_os": "",
                 "dst_mac": "",
                 "infected_host": "",
-                "stage": "S8"
+                "stage": 8
             })
         total_alerts.append(alerts)
 
