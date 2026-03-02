@@ -52,13 +52,13 @@ def expand_correlation_first_window(corr_df: pd.DataFrame,
 
         nc_time = last_alert["timestamp"] + timedelta(seconds=1)
 
-        special_alerts = {"powershell_exe_alert", "backdoor_alert", "binary_modify_alert"}
+        # special_alerts = {"powershell_exe_alert", "backdoor_alert", "binary_modify_alert"}
 
-        has_special_alert = any(
-            alert["alert_type"] in special_alerts
-            for alert in alerts
-        )
-        add_nc = (not full and not has_special_alert)
+        # has_special_alert = any(
+        #     alert["alert_type"] in special_alerts
+        #     for alert in alerts
+        # )
+        # add_nc = (not full and not has_special_alert)
         # add_S7 = False
         #
         # alert_types = {alert["alert_type"] for alert in alerts}
@@ -90,7 +90,7 @@ def expand_correlation_first_window(corr_df: pd.DataFrame,
         #         "stage": "S7"
         #     })
 
-        if add_nc:
+        if not full:
             alerts.append({
                 # "alert_id": last_alert["alert_id"]+2 if add_S7 else last_alert["alert_id"]+1 ,
                 "alert_id": last_alert["alert_id"] + 1 ,

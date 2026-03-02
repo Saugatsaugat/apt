@@ -58,8 +58,7 @@ def alerts_filter(alerts_df):
         duplicate = (
             (t_detection_modules_alerts['src_ip'] == new_alert['src_ip']) &
             (t_detection_modules_alerts['dst_ip'] == new_alert['dst_ip']) &
-            (t_detection_modules_alerts['alert_type'] == new_alert['alert_type']) &
-            (t_detection_modules_alerts['timestamp'] == new_alert['timestamp'])
+            (t_detection_modules_alerts['alert_type'] == new_alert['alert_type'])
         ).any()
 
         if not duplicate:
@@ -115,7 +114,7 @@ def alerts_clustering(alerts_to_AC):
             last_time = last_alert["timestamp"]
 
             within_window = (
-                new_time >= last_time and
+                new_time > last_time and
                 (new_time - last_time) <= CORRELATION_TIME
             )
 
@@ -165,10 +164,11 @@ def alerts_clustering(alerts_to_AC):
 
     print(f"AC completed: {len(clustered_dataset)} clusters formed.")
 
-    pd.DataFrame.from_records([
-        {k: v['alert_type'] if v is not None else None for k, v in c.items()}
-        for c in clustered_dataset
-    ]).to_csv(OUTPUT_CLUSTERED, index=False)
+    # pd.DataFrame.from_records([
+    #     {k: v['alert_type'] if v is not None else None for k, v in c.items()}
+    #     for c in clustered_dataset
+    # ]).to_csv(OUTPUT_CLUSTERED, index=False)
+    pd.DataFrame(clustered_dataset).to_csv(OUTPUT_CLUSTERED, index=False)
 
     return clustered_dataset
 
@@ -176,26 +176,47 @@ def alerts_clustering(alerts_to_AC):
 def filter_clustered_dataset(clustered_dataset):
     filtered_clustered_dataset = []
 
+    # clustered_dataset = [
+    #     dict(sorted(cluster.items()))
+    #     for cluster in clustered_dataset
+    # ]
+
     for cluster in clustered_dataset:
         if len(cluster) == 1:
-            filtered_clustered_dataset.append(cluster)
-            continue
+            if list(cluster.keys())[0] == "S0":
+                filtered_clustered_dataset.append(cluster)
+                continue
+            else:
+                continue
+
 
         keys = list(cluster.keys())
         valid_keys = [k for k in keys if isinstance(k, str) and k.startswith("S")]
-        decimals = [int(k[1]) for k in valid_keys]
-        if keys[0] == "S7":
+
+        if valid_keys[0] in ["S1", "S2", "S3", "S4", "S5", "S6"]:
             continue
 
-        for i in range(len(keys)-1):
+        decimals = [int(k[1]) for k in valid_keys]
+
+        range_start_value = None
+        if valid_keys[0] == "S0":
+            range_start_value = 0
+        elif valid_keys[0] == "S7":
+            range_start_value = 1
+
+        range_end_value = len(valid_keys) - 1
+
+        in_order = True
+        for i in range(range_start_value, range_end_value):
             current = decimals[i]
             next_val = decimals[i+1]
 
             diff = (next_val - current)
-            if diff <= 0:
-                continue
-            else:
-                filtered_clustered_dataset.append(cluster)
+            if diff !=1 :
+                in_order = False
+                break
+        if in_order:
+            filtered_clustered_dataset.append(cluster)
 
     print(f"AC Filter completed: {len(filtered_clustered_dataset)} clusters formed.")
 
@@ -290,18 +311,22 @@ if __name__ == "__main__":
     start_all = time.time()
 
     t0 = time.time()
-    alerts_to_AC = alerts_filter(alerts_df)
+    # alerts_to_AC = alerts_filter(alerts_df)
     t1 = time.time()
     print(f"\nAF completed in {t1 - t0:.3f} seconds")
     print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
     t0 = time.time()
+    alerts_to_AC = pd.read_csv(OUTPUT_FILTERED)
+    alerts_to_AC['timestamp'] = pd.to_datetime(alerts_to_AC['timestamp'])
+    alerts_to_AC = alerts_to_AC.sort_values(by='timestamp', ascending=True)
     clustered = alerts_clustering(alerts_to_AC)
     t1 = time.time()
     print(f"\nAC completed in {t1 - t0:.3f} seconds")
     print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
     t0 = time.time()
+    # print(clustered)
     filtered_clustered_dataset = filter_clustered_dataset(clustered)
     t1 = time.time()
     print(f"\nAC Filter completed in {t1 - t0:.3f} seconds")
