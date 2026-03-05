@@ -15,7 +15,7 @@ alert_types = [
     "binary_modify_alert"     # powershell_exe_alert, backdoor_alert (Duplicates)              # STAGE 7: PERSISTENCE
 ]
 
-tor_server_list = [f"198.51.100.{i}" for i in range(1, 100)]
+tor_server_list = [f"198.51.100.{i}" for i in range(1, 10)]
 
 # outside default unit
 def random_public_ip(exclude_prefixes=[]):
@@ -191,17 +191,18 @@ def write_alerts_to_csv(alerts, filename):
             writer.writerow(alert_row)
 
 # Run the generator
-print(f"Data Generation Start at: {0}", datetime.datetime.now())
-size = FilePaths.FILE_SIZE
-ip_os_map = {}
-alerts = generate_dataset(size)
+if __name__ == "__main__":
+    print(f"Data Generation Start at: {0}", datetime.datetime.now())
+    size = FilePaths.FILE_SIZE
+    ip_os_map = {}
+    alerts = generate_dataset(size)
 
-file_path = FilePaths.FOLDER_PATH / f"dataset_generated_{size}.csv"
+    file_path = FilePaths.FOLDER_PATH / f"dataset_generated_{size}.csv"
 
-if not file_path.exists():
-    file_path.parent.mkdir(parents=True, exist_ok=True)  # create folders if needed
-    file_path.touch()  # creates empty file
-    print(f"File created: {file_path}")
+    if not file_path.exists():
+        file_path.parent.mkdir(parents=True, exist_ok=True)  # create folders if needed
+        file_path.touch()  # creates empty file
+        print(f"File created: {file_path}")
 
-write_alerts_to_csv(alerts, file_path)
-print(f"Data Generation Done at: {0}", datetime.datetime.now())
+    write_alerts_to_csv(alerts, file_path)
+    print(f"Data Generation Done at: {0}", datetime.datetime.now())
