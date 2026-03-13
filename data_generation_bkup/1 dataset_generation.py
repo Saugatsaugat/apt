@@ -3,6 +3,7 @@ import datetime
 import ipaddress
 import csv
 from config.constants import FilePaths
+from datetime import datetime
 
 alert_types = [
     "disguised_exe_alert", "file_hash_alert", "domain_name_alert", "email_attachment_alert",    # STAGE 0: INITIAL ACCESS

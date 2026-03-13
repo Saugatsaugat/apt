@@ -4,6 +4,7 @@ import ipaddress
 import csv
 import time
 from config.constants import FilePaths
+from datetime import datetime
 
 alert_types = [
     "disguised_exe_alert", "file_hash_alert", "email_attachment_alert",      # STAGE 0: INITIAL ACCESS
@@ -191,7 +192,7 @@ def write_alerts_to_csv(alerts, filename):
 # Run the generator
 if __name__ == "__main__":
     start_all = time.time()
-    print(f"Data Generation Start at: {0}", start_all)
+    print(f"Data Generation Start at: {0}", datetime.now())
     size = FilePaths.FILE_SIZE
     ip_os_map = {}
     alerts = generate_dataset(size)
@@ -205,5 +206,5 @@ if __name__ == "__main__":
 
     write_alerts_to_csv(alerts, file_path)
     end_all = time.time()
-    print(f"Data Generation Done at: {0}", end_all)
+    print(f"Data Generation Done at: {0}", datetime.now())
     print(f"\nTotal runtime: {end_all - start_all:.3f} seconds")
