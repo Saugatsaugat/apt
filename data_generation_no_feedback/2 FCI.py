@@ -256,7 +256,7 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
                 "dst_os": "",
                 "dst_mac": "",
                 "infected_host": "",
-                "stage": 8
+                "stage": 7
             })
 
     pd.DataFrame(processed_clustered_alert).to_csv(PROCESSED_FILTERED_CLUSTER, index = False)
