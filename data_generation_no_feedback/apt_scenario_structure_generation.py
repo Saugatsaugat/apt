@@ -37,7 +37,7 @@ for row in df.itertuples(index=False):
 
     current_row.append(row.alert_type)
 
-    if row.stage in [7, 8] or len(current_row) == 7:
+    if row.alert_type in ["nc_alert", "dns_tunnel_alert", "tor_alert"] or len(current_row) == 7:
         # current_row = current_row[:8]
         current_row += [""] * (7 - len(current_row))
         output_rows.append(current_row)

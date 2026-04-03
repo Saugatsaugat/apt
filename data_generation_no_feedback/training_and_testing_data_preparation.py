@@ -1,7 +1,8 @@
+import math
 import os
 import glob
 import pandas as pd
-from sklearn.model_selection import train_test_split
+import re
 from config.constants import FilePaths
 from datetime import datetime
 import time
@@ -13,8 +14,8 @@ current_folder_name = "data_generation_no_feedback"
 INPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / f"lifecycle_count_{size}"
 OUTPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}"
 
-TEST_SIZE = 0.2
-RANDOM_STATE = 42
+# TEST_SIZE = 0.2
+# RANDOM_STATE = 42
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -32,14 +33,26 @@ for file in files:
 
     print(f"Processing: {file}")
 
-    df = pd.read_csv(file)
 
-    train_df, test_df = train_test_split(
-        df,
-        test_size=TEST_SIZE,
-        random_state=RANDOM_STATE,
-        shuffle=True
-    )
+    index = re.search(r'lifecycle_(\d+)_alerts\.csv', file)
+    index = int(index.group(1)) if index else None
+
+    df = pd.read_csv(file)
+    split_index = (0.8 * len(df))
+
+    floor_val = math.floor(split_index)
+    if index != 7:
+        while df.iloc[floor_val-1]["alert_type"] != "nc_alert":
+            floor_val += 1
+        split_index = floor_val
+    else:
+        while df.iloc[floor_val-1]["alert_type"] not in ["dns_tunnel_alert", "tor_alert"]:
+            floor_val += 1
+        split_index = floor_val
+
+
+    train_df = df.iloc[:int(split_index)]
+    test_df = df.iloc[int(split_index):]
 
     base_name = os.path.basename(file).replace(".csv", "")
 

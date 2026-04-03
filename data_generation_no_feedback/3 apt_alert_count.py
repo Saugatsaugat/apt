@@ -23,13 +23,12 @@ for index, row in df.iterrows():
         grouped_cycles.setdefault(alert_count, []).append(current_cycle_df)
 
         current_cycle = []
-        continue
+
     elif row["stage"] == 6 and len(current_cycle) == 7:
         current_cycle_df = pd.DataFrame(current_cycle)
         grouped_cycles.setdefault(7, []).append(current_cycle_df)
 
         current_cycle = []
-        continue
 
 
 OUTPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / f"lifecycle_count_{size}"
