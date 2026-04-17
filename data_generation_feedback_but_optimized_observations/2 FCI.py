@@ -110,6 +110,7 @@ def alerts_clustering(alerts_to_AC):
                 continue
 
             last_alert = prev_alerts[0]
+
             last_time = last_alert["timestamp"]
 
             within_window = (
@@ -126,12 +127,12 @@ def alerts_clustering(alerts_to_AC):
                     "timestamp": new_time,
                     "src_ip": new_alert.src_ip,
                     "src_port": new_alert.src_port,
-                    "src_os": new_alert.src_os,
-                    "src_mac": new_alert.src_mac,
+                    # "src_os": new_alert.src_os,
+                    # "src_mac": new_alert.src_mac,
                     "dst_ip": new_alert.dst_ip,
                     "dst_port": new_alert.dst_port,
-                    "dst_os": new_alert.dst_os,
-                    "dst_mac": new_alert.dst_mac,
+                    # "dst_os": new_alert.dst_os,
+                    # "dst_mac": new_alert.dst_mac,
                     "infected_host": new_infected,
                     "stage": new_alert.stage,
                     "alert_id": getattr(new_alert, "alert_id", None)
@@ -147,12 +148,12 @@ def alerts_clustering(alerts_to_AC):
                     "timestamp": new_time,
                     "src_ip": new_alert.src_ip,
                     "src_port": new_alert.src_port,
-                    "src_os": new_alert.src_os,
-                    "src_mac": new_alert.src_mac,
+                    # "src_os": new_alert.src_os,
+                    # "src_mac": new_alert.src_mac,
                     "dst_ip": new_alert.dst_ip,
                     "dst_port": new_alert.dst_port,
-                    "dst_os": new_alert.dst_os,
-                    "dst_mac": new_alert.dst_mac,
+                    # "dst_os": new_alert.dst_os,
+                    # "dst_mac": new_alert.dst_mac,
                     "infected_host": new_infected,
                     "stage": new_alert.stage,
                     "alert_id": getattr(new_alert, "alert_id", None)
@@ -173,7 +174,7 @@ def overlapping_stage_name_correction(clustered_dataset):
 
     new_clustered_dataset = []
     for cluster in clustered_dataset:
-        if len(cluster) == 8 and list(cluster.keys())[7] == "S2" and cluster["S2"].get("alert_type") in ["powershell_exe_alert", "backdoor_alert"]:
+        if len(cluster) == 8 and list(cluster.keys())[7] == "S1":
             key = list(cluster.keys())[7]
             cluster[key]["stage"] = 7
             new_clustered_dataset.append(cluster)
@@ -190,7 +191,10 @@ def filter_clustered_dataset(clustered_dataset):
     filtered_clustered_dataset = []
 
     for cluster in clustered_dataset:
-        if list(cluster.keys())[0] in ["S1", "S2", "S3", "S4", "S5", "S6"]:
+        keys = list(cluster.keys())
+        valid_keys = [k for k in keys if isinstance(k, str) and k.startswith("S")]
+
+        if valid_keys[0] in ["S1", "S2", "S3", "S4", "S5", "S6"]:
             continue
 
         if len(cluster) == 1:
@@ -200,20 +204,13 @@ def filter_clustered_dataset(clustered_dataset):
             else:
                 continue
 
-        keys = list(cluster.keys())
-        valid_keys = [k for k in keys if isinstance(k, str) and k.startswith("S")]
-
-        if valid_keys[0] in ["S1", "S2", "S3", "S4", "S5", "S6"]:
-            continue
-
         decimals = [int(k[1]) for k in valid_keys]
 
-        range_start_value = None
-        if valid_keys[0] == "S0":
-            range_start_value = 0
-        elif valid_keys[0] == "S7":
-            if valid_keys[1] == "S0":
-                continue
+        range_start_value = 0
+        # if (valid_keys[0] == "S7" and valid_keys[1] == "S7") or (valid_keys[0] == "S0" and valid_keys[1] == "S7"):
+        #     continue
+
+        if valid_keys[0] == "S7":
             range_start_value = 1
 
         range_end_value = len(valid_keys) - 1
@@ -224,7 +221,7 @@ def filter_clustered_dataset(clustered_dataset):
             next_val = decimals[i+1]
 
             diff = (next_val - current)
-            if diff !=1 :
+            if diff != 1 :
                 in_order = False
                 break
         if in_order:
@@ -263,7 +260,7 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
                 "infected_host": "",
                 "stage": 8
             })
-        elif keys[len(keys)-1] == "S7" and keys[0] == "S7":
+        elif keys[len(keys)-1] == "S7" and len(keys) > 2:
             processed_clustered_alert.append({
                 "alert_id": "",
                 "alert_type": "persistence_loop_alert",

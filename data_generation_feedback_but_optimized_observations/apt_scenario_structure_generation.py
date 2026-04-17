@@ -18,8 +18,8 @@ df = pd.read_csv(
     header=None,
     names=[
         "alert_type","timestamp",
-        "src_ip","src_port","src_os","src_mac",
-        "dst_ip","dst_port","dst_os","dst_mac",
+        "src_ip","src_port",
+        "dst_ip","dst_port",
         "infected_host","stage","alert_id"
     ]
 )

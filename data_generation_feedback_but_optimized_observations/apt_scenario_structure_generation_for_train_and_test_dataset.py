@@ -1,0 +1,102 @@
+import pandas as pd
+import time
+from config.constants import FilePaths
+from datetime import datetime
+
+
+start_all = time.time()
+print(f"Started at: {datetime.now()}")
+
+size = FilePaths.FILE_SIZE
+current_folder_name = "data_generation_feedback_but_optimized_observations"
+
+TRAIN_DATASET = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/train.csv"
+TEST_DATASET = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/test.csv"
+
+TRAIN_OUTPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/apt_scenario_of_train.csv"
+TEST_OUTPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/apt_scenario_of_test.csv"
+
+
+# region Train
+
+train_df = pd.read_csv(
+    TRAIN_DATASET,
+    header=None,
+    names=[
+        "alert_type","timestamp",
+        "src_ip","src_port","src_os","src_mac",
+        "dst_ip","dst_port","dst_os","dst_mac",
+        "infected_host","stage","alert_id"
+    ]
+)
+
+train_df = train_df.iloc[1:].reset_index(drop=True)
+train_df["stage"] = pd.to_numeric(train_df["stage"], errors="coerce")
+
+output_rows = []
+current_row = []
+
+for row in train_df.itertuples(index=False):
+
+    if pd.isna(row.alert_type):
+        continue
+
+    current_row.append(row.alert_type)
+
+    if row.stage in [8,9]:
+        current_row += [""] * (8 - len(current_row))
+        output_rows.append(current_row)
+        current_row = []
+
+columns = [f"step_{i}" for i in range(1,9)]
+result_df = pd.DataFrame(output_rows, columns=columns)
+
+result_df.to_csv(TRAIN_OUTPUT_FILE, index=False)
+
+print("APT scenario table fo train data saved")
+# endregion
+
+######################
+
+# region Test
+
+test_df = pd.read_csv(
+    TEST_DATASET,
+    header=None,
+    names=[
+        "alert_type","timestamp",
+        "src_ip","src_port","src_os","src_mac",
+        "dst_ip","dst_port","dst_os","dst_mac",
+        "infected_host","stage","alert_id"
+    ]
+)
+
+test_df = test_df.iloc[1:].reset_index(drop=True)
+test_df["stage"] = pd.to_numeric(test_df["stage"], errors="coerce")
+
+output_rows = []
+current_row = []
+
+for row in test_df.itertuples(index=False):
+
+    if pd.isna(row.alert_type):
+        continue
+
+    current_row.append(row.alert_type)
+
+    if row.stage in [7,8,9]:
+        current_row += [""] * (8 - len(current_row))
+        output_rows.append(current_row)
+        current_row = []
+
+columns = [f"step_{i}" for i in range(1,9)]
+result_df1 = pd.DataFrame(output_rows, columns=columns)
+
+result_df1.to_csv(TEST_OUTPUT_FILE, index=False)
+
+print("APT scenario table for test data saved")
+# endregion
+
+end_all = time.time()
+print(f"Completed at: {datetime.now()}")
+print(f"Total runtime: {end_all - start_all:.3f} seconds")

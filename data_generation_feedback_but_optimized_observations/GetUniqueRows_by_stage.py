@@ -14,13 +14,13 @@ OUTPUT_PATH = FilePaths.FOLDER_PATH / current_folder_name / f"unique_rows_by_sta
 
 # Convert to Stage
 alert_steps = {
-    "disguised_exe_alert": "S0", "file_hash_alert": "S0", "domain_alert": "S0", "email_attachment_alert": "S0",
-    "unauth_file_registry_alert": "S1", "dll_hijack_alert": "S1", "backdoor_alert": "S1", "powershell_exe_alert": "S1",
-    "log_tamper_alert": "S2", "obfuscated_call_alert": "S2", "lolbins_alert": "S2", "process_injection_alert": "S2",
+    "disguised_exe_alert": "S0", "file_hash_alert": "S0", "email_attachment_alert": "S0",
+    "backdoor_alert": "S1", "powershell_exe_alert": "S1",
+    "log_tamper_alert": "S2", "lolbins_alert": "S2", "process_injection_alert": "S2",
     "brute_force_alert": "S3", "credential_dump_alert": "S3",
-    "pass_hash_alert": "S4", "wmi_alert": "S4", "rdp_alert": "S4",
-    "large_file_access_alert": "S5", "compressed_encrypted_data_alert": "S5", "data_stage_alert": "S5",
-    "smtp_alert": "S6", "dns_tunnel_alert": "S6", "tor_alert": "S6",
+    "pass_hash_alert": "S4", "wmi_alert": "S4",
+    "compressed_encrypted_data_alert": "S5", "data_stage_alert": "S5",
+    "dns_tunnel_alert": "S6", "tor_alert": "S6",
     "binary_modify_alert": "S7",
     "nc_alert": "S8",
     "persistence_loop_alert": "S9"

@@ -1,10 +1,9 @@
 import random
-import datetime
 import ipaddress
 import csv
 import time
 from config.constants import FilePaths
-from datetime import datetime
+import datetime
 
 alert_types = [
     "disguised_exe_alert", "file_hash_alert", "email_attachment_alert",    # STAGE 0: INITIAL ACCESS
@@ -98,11 +97,11 @@ def calculate_dst_port(alert_type):
     return dst_port
 
 # Converts IpV4 address to Mac address. example, 192.168.0.1 -> 19:21:68:00:00:01
-def ip_to_mac(prefix: str, ip: str) -> str:
-    digit_string = "".join("{:03d}".format(int(o)) for o in ip.split("."))
-    # print(digit_string)
-    last_24_bytes =  ":".join(digit_string[i:i+2] for i in range(6, 12, 2))
-    return prefix + last_24_bytes
+# def ip_to_mac(prefix: str, ip: str) -> str:
+#     digit_string = "".join("{:03d}".format(int(o)) for o in ip.split("."))
+#     # print(digit_string)
+#     last_24_bytes =  ":".join(digit_string[i:i+2] for i in range(6, 12, 2))
+#     return prefix + last_24_bytes
 
 # This method return the equivalent Stage name
 def getStage(alert_type):
@@ -125,12 +124,12 @@ def getStage(alert_type):
     # elif alert_type in ["nc_alert"]:
     #     return 8
 
-def get_os(ip):
-    os_exists = ip_os_map.get(ip, False)
-    if os_exists == False:
-        os_exists = random.choice(["windows", "linux", "mac"])
-        ip_os_map[ip] = os_exists
-    return os_exists
+# def get_os(ip):
+#     os_exists = ip_os_map.get(ip, False)
+#     if os_exists == False:
+#         os_exists = random.choice(["windows", "linux", "mac"])
+#         ip_os_map[ip] = os_exists
+#     return os_exists
 
 def generate_alert():
     alert_type = random.choice(alert_types)
@@ -138,16 +137,16 @@ def generate_alert():
     src_ip = random_ip(campus=True)
     src_port = random.randint(49152, 65535)
 
-    src_os = get_os(src_ip)
+    # src_os = get_os(src_ip)
     # print(type(src_ip), src_ip)
-    src_mac = ip_to_mac("AA:BB:CC:", src_ip)
+    # src_mac = ip_to_mac("AA:BB:CC:", src_ip)
     # print(src_mac)
     
     dst_ip = calculate_dst_ip(alert_type)
     dst_port = calculate_dst_port(alert_type)
     # dst_os = random.choice(["windows", "linux", "mac"])
-    dst_os = get_os(dst_ip)
-    dst_mac = ip_to_mac("XX:YY:ZZ:", dst_ip)
+    # dst_os = get_os(dst_ip)
+    # dst_mac = ip_to_mac("XX:YY:ZZ:", dst_ip)
 
     stage = getStage(alert_type)
     infected_host = src_ip
@@ -157,12 +156,12 @@ def generate_alert():
         "timestamp": timestamp,
         "src_ip": src_ip,
         "src_port": src_port,
-        "src_os": src_os,
-        "src_mac": src_mac,
+        # "src_os": src_os,
+        # "src_mac": src_mac,
         "dst_ip": dst_ip,
         "dst_port": dst_port,
-        "dst_os": dst_os,
-        "dst_mac": dst_mac,
+        # "dst_os": dst_os,
+        # "dst_mac": dst_mac,
         "infected_host": infected_host,
         "stage": stage
     }
@@ -181,8 +180,8 @@ def generate_dataset(n_random=10):
 # Write to CSV
 def write_alerts_to_csv(alerts, filename):
     fieldnames = [
-        "alert_id", "alert_type", "timestamp", "src_ip", "src_port", "src_os", "src_mac",
-        "dst_ip", "dst_port", "dst_os", "dst_mac", "infected_host", "stage"
+        "alert_id", "alert_type", "timestamp", "src_ip", "src_port",
+        "dst_ip", "dst_port", "infected_host", "stage"
     ]
     with open(filename, mode='w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -194,7 +193,7 @@ def write_alerts_to_csv(alerts, filename):
 # Run the generator
 if __name__ == "__main__":
     start_all = time.time()
-    print(f"Data Generation Start at: {0}", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    print(f"Data Generation Start at: {0}", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     size = FilePaths.FILE_SIZE
     ip_os_map = {}
     alerts = generate_dataset(size)
@@ -208,5 +207,5 @@ if __name__ == "__main__":
 
     write_alerts_to_csv(alerts, file_path)
     end_all = time.time()
-    print(f"Data Generation Done at: {0}", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    print(f"Data Generation Done at: {0}", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     print(f"\nTotal runtime: {end_all - start_all:.3f} seconds")

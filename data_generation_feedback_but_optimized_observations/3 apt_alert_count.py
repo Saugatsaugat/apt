@@ -24,7 +24,7 @@ for index, row in df.iterrows():
 
         current_cycle = []
         continue
-    elif row["stage"] == 7 and len(current_cycle) == 8:
+    elif row["stage"] == 7 and len(current_cycle) > 2:
         current_cycle_df = pd.DataFrame(current_cycle)
         grouped_cycles.setdefault(8, []).append(current_cycle_df)
 
