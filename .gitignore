@@ -10,3 +10,4 @@ build/
 src/apt/dataset/*.csv
 static/dataset
 backup/apt/dataset
+venv

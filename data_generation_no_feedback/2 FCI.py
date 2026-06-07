@@ -60,7 +60,7 @@ clustered_dataset = []
 correlation_dataset = []
 
 #AF
-def alerts_filter(alerts_df):
+def alert_filter(alerts_df):
     df_unique = alerts_df.drop_duplicates(
         subset=['src_ip', 'dst_ip', 'alert_type']
     )
@@ -69,7 +69,7 @@ def alerts_filter(alerts_df):
     print(f"AF completed: {len(df_unique)} unique alerts sent to AC.")
     return df_unique
 
-def alerts_clustering(alerts_to_AC):
+def alert_clustering(alerts_to_AC):
     from collections import defaultdict
 
     global clustered_dataset
@@ -169,7 +169,7 @@ def alerts_clustering(alerts_to_AC):
 
 
 # Check clustered dataset for overlapping observations and insert correct stage name (S1 or S6)
-def overlapping_stage_name_correction(clustered_dataset):
+def overlapped_stage_name_correction(clustered_dataset):
 
     new_clustered_dataset = []
     for cluster in clustered_dataset:
@@ -187,7 +187,7 @@ def overlapping_stage_name_correction(clustered_dataset):
 
 
 #Filter Alert Clustering
-def filter_clustered_dataset(clustered_dataset):
+def cluster_filtering(clustered_dataset):
     filtered_clustered_dataset = []
 
     for cluster in clustered_dataset:
@@ -230,7 +230,7 @@ def filter_clustered_dataset(clustered_dataset):
     return filtered_clustered_dataset
 
 # Process filtered_cluster_alert
-def process_filtered_cluster_alert(filtered_clustered_alert):
+def add_non_complete_alert(filtered_clustered_alert):
     processed_clustered_alert = []
 
 
@@ -266,7 +266,7 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
 start_all = time.time()
 
 t0 = time.time()
-alerts_to_AC = alerts_filter(alerts_df)
+alerts_to_AC = alert_filter(alerts_df)
 t1 = time.time()
 print(f"\nAF completed in {t1 - t0:.3f} seconds")
 print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
@@ -275,27 +275,27 @@ t0 = time.time()
 # alerts_to_AC = pd.read_csv(OUTPUT_FILTERED)
 # alerts_to_AC['timestamp'] = pd.to_datetime(alerts_to_AC['timestamp'])
 alerts_to_AC = alerts_to_AC.sort_values(by='timestamp', ascending=True)
-clustered = alerts_clustering(alerts_to_AC)
+clustered = alert_clustering(alerts_to_AC)
 t1 = time.time()
 print(f"\nAC completed in {t1 - t0:.3f} seconds")
 print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
-t0 = time.time()
-overlapped_stage_name_corrected_clustered = overlapping_stage_name_correction(clustered)
-t1 = time.time()
-print(f"\nOverlapped Stage Name Correction Cluster completed in {t1 - t0:.3f} seconds")
-print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+# t0 = time.time()
+# overlapped_stage_name_corrected_clustered = overlapped_stage_name_correction(clustered)
+# t1 = time.time()
+# print(f"\nOverlapped Stage Name Correction Cluster completed in {t1 - t0:.3f} seconds")
+# print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
 t0 = time.time()
 # print(clustered)
-filtered_clustered_dataset = filter_clustered_dataset(overlapped_stage_name_corrected_clustered)
+filtered_clustered_dataset = cluster_filtering(clustered)
 t1 = time.time()
 print(f"\nAC Filter completed in {t1 - t0:.3f} seconds")
 print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
 t0 = time.time()
 # print(clustered)
-process_filtered_cluster_alert(filtered_clustered_dataset)
+add_non_complete_alert(filtered_clustered_dataset)
 t1 = time.time()
 print(f"\nProcess Filtered Cluster completed in {t1 - t0:.3f} seconds")
 print("Current date and time:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))

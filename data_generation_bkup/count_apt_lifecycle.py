@@ -1,5 +1,3 @@
-import time
-
 import pandas as pd
 import os
 from config.constants import FilePaths
