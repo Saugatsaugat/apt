@@ -10,11 +10,11 @@ print(f"Started at: {datetime.now()}")
 size = FilePaths.FILE_SIZE
 current_folder_name = "data_generation_no_feedback"
 
-TRAIN_DATASET = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/train.csv"
-TEST_DATASET = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/test.csv"
+TRAIN_DATASET = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" /"train.csv"
+TEST_DATASET = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "test.csv"
 
-TRAIN_OUTPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/apt_scenario_of_train.csv"
-TEST_OUTPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / "training_and_testing_10000000/apt_scenario_of_test.csv"
+TRAIN_OUTPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "apt_scenario_of_train.csv"
+TEST_OUTPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}"/ "apt_scenario_of_test.csv"
 
 
 # region Train
@@ -23,10 +23,12 @@ train_df = pd.read_csv(
     TRAIN_DATASET,
     header=None,
     names=[
+        "alert_id",
         "alert_type","timestamp",
-        "src_ip","src_port","src_os","src_mac",
-        "dst_ip","dst_port","dst_os","dst_mac",
-        "infected_host","stage","alert_id"
+        "src_ip","src_port",
+        "dst_ip","dst_port",
+        "technique_id", "technique_name", "protocol",
+        "infected_host","stage"
     ]
 )
 
@@ -64,10 +66,12 @@ test_df = pd.read_csv(
     TEST_DATASET,
     header=None,
     names=[
+       "alert_id",
         "alert_type","timestamp",
-        "src_ip","src_port","src_os","src_mac",
-        "dst_ip","dst_port","dst_os","dst_mac",
-        "infected_host","stage","alert_id"
+        "src_ip","src_port",
+        "dst_ip","dst_port",
+        "technique_id", "technique_name", "protocol",
+        "infected_host","stage"
     ]
 )
 

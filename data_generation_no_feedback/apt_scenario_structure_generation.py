@@ -17,10 +17,12 @@ df = pd.read_csv(
     PROCESSED_FILTERED_CLUSTER,
     header=None,
     names=[
+        "alert_id",
         "alert_type","timestamp",
-        "src_ip","src_port","src_os","src_mac",
-        "dst_ip","dst_port","dst_os","dst_mac",
-        "infected_host","stage","alert_id"
+        "src_ip","src_port",
+        "dst_ip","dst_port",
+        "technique_id", "technique_name", "protocol",
+        "infected_host","stage"
     ]
 )
 

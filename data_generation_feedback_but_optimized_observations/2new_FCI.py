@@ -86,7 +86,7 @@ alert_steps = {
 def alerts_filter(df):
 
     df_unique = df.drop_duplicates(
-        subset=["src_ip", "dst_ip", "alert_type", "timestamp"]
+        subset=["src_ip", "dst_ip", "alert_type", "timestamp", "src_port", "dst_port"]
     )
 
     df_unique.to_csv(OUTPUT_FILTERED, index=False)
@@ -108,6 +108,10 @@ def alerts_clustering(alerts_to_AC):
     ts_idx = col_index["timestamp"]
     type_idx = col_index["alert_type"]
     host_idx = col_index["infected_host"]
+
+    technique_id_idx = col_index["technique_id"]
+    technique_name_idx = col_index["technique_name"]
+    protocol_idx = col_index["protocol"]
 
     src_ip_idx = col_index["src_ip"]
     src_port_idx = col_index["src_port"]
@@ -136,10 +140,35 @@ def alerts_clustering(alerts_to_AC):
                 candidate_clusters.popleft()
             else:
                 break
-
+        
         for cluster in reversed(candidate_clusters):
             if step in cluster["steps"]:
-                continue
+                if step != "S1":
+                    continue
+                elif len(cluster["steps"]) == 7 and "S7" not in cluster["steps"]:
+                    alert_data = {
+                    "alert_type": new_type,
+                    "timestamp": new_time,
+                    "src_ip": row[src_ip_idx],
+                    "src_port": row[src_port_idx],
+                    "dst_ip": row[dst_ip_idx],
+                    "dst_port": row[dst_port_idx],
+                    "technique_id": row[technique_id_idx],
+                    "technique_name": row[technique_name_idx],
+                    "protocol": row[protocol_idx],
+                    "infected_host": infected_host,
+                    "stage": 7,
+                    "alert_id": row[alert_id_idx] if alert_id_idx is not None else None
+                    }
+
+                    cluster["steps"][step] = alert_data
+                    cluster["last_time"] = new_time
+
+                    added = True
+                    break
+                else:
+                    continue
+
             if len(cluster["steps"]) == 8:
                 continue
             if (
@@ -154,6 +183,9 @@ def alerts_clustering(alerts_to_AC):
                     "src_port": row[src_port_idx],
                     "dst_ip": row[dst_ip_idx],
                     "dst_port": row[dst_port_idx],
+                    "technique_id": row[technique_id_idx],
+                    "technique_name": row[technique_name_idx],
+                    "protocol": row[protocol_idx],
                     "infected_host": infected_host,
                     "stage": row[stage_idx],
                     "alert_id": row[alert_id_idx] if alert_id_idx is not None else None
@@ -173,6 +205,9 @@ def alerts_clustering(alerts_to_AC):
                 "src_port": row[src_port_idx],
                 "dst_ip": row[dst_ip_idx],
                 "dst_port": row[dst_port_idx],
+                "technique_id": row[technique_id_idx],
+                "technique_name": row[technique_name_idx],
+                "protocol": row[protocol_idx],
                 "infected_host": infected_host,
                 "stage": row[stage_idx],
                 "alert_id": row[alert_id_idx] if alert_id_idx is not None else None
@@ -198,6 +233,11 @@ def overlapping_stage_name_correction(clustered_dataset):
     new_clustered_dataset = []
     for cluster in clustered_dataset:
         keys = list(cluster.keys())
+        
+        # if keys[0] == "S1" and cluster["S1"]["alert_type"] in ["backdoor_alert", "powershell_exe_alert"]:
+        #     cluster["S1"]["stage"] = 7
+            # cluster["S7"] = cluster.pop("S1")
+
         if len(cluster) == 8 and keys[7] == "S1":
             cluster["S1"]["stage"] = 7
         new_clustered_dataset.append(cluster)
@@ -216,19 +256,23 @@ def filter_clustered_dataset(clustered_dataset):
             k for k in cluster.keys()
             if isinstance(k, str) and k.startswith("S")
         ]
-        if not valid_keys:
+        # if (not valid_keys) or (valid_keys[0] in ["S2", "S3", "S4", "S5", "S6"]) or (valid_keys[0] == "S1" and cluster["S1"]["stage"] == 1):
+        #     continue
+        if (not valid_keys) or (valid_keys[0] in ["S1", "S2", "S3", "S4", "S5", "S6"]):
             continue
-        if valid_keys[0] in ["S1", "S2", "S3", "S4", "S5", "S6"]:
-            continue
+
         if len(valid_keys) == 1:
             if valid_keys[0] == "S0":
                 filtered_clustered_dataset.append(cluster)
             continue
         decimals = [int(k[1]) for k in valid_keys]
         range_start_value = 0
+
         if valid_keys[0] == "S7":
             range_start_value = 1
+
         in_order = True
+        
         for i in range(range_start_value, len(decimals) - 1):
             if (decimals[i + 1] - decimals[i]) != 1:
                 in_order = False
@@ -256,12 +300,15 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
                 "timestamp": "",
                 "src_ip": "",
                 "src_port": "",
-                "src_os": "",
-                "src_mac": "",
+                # "src_os": "",
+                # "src_mac": "",
                 "dst_ip": "",
                 "dst_port": "",
-                "dst_os": "",
-                "dst_mac": "",
+                # "dst_os": "",
+                # "dst_mac": "",
+                "technique_id": "",
+                "technique_name": "",
+                "protocol": "",
                 "infected_host": "",
                 "stage": 8
             })
@@ -273,12 +320,15 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
                 "timestamp": "",
                 "src_ip": "",
                 "src_port": "",
-                "src_os": "",
-                "src_mac": "",
+                # "src_os": "",
+                # "src_mac": "",
                 "dst_ip": "",
                 "dst_port": "",
-                "dst_os": "",
-                "dst_mac": "",
+                # "dst_os": "",
+                # "dst_mac": "",
+                "technique_id": "",
+                "technique_name": "",
+                "protocol": "",
                 "infected_host": "",
                 "stage": 9
             })
