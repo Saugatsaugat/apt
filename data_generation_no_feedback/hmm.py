@@ -117,7 +117,7 @@ def e_step(log_A: np.ndarray, log_B: np.ndarray, obs: np.ndarray, log_alpha: np.
 
     return log_gamma, log_xi
 
-def m_step(all_obs:       list[np.ndarray], all_log_gamma: list[np.ndarray], all_log_xi:    list[np.ndarray], N: int, M: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def m_step(all_obs: list[np.ndarray], all_log_gamma: list[np.ndarray], all_log_xi:    list[np.ndarray], N: int, M: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 
     K = len(all_obs)
     log_eps  = np.log(SMOOTH_EPS)
