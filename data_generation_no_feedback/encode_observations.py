@@ -3,7 +3,7 @@ from config.constants import FilePaths
 
 # Encoding
 size = FilePaths.FILE_SIZE
-current_folder_name = "data_generation_no_feedback"
+current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 
 TRAINING_INPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "train.csv"
 TESTING_INPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "test.csv"

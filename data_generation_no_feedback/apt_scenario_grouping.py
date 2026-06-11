@@ -5,7 +5,7 @@ import os
 from config.constants import FilePaths
 
 size = FilePaths.FILE_SIZE
-current_folder_name = "data_generation_no_feedback"
+current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 target_folder_name = f"training_and_testing_{size}"
 INPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / target_folder_name
 OUTPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / target_folder_name

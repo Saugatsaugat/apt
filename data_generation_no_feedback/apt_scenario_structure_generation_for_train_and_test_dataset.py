@@ -8,7 +8,7 @@ start_all = time.time()
 print(f"Started at: {datetime.now()}")
 
 size = FilePaths.FILE_SIZE
-current_folder_name = "data_generation_no_feedback"
+current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 
 TRAIN_DATASET = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" /"train.csv"
 TEST_DATASET = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "test.csv"

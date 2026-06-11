@@ -10,7 +10,7 @@ import time
 start_all = time.time()
 print(f"Started at: {datetime.now()}")
 size = FilePaths.FILE_SIZE
-current_folder_name = "data_generation_no_feedback"
+current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 INPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / f"lifecycle_count_{size}"
 OUTPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}"
 

@@ -2,11 +2,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from config.constants import FilePaths
 
-BASE_DIR         = Path(__file__).parent
-TRAIN_ENC_CSV    = BASE_DIR / "encoded_train.csv"
-TEST_ENC_CSV     = BASE_DIR / "encoded_test.csv"
-TEST_SCENARIO_CSV= BASE_DIR / "apt_scenario_of_test.csv"
+size = FilePaths.FILE_SIZE
+current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
+
+BASE_DIR = FilePaths.FOLDER_PATH / current_folder_name /f"training_and_testing_{size}"
+TRAIN_ENC_CSV = FilePaths.FOLDER_PATH/ current_folder_name / f"training_and_testing_{size}" / "encoded_train_of_APT.csv"
+TEST_ENC_CSV = FilePaths.FOLDER_PATH/current_folder_name / f"training_and_testing_{size}" / "encoded_test_of_APT.csv"
+TEST_SCENARIO_CSV = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "apt_scenario_of_test.csv"
 
 N_STATES  = 8
 N_OBS     = 17
@@ -14,43 +18,25 @@ LOG_ZERO  = -np.inf
 SMOOTH_EPS= 1e-8
 
 observation_mapping = {
-    'disguised_exe_alert':              0,
-    'file_hash_alert':                  1,
-    'email_attachment_alert':           2,
-    'backdoor_alert':                   3,
-    'powershell_exe_alert':             4,
-    'log_tamper_alert':                 5,
-    'lolbins_alert':                    6,
-    'process_injection_alert':          7,
-    'brute_force_alert':                8,
-    'credential_dump_alert':            9,
-    'pass_hash_alert':                  10,
-    'wmi_alert':                        11,
-    'compressed_encrypted_data_alert':  12,
-    'data_stage_alert':                 13,
-    'dns_tunnel_alert':                 14,
-    'tor_alert':                        15,
-    'nc_alert':                         16,
+    'disguised_exe_alert': 0, 'file_hash_alert': 1,'email_attachment_alert': 2,
+    'backdoor_alert': 3, 'powershell_exe_alert': 4,
+    'log_tamper_alert': 5, 'lolbins_alert':  6,  'process_injection_alert': 7,
+    'brute_force_alert': 8, 'credential_dump_alert': 9,
+    'pass_hash_alert': 10, 'wmi_alert':  11,
+    'compressed_encrypted_data_alert':  12, 'data_stage_alert': 13,
+    'dns_tunnel_alert': 14, 'tor_alert':   15,
+    'nc_alert': 16,
 }
 
 state_map = {
-    'disguised_exe_alert':              0,
-    'file_hash_alert':                  0,
-    'email_attachment_alert':           0,
-    'backdoor_alert':                   1,
-    'powershell_exe_alert':             1,
-    'log_tamper_alert':                 2,
-    'lolbins_alert':                    2,
-    'process_injection_alert':          2,
-    'brute_force_alert':                3,
-    'credential_dump_alert':            3,
-    'pass_hash_alert':                  4,
-    'wmi_alert':                        4,
-    'compressed_encrypted_data_alert':  5,
-    'data_stage_alert':                 5,
-    'dns_tunnel_alert':                 6,
-    'tor_alert':                        6,
-    'nc_alert':                         7,
+    'disguised_exe_alert': 0,'file_hash_alert': 0, 'email_attachment_alert': 0,
+    'backdoor_alert': 1,'powershell_exe_alert': 1,
+    'log_tamper_alert': 2, 'lolbins_alert': 2, 'process_injection_alert': 2,
+    'brute_force_alert': 3, 'credential_dump_alert': 3,
+    'pass_hash_alert': 4, 'wmi_alert':  4,
+    'compressed_encrypted_data_alert':  5, 'data_stage_alert': 5,
+    'dns_tunnel_alert': 6, 'tor_alert': 6,
+    'nc_alert': 7,
 }
 
 def lse(log_vals: np.ndarray) -> float:
@@ -96,7 +82,6 @@ def forward(log_A: np.ndarray, log_B: np.ndarray, log_pi: np.ndarray, obs: np.nd
 
     T, N = len(obs), log_A.shape[0]
     log_alpha = np.full((T, N), LOG_ZERO)
-
     log_alpha[0] = log_pi + log_B[:, obs[0]]
 
     for t in range(1, T):
@@ -115,9 +100,7 @@ def backward(log_A: np.ndarray, log_B: np.ndarray, obs: np.ndarray) -> np.ndarra
 
     for t in range(T-2, -1, -1):
         for i in range(N):
-            log_beta[t, i] = lse(
-                log_A[i, :] + log_B[:, obs[t+1]] + log_beta[t+1, :]
-            )
+            log_beta[t, i] = lse(log_A[i, :] + log_B[:, obs[t+1]] + log_beta[t+1, :])
 
     return log_beta
 
@@ -130,19 +113,13 @@ def e_step(log_A: np.ndarray, log_B: np.ndarray, obs: np.ndarray, log_alpha: np.
     log_xi = np.full((T-1, N, N), LOG_ZERO)
     for t in range(T-1):
         for i in range(N):
-            log_xi[t, i, :] = (
-                log_alpha[t, i]
-                + log_A[i, :]
-                + log_B[:, obs[t+1]]
-                + log_beta[t+1, :]
-                - log_L
-            )
+            log_xi[t, i, :] = (log_alpha[t, i] + log_A[i, :] + log_B[:, obs[t+1]] + log_beta[t+1, :] - log_L )
 
     return log_gamma, log_xi
 
 def m_step(all_obs:       list[np.ndarray], all_log_gamma: list[np.ndarray], all_log_xi:    list[np.ndarray], N: int, M: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 
-    K        = len(all_obs)
+    K = len(all_obs)
     log_eps  = np.log(SMOOTH_EPS)
 
     gamma1_stack = np.array([lg[0] for lg in all_log_gamma])   # (K, N)
@@ -187,8 +164,6 @@ def m_step(all_obs:       list[np.ndarray], all_log_gamma: list[np.ndarray], all
 
 def baum_welch(all_obs:   list[np.ndarray], N: int, M: int, log_A: np.ndarray, log_B: np.ndarray, log_pi: np.ndarray, epsilon: float = 1e-5, max_iters: int = 100_000,
                verbose:   bool  = True) -> tuple[np.ndarray, np.ndarray, np.ndarray, int, list[float]]:
-
-    assert all(len(o) >= 2 for o in all_obs), "Every sequence must have length >= 2."
     converged_at     = 0
     log_likelihoods  = []
 
@@ -199,21 +174,35 @@ def baum_welch(all_obs:   list[np.ndarray], N: int, M: int, log_A: np.ndarray, l
 
         for obs in all_obs:
             log_alpha, log_L = forward(log_A, log_B, log_pi, obs)
-            log_beta          = backward(log_A, log_B, obs)
-            log_gamma, log_xi = e_step(log_A, log_B, obs,
-                                       log_alpha, log_beta, log_L)
+            log_beta = backward(log_A, log_B, obs)
+            log_gamma, log_xi = e_step(log_A, log_B, obs, log_alpha, log_beta, log_L)
             all_log_gamma.append(log_gamma)
             all_log_xi.append(log_xi)
             total_logL += log_L
 
         log_likelihoods.append(total_logL)
 
-        if verbose and (iteration % 100 == 0 or iteration < 10):
-            print(f"  Iter {iteration:6d}  |  log-likelihood = {total_logL:.6f}")
+        # if verbose and (iteration % 100 == 0 or iteration < 10):
+        #     print(f"  Iter {iteration:6d}  |  log-likelihood = {total_logL:.6f}")
 
         if iteration > 0:
+            '''
+            Baum-Welch is a special case of the EM algorithm. EM has a mathematical proof that says:
+            log_likelihood at iteration (m+1)  >=  log_likelihood at iteration (m)
+            Every single iteration must stay the same or increase. Never decrease. This is not optional — it is a mathematical guarantee.
+            So if it decreases, something is wrong in the code.
+            
+            delta > 0  →  increased   (good, expected)
+            delta = 0  →  flat        (good, converging)
+            delta < 0  →  DECREASED   (bad, should never happen)
+            
+            Why -1e-6 and not 0?
+            Floating point arithmetic is not perfectly exact. A tiny decrease like -0.000000001 can happen purely from rounding — not from a real bug.
+            if warning msg: something went wrong in the M-step.
+            '''
             delta = log_likelihoods[-1] - log_likelihoods[-2]
             if delta < -1e-6:
+                # -1e-6
                 print(f"  [WARNING] Log-likelihood DECREASED by {abs(delta):.2e} "
                       f"at iter {iteration} — possible numerical error.")
             if abs(delta) < epsilon:
@@ -249,21 +238,42 @@ def viterbi(log_pi:  np.ndarray, log_A:   np.ndarray, log_B:   np.ndarray, obs_s
 
     return states
 
+'''
+Given only the first k alerts of an APT attack, can the HMM correctly identify what stage the attacker is at after those k steps?
+Might be a good measure.
+'''
+# def compute_table3_accuracy(log_pi, log_A, log_B, observation_sequences, true_state_sequences, k):
+#     n_correct = 0
+#     N_total   = 0
+#
+#     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
+#         if len(obs_seq) < k:
+#             continue
+#
+#         obs_k        = obs_seq[:k]
+#         truth_final  = true_states[k - 1]
+#
+#         pred_k       = viterbi(log_pi, log_A, log_B, obs_k)
+#         pred_final   = pred_k[-1]
+#
+#         if pred_final == truth_final:
+#             n_correct += 1
+#         N_total += 1
+#
+#     accuracy = n_correct / N_total if N_total > 0 else 0.0
+#     return accuracy, n_correct, N_total
+
 def compute_table3_accuracy(log_pi, log_A, log_B, observation_sequences, true_state_sequences, k):
     n_correct = 0
-    N_total   = 0
-
+    N_total =0
     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
         if len(obs_seq) < k:
             continue
 
-        obs_k        = obs_seq[:k]
-        truth_final  = true_states[k - 1]
+        obs_k = obs_seq[:k]
+        pred_k = viterbi(log_pi, log_A, log_B, obs_k)
 
-        pred_k       = viterbi(log_pi, log_A, log_B, obs_k)
-        pred_final   = pred_k[-1]
-
-        if pred_final == truth_final:
+        if np.array_equal(pred_k, true_states[:k]):
             n_correct += 1
         N_total += 1
 
@@ -278,7 +288,6 @@ def forward_step_log(log_alpha_prev: np.ndarray, log_A: np.ndarray, log_B: np.nd
     ])
     log_alpha_t -= lse(log_alpha_t)
     return log_alpha_t
-
 
 def algorithm3_next_step(log_pi, log_A, log_B, obs_seq):
     log_alpha = log_pi + log_B[:, obs_seq[0]]
@@ -308,7 +317,7 @@ def table4_next_step_accuracy(log_pi, log_A, log_B, observation_sequences, state
         if len(obs_seq) <= k:
             continue
 
-        obs_k     = obs_seq[:k]
+        obs_k  = obs_seq[:k]
         true_next = true_states[k]
 
         _, top1, top2 = algorithm3_next_step(log_pi, log_A, log_B, obs_k)
@@ -333,17 +342,16 @@ def plot_log_likelihood(log_likelihoods: list[float]):
     plt.tight_layout()
     plt.savefig(BASE_DIR / "hmm_convergence.png", dpi=150)
     plt.show()
-    print("  Plot saved → hmm_convergence.png")
+    print("  Plot saved -> hmm_convergence.png")
 
 def load_training_sequences(csv_path: Path) -> list[np.ndarray]:
     df = pd.read_csv(csv_path)
     sequences = []
     for _, row in df.iterrows():
         seq = row.dropna().astype(int).tolist()
-        if len(seq) >= 2:
+        if len(seq) > 2:
             sequences.append(np.array(seq, dtype=int))
     return sequences
-
 
 def load_test_scenario(csv_path: Path, obs_mapping: dict, st_map: dict) -> tuple[list, list]:
     df = pd.read_csv(csv_path)
@@ -361,26 +369,16 @@ def load_test_scenario(csv_path: Path, obs_mapping: dict, st_map: dict) -> tuple
     return test_obs_seqs, true_state_seqs
 
 def main():
-    print("=" * 65)
-    print("  HMM APT Threat Detection  —  Log-Domain, Multiple Sequences")
-    print("=" * 65)
 
-    print(f"\n[1] Loading training data from: {TRAIN_ENC_CSV}")
-    if not TRAIN_ENC_CSV.exists():
-        raise FileNotFoundError(
-            f"Training CSV not found: {TRAIN_ENC_CSV}\n"
-            f"Edit TRAIN_ENC_CSV at the top of this file."
-        )
+    print(f"\n[1] Loading Training Data: {TRAIN_ENC_CSV}")
     all_train_obs = load_training_sequences(TRAIN_ENC_CSV)
-    lengths = [len(s) for s in all_train_obs]
-    print(f"  Sequences loaded : {len(all_train_obs)}")
-    print(f"  Length range     : min={min(lengths)}, max={max(lengths)}, "
-          f"mean={np.mean(lengths):.1f}")
+    print(f"Training Data loaded")
 
-    print("\n[2] Initialising HMM parameters …")
+    print("\n[2] Initializing HMM parameters")
     log_A, log_B, log_pi = get_initial_hmm_params()
+    print(f"Completed")
 
-    print("\n[3] Baum-Welch EM training (multiple sequences, log domain) …")
+    print("\n[3] Baum-Welch Starts")
     log_pi_t, log_A_t, log_B_t, converged_at, log_likelihoods = baum_welch(
         all_obs   = all_train_obs,
         N         = N_STATES,
@@ -394,18 +392,14 @@ def main():
     )
 
     print(f"\n  Converged at iteration : {converged_at}")
-    print(f"  Final log-likelihood   : {log_likelihoods[-1]:.6f}")
-    print(f"\n  Â =\n{np.exp(log_A_t).round(6)}")
-    print(f"\n  B̂ =\n{np.exp(log_B_t).round(6)}")
-    print(f"\n  π̂ = {np.exp(log_pi_t).round(6)}")
+    # print(f"  Final log-likelihood   : {log_likelihoods[-1]:.6f}")
+    print(f"\n  Final A =\n{np.exp(log_A_t).round(6)}")
+    print(f"\n  Final B =\n{np.exp(log_B_t).round(6)}")
+    print(f"\n  Final Pi = {np.exp(log_pi_t).round(6)}")
 
     print(f"\n[4] Loading test scenarios from: {TEST_SCENARIO_CSV}")
-    if not TEST_SCENARIO_CSV.exists():
-        raise FileNotFoundError(f"Test scenario CSV not found: {TEST_SCENARIO_CSV}")
-    test_obs_seqs, true_state_seqs = load_test_scenario(
-        TEST_SCENARIO_CSV, observation_mapping, state_map
-    )
-    print(f"  Test scenarios loaded: {len(test_obs_seqs)}")
+    test_obs_seqs, true_state_seqs = load_test_scenario(TEST_SCENARIO_CSV, observation_mapping, state_map)
+    print(f"Test scenarios loaded")
 
     print("\n[5] Most Likely Stage Prediction (Table 3):")
     for k in [3, 4, 5, 6, 7]:

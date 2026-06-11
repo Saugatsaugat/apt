@@ -9,7 +9,7 @@ start_all = time.time()
 print(f"Started at: {datetime.now()}")
 
 size = FilePaths.FILE_SIZE
-current_folder_name = "data_generation_no_feedback"
+current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 
 INPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / f"lifecycle_count_{size}"
 OUTPUT_DIR = FilePaths.FOLDER_PATH / current_folder_name / f"apt_scenario_structure"
@@ -21,8 +21,8 @@ files = glob.glob(file_pattern)
 print(f"Found {len(files)} files.")
 
 for file in files:
-    if "lifecycle_1_alerts.csv" in file:
-        continue
+    # if "lifecycle_1_alerts.csv" in file:
+    #     continue
 
     print(f"Processing: {file}")
     df = pd.read_csv(file)
