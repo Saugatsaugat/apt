@@ -13,16 +13,17 @@ excluded_alert_types = ["nc_alert"]
 for index, row in df.iterrows():
     current_cycle.append(row)
     if row["alert_type"] in excluded_alert_types:
-        alert_count = len(current_cycle)-1
+        alert_count = len(current_cycle)
 
         current_cycle_df = pd.DataFrame(current_cycle)
         grouped_cycles.setdefault(alert_count, []).append(current_cycle_df)
 
         current_cycle = []
 
-    elif row["step"] == "S5" or len(current_cycle) == 5:
+    elif row["step"] in["S5", "S6"] or len(current_cycle) == 5:
+        alert_count = len(current_cycle)
         current_cycle_df = pd.DataFrame(current_cycle)
-        grouped_cycles.setdefault(5, []).append(current_cycle_df)
+        grouped_cycles.setdefault(alert_count, []).append(current_cycle_df)
 
         current_cycle = []
 
