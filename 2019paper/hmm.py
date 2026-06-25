@@ -47,6 +47,7 @@ def lse(log_vals: np.ndarray) -> float:
     x_star = finite.max()
     return x_star + np.log(np.sum(np.exp(finite - x_star)))
 
+# initial hmm parameters
 def get_initial_hmm_params():
     A = np.array([
         [0.0014, 0.99,   0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0016],
