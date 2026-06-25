@@ -8,36 +8,34 @@ size = FilePaths.FILE_SIZE
 current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 
 BASE_DIR = FilePaths.FOLDER_PATH / current_folder_name /f"training_and_testing_{size}"
-TRAIN_ENC_CSV = FilePaths.FOLDER_PATH/ current_folder_name / f"training_and_testing_{size}" / "encoded_train_of_APT.csv"
-TEST_ENC_CSV = FilePaths.FOLDER_PATH/current_folder_name / f"training_and_testing_{size}" / "encoded_test_of_APT.csv"
-TEST_SCENARIO_CSV = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "apt_scenario_of_test.csv"
+# TRAIN_ENC_CSV = FilePaths.FOLDER_PATH/ current_folder_name / f"training_and_testing_{size}" / "encoded_train_of_APT.csv"
+# TEST_ENC_CSV = FilePaths.FOLDER_PATH/current_folder_name / f"training_and_testing_{size}" / "encoded_test_of_APT.csv"
+# TEST_SCENARIO_CSV = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "apt_scenario_of_test.csv"
 
-N_STATES  = 8
-N_OBS     = 17
+TRAIN_ENC_CSV = "encoded_train_of_APT.csv"
+TEST_ENC_CSV = "encoded_test_of_APT.csv"
+TEST_SCENARIO_CSV = "test.csv"
+
+N_STATES  = 6
+N_OBS     = 11
 LOG_ZERO  = -np.inf
-SMOOTH_EPS= 1e-8
+SMOOTH_EPS= 1e-5
 
-observation_mapping = {
-    'disguised_exe_alert': 0, 'file_hash_alert': 1,'email_attachment_alert': 2,
-    'backdoor_alert': 3, 'powershell_exe_alert': 4,
-    'log_tamper_alert': 5, 'lolbins_alert':  6,  'process_injection_alert': 7,
-    'brute_force_alert': 8, 'credential_dump_alert': 9,
-    'pass_hash_alert': 10, 'wmi_alert':  11,
-    'compressed_encrypted_data_alert':  12, 'data_stage_alert': 13,
-    'dns_tunnel_alert': 14, 'tor_alert':   15,
-    'nc_alert': 16,
-}
+observation_mapping = {'disguised_exe_alert': 1,'hash_alert': 2, 'domain_alert': 3,
+                            'ip_alert': 4,'ssl_alert': 5, 'domain_flux_alert':6,
+                            'brute_force_alert': 7, 'pass_hash_alert': 8,
+                            "scan_alert": 9,
+                            'tor_alert': 10,
+                            'nc_alert': 11
+                    }
 
-state_map = {
-    'disguised_exe_alert': 0,'file_hash_alert': 0, 'email_attachment_alert': 0,
-    'backdoor_alert': 1,'powershell_exe_alert': 1,
-    'log_tamper_alert': 2, 'lolbins_alert': 2, 'process_injection_alert': 2,
-    'brute_force_alert': 3, 'credential_dump_alert': 3,
-    'pass_hash_alert': 4, 'wmi_alert':  4,
-    'compressed_encrypted_data_alert':  5, 'data_stage_alert': 5,
-    'dns_tunnel_alert': 6, 'tor_alert': 6,
-    'nc_alert': 7,
-}
+state_map = {'disguised_exe_alert': 1,'hash_alert': 1, 'domain_alert': 1,
+                            'ip_alert': 2,'ssl_alert': 2, 'domain_flux_alert':2,
+                            'brute_force_alert': 3, 'pass_hash_alert': 3,
+                            "scan_alert": 4,
+                            'tor_alert': 5,
+                            'nc_alert': 6
+             }
 
 def lse(log_vals: np.ndarray) -> float:
     log_vals = np.asarray(log_vals, dtype=np.float64)
@@ -50,28 +48,24 @@ def lse(log_vals: np.ndarray) -> float:
 # initial hmm parameters
 def get_initial_hmm_params():
     A = np.array([
-        [0.0014, 0.99,   0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0016],
-        [0.0014, 0.0014, 0.49,   0.0014, 0.0014, 0.0014, 0.0016, 0.5   ],
-        [0.0014, 0.0016, 0.0014, 0.42,   0.0014, 0.0014, 0.0014, 0.57  ],
-        [0.0014, 0.0014, 0.0014, 0.0016, 0.47,   0.0014, 0.0014, 0.52  ],
-        [0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.47,   0.0016, 0.52  ],
-        [0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0016, 0.36,   0.63  ],
-        [0.99,   0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0016],
-        [0.99,   0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0016],
+        [0.001, 0.903, 0.001, 0.001, 0.001, 0.093],
+        [0.001, 0.001, 0.351, 0.280, 0.206, 0.161],
+        [0.001, 0.001, 0.001, 0.459, 0.311, 0.228],
+        [0.001, 0.001, 0.001, 0.001, 0.773, 0.223],
+        [0.167, 0.167, 0.167, 0.167, 0.167, 0.167],
+        [0.167, 0.167, 0.167, 0.167, 0.167, 0.167]
     ])
 
     B = np.array([
-        [0.33, 0.33, 0.33, 0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0009],
-        [0.002,0.002,0.002,0.5,   0.48,  0.002, 0.002, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001 ],
-        [0.0007,0.0007,0.0007,0.0007,0.0007,0.33,0.33,0.33,0.007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007,0.0007],
-        [0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.51,0.48,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0016],
-        [0.0006,0.0006,0.0006,0.0006,0.0016,0.0006,0.0006,0.0006,0.0006,0.0006,0.49,0.5,0.0006,0.0006,0.0006,0.0006,0.0006],
-        [0.0016,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.48,0.51,0.0006,0.0006,0.0006],
-        [0.0016,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.5,0.49,0.0006],
-        [0.0006,0.0016,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.0006,0.99],
+        [0.622, 0.300, 0.070, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.505, 0.366, 0.121, 0.001, 0.001, 0.001, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.701, 0.290, 0.001, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001],
+        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990]
     ])
 
-    pi = np.array([0.99, 0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0016])
+    pi = np.array([0.995, 0.001, 0.001, 0.001, 0.001, 0.001])
 
     A  /= A.sum(axis=1, keepdims=True)
     B  /= B.sum(axis=1, keepdims=True)
@@ -239,31 +233,6 @@ def viterbi(log_pi:  np.ndarray, log_A:   np.ndarray, log_B:   np.ndarray, obs_s
 
     return states
 
-'''
-Given only the first k alerts of an APT attack, can the HMM correctly identify what stage the attacker is at after those k steps?
-Might be a good measure.
-'''
-# def compute_table3_accuracy(log_pi, log_A, log_B, observation_sequences, true_state_sequences, k):
-#     n_correct = 0
-#     N_total   = 0
-#
-#     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
-#         if len(obs_seq) < k:
-#             continue
-#
-#         obs_k        = obs_seq[:k]
-#         truth_final  = true_states[k - 1]
-#
-#         pred_k       = viterbi(log_pi, log_A, log_B, obs_k)
-#         pred_final   = pred_k[-1]
-#
-#         if pred_final == truth_final:
-#             n_correct += 1
-#         N_total += 1
-#
-#     accuracy = n_correct / N_total if N_total > 0 else 0.0
-#     return accuracy, n_correct, N_total
-
 def compute_table3_accuracy(log_pi, log_A, log_B, observation_sequences, true_state_sequences, k):
     n_correct = 0
     N_total =0
@@ -388,7 +357,7 @@ def main():
         log_B     = log_B,
         log_pi    = log_pi,
         epsilon   = 1e-5,
-        max_iters = 100_000,
+        max_iters = 1000,
         verbose   = True,
     )
 

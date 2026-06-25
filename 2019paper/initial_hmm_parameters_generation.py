@@ -1,38 +1,28 @@
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from config.constants import FilePaths
-from sklearn.model_selection import train_test_split
 
-size = FilePaths.FILE_SIZE
-current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
-TRAIN_CSV = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "apt_scenario_of_train.csv"
-TEST_CSV = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}" / "apt_scenario_of_test.csv"
+TRAIN_CSV =  "train.csv"
+TEST_CSV = "test.csv"
 
-observation_mapping = {
-    'disguised_exe_alert': 0, 'file_hash_alert': 1,'email_attachment_alert': 2,
-    'backdoor_alert': 3, 'powershell_exe_alert': 4,
-    'log_tamper_alert': 5, 'lolbins_alert':  6,  'process_injection_alert': 7,
-    'brute_force_alert': 8, 'credential_dump_alert': 9,
-    'pass_hash_alert': 10, 'wmi_alert':  11,
-    'compressed_encrypted_data_alert':  12, 'data_stage_alert': 13,
-    'dns_tunnel_alert': 14, 'tor_alert':   15,
-    'nc_alert': 16,
-}
+observation_mapping = {'disguised_exe_alert': 0,'hash_alert': 1, 'domain_alert': 2,
+                            'ip_alert': 3,'ssl_alert': 4, 'domain_flux_alert':5,
+                            'brute_force_alert': 6, 'pass_hash_alert': 7,
+                            "scan_alert": 8,
+                            'tor_alert': 9,
+                            'nc_alert': 10
+                    }
 
-state_map = {
-    'disguised_exe_alert': 0,'file_hash_alert': 0, 'email_attachment_alert': 0,
-    'backdoor_alert': 1,'powershell_exe_alert': 1,
-    'log_tamper_alert': 2, 'lolbins_alert': 2, 'process_injection_alert': 2,
-    'brute_force_alert': 3, 'credential_dump_alert': 3,
-    'pass_hash_alert': 4, 'wmi_alert':  4,
-    'compressed_encrypted_data_alert':  5, 'data_stage_alert': 5,
-    'dns_tunnel_alert': 6, 'tor_alert': 6,
-    'nc_alert': 7,
-}
+state_map = {'disguised_exe_alert': 0,'hash_alert': 0, 'domain_alert': 0,
+                            'ip_alert': 1,'ssl_alert': 1, 'domain_flux_alert':1,
+                            'brute_force_alert': 2, 'pass_hash_alert': 2,
+                            "scan_alert": 3,
+                            'tor_alert': 4,
+                            'nc_alert': 5
+             }
 
-N_STATES = 8
-N_OBS    = 17
+N_STATES = 6
+N_OBS    = 11
 
 def load_sequences(csv_path: Path, obs_mapping: dict,  st_map: dict) -> tuple[list[np.ndarray], list[np.ndarray]]:
     df   = pd.read_csv(csv_path)
@@ -113,18 +103,15 @@ def check_params(pi: np.ndarray,
           f"{'PASS ✓' if B.min() > 0 else 'FAIL ✗'}")
 
 STAGE_NAMES = [
-    "Stage 0: Initial Access",
-    "Stage 1: Establish Foothold",
-    "Stage 2: Covering Tracks",
-    "Stage 3: Privilege Escalation",
-    "Stage 4: Lateral Movement",
-    "Stage 5: Data Collection & Preparation",
-    "Stage 6: Data Exfiltration",
-    "Stage 7: Non-Complete",
+    "Stage 1: Point of Entry",
+    "Stage 2: C&C Communication",
+    "Stage 3: Lateral Movement",
+    "Stage 4: Data Discovery",
+    "Stage 5: Data Exfiltration",
+    "Stage 6: Non-Complete"
 ]
 
 OBS_NAMES = list(observation_mapping.keys())
-
 
 def print_summary(pi, A, B,
                   obs_seqs, state_seqs):
