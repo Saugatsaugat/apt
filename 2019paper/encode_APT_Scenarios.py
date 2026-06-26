@@ -6,12 +6,12 @@ TEST_FILE = "test.csv"
 TRAIN_OUTPUT = "encoded_train_of_APT.csv"
 TEST_OUTPUT = "encoded_test_of_APT.csv"
 
-alert_type_manual_mapping = {'disguised_exe_alert': 1,'hash_alert': 2, 'domain_alert': 3,
-                            'ip_alert': 4,'ssl_alert': 5, 'domain_flux_alert':6,
-                            'brute_force_alert': 7, 'pass_hash_alert': 8,
-                            "scan_alert": 9,
-                            'tor_alert': 10,
-                            'nc_alert': 11}
+alert_type_manual_mapping = {'disguised_exe_alert': 0,'hash_alert': 1, 'domain_alert': 2,
+                            'ip_alert': 3,'ssl_alert': 4, 'domain_flux_alert':5,
+                            'brute_force_alert': 6, 'pass_hash_alert': 7,
+                            "scan_alert": 8,
+                            'tor_alert': 9,
+                            'nc_alert': 10}
 
 def encode_dataset(input_file, output_file):
     df = pd.read_csv(input_file)

@@ -11,7 +11,7 @@ df = df.sort_values(
 ).reset_index(drop=True)
 
 #0.7 because 0.8 did not gave sufficient dataset.
-split_idx = int(len(df) * 0.7)
+split_idx = int(len(df) * 0.75)
 
 train_df = df.iloc[:split_idx].copy()
 test_df = df.iloc[split_idx:].copy()

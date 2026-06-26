@@ -19,22 +19,22 @@ TEST_SCENARIO_CSV = "test.csv"
 N_STATES  = 6
 N_OBS     = 11
 LOG_ZERO  = -np.inf
-SMOOTH_EPS= 1e-5
+SMOOTH_EPS= 1e-2
 
-observation_mapping = {'disguised_exe_alert': 1,'hash_alert': 2, 'domain_alert': 3,
-                            'ip_alert': 4,'ssl_alert': 5, 'domain_flux_alert':6,
-                            'brute_force_alert': 7, 'pass_hash_alert': 8,
-                            "scan_alert": 9,
-                            'tor_alert': 10,
-                            'nc_alert': 11
+observation_mapping = {'disguised_exe_alert': 0,'hash_alert': 1, 'domain_alert': 2,
+                            'ip_alert': 3,'ssl_alert': 4, 'domain_flux_alert':5,
+                            'brute_force_alert': 6, 'pass_hash_alert': 7,
+                            "scan_alert": 8,
+                            'tor_alert': 9,
+                            'nc_alert': 10
                     }
 
-state_map = {'disguised_exe_alert': 1,'hash_alert': 1, 'domain_alert': 1,
-                            'ip_alert': 2,'ssl_alert': 2, 'domain_flux_alert':2,
-                            'brute_force_alert': 3, 'pass_hash_alert': 3,
-                            "scan_alert": 4,
-                            'tor_alert': 5,
-                            'nc_alert': 6
+state_map = {'disguised_exe_alert': 0,'hash_alert': 0, 'domain_alert': 0,
+                            'ip_alert': 1,'ssl_alert': 1, 'domain_flux_alert':1,
+                            'brute_force_alert': 2, 'pass_hash_alert': 2,
+                            "scan_alert": 3,
+                            'tor_alert': 4,
+                            'nc_alert': 5
              }
 
 def lse(log_vals: np.ndarray) -> float:
@@ -47,26 +47,46 @@ def lse(log_vals: np.ndarray) -> float:
 
 # initial hmm parameters
 def get_initial_hmm_params():
+    # 0.7
+    # A = np.array([
+    #     [0.001, 0.903, 0.001, 0.001, 0.001, 0.093],
+    #     [0.001, 0.001, 0.351, 0.280, 0.206, 0.161],
+    #     [0.001, 0.001, 0.001, 0.459, 0.311, 0.228],
+    #     [0.001, 0.001, 0.001, 0.001, 0.773, 0.223],
+    #     [0.167, 0.167, 0.167, 0.167, 0.167, 0.167],
+    #     [0.167, 0.167, 0.167, 0.167, 0.167, 0.167]
+    # ])
+    #
+    # B = np.array([
+    #     [0.622, 0.300, 0.070, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+    #     [0.001, 0.001, 0.001, 0.505, 0.366, 0.121, 0.001, 0.001, 0.001, 0.001, 0.001],
+    #     [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.701, 0.290, 0.001, 0.001, 0.001],
+    #     [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001, 0.001],
+    #     [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001],
+    #     [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990]
+    # ])
+    #
+    # pi = np.array([0.995, 0.001, 0.001, 0.001, 0.001, 0.001])
+
     A = np.array([
-        [0.001, 0.903, 0.001, 0.001, 0.001, 0.093],
-        [0.001, 0.001, 0.351, 0.280, 0.206, 0.161],
-        [0.001, 0.001, 0.001, 0.459, 0.311, 0.228],
-        [0.001, 0.001, 0.001, 0.001, 0.773, 0.223],
+        [0.001, 0.906, 0.001, 0.001, 0.001, 0.090],
+        [0.001, 0.001, 0.367, 0.274, 0.203, 0.155],
+        [0.001, 0.001, 0.001, 0.479, 0.287, 0.230],
+        [0.001, 0.001, 0.001, 0.001, 0.763, 0.223],
         [0.167, 0.167, 0.167, 0.167, 0.167, 0.167],
         [0.167, 0.167, 0.167, 0.167, 0.167, 0.167]
     ])
 
     B = np.array([
-        [0.622, 0.300, 0.070, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.505, 0.366, 0.121, 0.001, 0.001, 0.001, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.701, 0.290, 0.001, 0.001, 0.001],
+        [0.611, 0.309, 0.071, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.493, 0.380, 0.120, 0.001, 0.001, 0.001, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.705, 0.286, 0.001, 0.001, 0.001],
         [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001, 0.001],
         [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001],
         [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990]
     ])
 
     pi = np.array([0.995, 0.001, 0.001, 0.001, 0.001, 0.001])
-
     A  /= A.sum(axis=1, keepdims=True)
     B  /= B.sum(axis=1, keepdims=True)
     pi /= pi.sum()
@@ -112,31 +132,34 @@ def e_step(log_A: np.ndarray, log_B: np.ndarray, obs: np.ndarray, log_alpha: np.
 
     return log_gamma, log_xi
 
-def m_step(all_obs: list[np.ndarray], all_log_gamma: list[np.ndarray], all_log_xi:    list[np.ndarray], N: int, M: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def m_step(all_obs: list[np.ndarray], all_log_gamma: list[np.ndarray], all_log_xi: list[np.ndarray], N: int, M: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 
     K = len(all_obs)
-    log_eps  = np.log(SMOOTH_EPS)
+    log_eps = np.log(SMOOTH_EPS)
 
+    # --- Pi (with smoothing + renormalise) ---
     gamma1_stack = np.array([lg[0] for lg in all_log_gamma])   # (K, N)
-    new_log_pi = np.array([
+    log_pi_raw = np.array([
         lse(gamma1_stack[:, i]) - np.log(K)
         for i in range(N)
     ])
+    log_pi_smooth  = np.array([lse(np.array([v, log_eps])) for v in log_pi_raw])
+    new_log_pi     = log_pi_smooth - lse(log_pi_smooth)   # renormalise
 
+    # --- A (with smoothing + renormalise) ---
     new_log_A = np.full((N, N), LOG_ZERO)
     for i in range(N):
-        den_vals = [lse(lg[:-1, i]) for lg in all_log_gamma]   # t=0..T-2
-        log_den_i = lse(np.array(den_vals))
-
+        log_num_A = np.full(N, LOG_ZERO)
         for j in range(N):
-            num_vals = [lse(lx[:, i, j]) for lx in all_log_xi]
-            new_log_A[i, j] = lse(np.array(num_vals)) - log_den_i
+            num_vals     = [lse(lx[:, i, j]) for lx in all_log_xi]
+            log_num_A[j] = lse(np.array(num_vals))
 
+        log_num_A_smooth = np.array([lse(np.array([v, log_eps])) for v in log_num_A])
+        new_log_A[i]     = log_num_A_smooth - lse(log_num_A_smooth)  # renormalise
+
+    # --- B (with smoothing + renormalise) ---
     new_log_B = np.full((N, M), LOG_ZERO)
     for j in range(N):
-        den_vals = [lse(lg[:, j]) for lg in all_log_gamma]     # all T steps
-        log_den_j = lse(np.array(den_vals))
-
         log_num = np.full(M, LOG_ZERO)
         for k in range(M):
             num_vals = []
@@ -147,13 +170,8 @@ def m_step(all_obs: list[np.ndarray], all_log_gamma: list[np.ndarray], all_log_x
             if num_vals:
                 log_num[k] = lse(np.array(num_vals))
 
-        log_num_smooth = np.array([
-            lse(np.array([log_num[k], log_eps]))
-            for k in range(M)
-        ])
-
-        log_new_den = lse(log_num_smooth)
-        new_log_B[j] = log_num_smooth - log_new_den
+        log_num_smooth = np.array([lse(np.array([log_num[k], log_eps])) for k in range(M)])
+        new_log_B[j]   = log_num_smooth - lse(log_num_smooth)  # renormalise
 
     return new_log_pi, new_log_A, new_log_B
 
@@ -319,7 +337,7 @@ def load_training_sequences(csv_path: Path) -> list[np.ndarray]:
     sequences = []
     for _, row in df.iterrows():
         seq = row.dropna().astype(int).tolist()
-        if len(seq) > 2:
+        if len(seq) > 1:
             sequences.append(np.array(seq, dtype=int))
     return sequences
 
@@ -372,7 +390,7 @@ def main():
     print(f"Test scenarios loaded")
 
     print("\n[5] Most Likely Stage Prediction (Table 3):")
-    for k in [3, 4, 5, 6, 7]:
+    for k in [2, 3, 4, 5]:
         acc, n, N = compute_table3_accuracy(
             log_pi_t, log_A_t, log_B_t,
             test_obs_seqs, true_state_seqs, k
@@ -380,7 +398,7 @@ def main():
         print(f"  k={k}: accuracy={acc:.4f}  ({n}/{N})")
 
     print("\n[6] Next Stage Prediction (Table 4):")
-    for k in [3, 4, 5, 6]:
+    for k in [2,3,4]:
         t1, t2, total = table4_next_step_accuracy(
             log_pi_t, log_A_t, log_B_t,
             test_obs_seqs, true_state_seqs, k=k
