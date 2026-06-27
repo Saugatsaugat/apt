@@ -3,11 +3,12 @@ from datetime import datetime, timedelta
 import time
 from collections import defaultdict, deque
 from config.constants import FilePaths
+import gc
 
 size = FilePaths.FILE_SIZE
 current_folder_name = "data_generation_feedback_but_optimized_observations"
 
-INPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"dataset_generated_{size}.csv"
+INPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"dataset_{size}.csv"
 
 OUTPUT_FILTERED = FilePaths.FOLDER_PATH / current_folder_name / f"filtered_alerts_to_AC_{size}.csv"
 OUTPUT_CLUSTERED = FilePaths.FOLDER_PATH / current_folder_name / f"clustered_dataset_{size}.csv"
@@ -19,7 +20,6 @@ OVERLAPPED_STAGE_CORRECTION_CLUSTERED = (
 )
 
 CORRELATION_TIME = timedelta(days=7)
-
 output_files = [
     OUTPUT_FILTERED,
     OUTPUT_CLUSTERED,
@@ -28,34 +28,11 @@ output_files = [
     PROCESSED_FILTERED_CLUSTER,
     OVERLAPPED_STAGE_CORRECTION_CLUSTERED,
 ]
-
 for file in output_files:
     if not file.exists():
         file.parent.mkdir(parents=True, exist_ok=True)
         file.touch()
         print(f"Created: {file}")
-
-print("\nLoading dataset...")
-
-alerts_df = pd.read_csv(
-    INPUT_FILE,
-    engine="pyarrow",
-)
-
-alerts_df.columns = alerts_df.columns.str.strip()
-
-alerts_df["timestamp"] = pd.to_datetime(
-    alerts_df["timestamp"],
-    errors="coerce"
-)
-
-alerts_df = alerts_df.sort_values(
-    by="timestamp",
-    kind="mergesort"  
-).reset_index(drop=True)
-
-print(f"Loaded {len(alerts_df):,} alerts")
-
 alert_steps = {
     "disguised_exe_alert": "S0",
     "file_hash_alert": "S0",
@@ -83,13 +60,30 @@ alert_steps = {
     "binary_modify_alert": "S7"
 }
 
+clusters_by_host = defaultdict(deque)
+
+def expire_clusters(first_row_time):
+    all_expired = []
+
+    for host in list(clusters_by_host.keys()):
+        active = deque()
+
+        for cluster in reversed(clusters_by_host[host]):
+            if (first_row_time - cluster["first_time"]) <= CORRELATION_TIME:
+                active.appendleft(cluster)  # preserve order
+            else:
+                row = {k: v for k, v in cluster["steps"].items()}
+                row["first_time"] = cluster["first_time"]
+                all_expired.append(row)
+
+        clusters_by_host[host] = active
+
+    if all_expired:
+        df = pd.DataFrame(all_expired)
+        write_header = not OUTPUT_CLUSTERED.exists() or OUTPUT_CLUSTERED.stat().st_size == 0
+        df.to_csv(OUTPUT_CLUSTERED, mode="a", header=write_header, index=False)
+
 def alerts_clustering(alerts_to_AC):
-
-    clustered_dataset = []
-
-    clusters_by_host = defaultdict(deque)
-    # rows = alerts_to_AC.itertuples(index=False, name=None)
-
     columns = alerts_to_AC.columns.tolist()
     col_index = {c: i for i, c in enumerate(columns)}
 
@@ -116,10 +110,10 @@ def alerts_clustering(alerts_to_AC):
         infected_host = row[host_idx]
         candidate_clusters = clusters_by_host[infected_host]
 
-        candidate_clusters = deque(
+        filtered_clusters = deque(
             cluster
             for cluster in candidate_clusters
-            if (new_time - cluster["last_time"]) <= CORRELATION_TIME
+            if (new_time - cluster["first_time"]) <= CORRELATION_TIME
         )
 
         alert_data = {
@@ -138,10 +132,14 @@ def alerts_clustering(alerts_to_AC):
         }
         added = False
 
-        for cluster in reversed(candidate_clusters):
+        for cluster in reversed(filtered_clusters):
             steps = cluster["steps"]
+            if step not in steps:
+                steps[step] = alert_data
+                added = True
+                break
 
-            if step in cluster["steps"]:
+            else:
                 if step == "S1" and "S7" not in steps:
                     alert_data["stage"] = 7
                     steps[step] = alert_data
@@ -150,17 +148,18 @@ def alerts_clustering(alerts_to_AC):
                 continue
 
         if not added:
-            cluster = {"steps": {step: alert_data},
-                        "last_time": new_time }
-
+            cluster = {"steps": {step: alert_data}, "first_time": new_time }
             candidate_clusters.append(cluster)
-            clustered_dataset.append(cluster["steps"])
 
-    print(f"AC completed: {len(clustered_dataset):,} clusters formed")
-    pd.DataFrame(clustered_dataset).to_csv(
-        OUTPUT_CLUSTERED,
-        index=False
-    )
+def flush_and_build_clustered_dataset():
+    for host in list(clusters_by_host.keys()):
+        expire_clusters(host, new_time=None, is_last_chunk=True)
+
+    df = pd.read_csv(OUTPUT_CLUSTERED)
+    df = df.sort_values("first_time").reset_index(drop=True)
+    clustered_dataset = df.to_dict(orient="records")
+
+    print(f"Total clusters: {len(clustered_dataset):,}")
     return clustered_dataset
 
 def filter_clustered_dataset(clustered_dataset):
@@ -244,35 +243,46 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
         index=False
     )
 
-start_all = time.time()
+if __name__ == "__main__":
+    start_all = time.time()
+    print("\nLoading dataset in chunks...")
+    CHUNK_SIZE = 10_000_000
 
-t0 = time.time()
-alerts_to_AC = alerts_df.drop_duplicates(subset=["src_ip", "dst_ip", "alert_type", "timestamp"])
-t1 = time.time()
-print(f"\nAF completed in {t1 - t0:.2f} sec")
-print(datetime.now())
+    for chunk_no, alerts_df in enumerate(pd.read_csv(INPUT_FILE, engine="pyarrow", chunksize=CHUNK_SIZE), start=1):
+        print(f"\nProcessing Chunk {chunk_no}")
+        print(f"\nRows: {len(alerts_df):,}")
 
-t0 = time.time()
-alerts_to_AC = alerts_to_AC.sort_values(
-    by="timestamp",
-    ascending=True
-)
-clustered = alerts_clustering(alerts_to_AC)
-t1 = time.time()
-print(f"\nAC completed in {t1 - t0:.2f} sec")
-print(datetime.now())
+        if chunk_no > 1:
+            first_row_time = alerts_df.iloc[0]["timestamp"]
+            print(f"\nExpiring clusters before chunk {chunk_no} using time: {first_row_time}")
+            expire_clusters(first_row_time)
 
-t0 = time.time()
-filtered_clustered_dataset = filter_clustered_dataset(clustered)
-t1 = time.time()
-print(f"\nAC Filter completed in {t1 - t0:.2f} sec")
-print(datetime.now())
+        t0 = time.time()
+        alerts_clustering(alerts_df)
+        t1 = time.time()
+        print(f"\nAC completed in {t1 - start_all:.2f} sec")
+        print(datetime.now())
 
-t0 = time.time()
-process_filtered_cluster_alert(filtered_clustered_dataset)
-t1 = time.time()
-print(f"\nProcess Filtered Cluster completed in {t1 - t0:.2f} sec")
-print(datetime.now())
+        del alerts_df
+        gc.collect()
 
-end_all = time.time()
-print(f"\nTotal runtime: {(end_all - start_all)/60:.2f} minutes")
+#----------------------------------------------------------------
+    t0 = time.time()
+    clustered_dataset = flush_and_build_clustered_dataset()
+    t1 = time.time()
+    print(f"\nFlush completed in {t1 - t0:.2f} sec")
+
+    t0 = time.time()
+    filtered_clustered_dataset = filter_clustered_dataset(clustered_dataset)
+    t1 = time.time()
+    print(f"\nAC Filter completed in {t1 - t0:.2f} sec")
+    print(datetime.now())
+
+    t0 = time.time()
+    process_filtered_cluster_alert(filtered_clustered_dataset)
+    t1 = time.time()
+    print(f"\nProcess Filtered Cluster completed in {t1 - t0:.2f} sec")
+    print(datetime.now())
+
+    end_all = time.time()
+    print(f"\nTotal runtime: {(end_all - start_all)} sec")
