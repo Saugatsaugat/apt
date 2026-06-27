@@ -1,7 +1,9 @@
 import pandas as pd
 
-TRAIN_FILE = "train.csv"
-TEST_FILE = "test.csv"
+# TRAIN_FILE = "train.csv"
+# TEST_FILE = "test.csv"
+TRAIN_FILE = "train_full_instances.csv"
+TEST_FILE = "test_full_instances.csv"
 
 TRAIN_OUTPUT = "encoded_train_of_APT.csv"
 TEST_OUTPUT = "encoded_test_of_APT.csv"
