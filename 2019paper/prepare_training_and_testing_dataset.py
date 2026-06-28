@@ -11,7 +11,7 @@ df = df.sort_values(
 ).reset_index(drop=True)
 
 #0.7 because 0.8 did not gave sufficient dataset.
-split_idx = int(len(df) * 0.75)
+split_idx = int(len(df) * 0.5)
 
 train_df = df.iloc[:split_idx].copy()
 test_df = df.iloc[split_idx:].copy()
@@ -24,29 +24,37 @@ sequence_cols = [
     "Time_2",
     "Time_3",
     "Time_4",
-    "Time_5"
+    "Time_5",
+    "count"
 ]
 
-def expand_by_count(data):
-    expanded = data.loc[
-        data.index.repeat(data["count"])
-    ].reset_index(drop=True)
+# def expand_by_count(data):
+#     expanded = data.loc[
+#         data.index.repeat(data["count"])
+#     ].reset_index(drop=True)
+#
+#     return expanded[sequence_cols]
+#
+# train_expanded = expand_by_count(train_df)
+# test_expanded = expand_by_count(test_df)
+#
+# train_expanded.to_csv(
+#     "train.csv",
+#     index=False
+# )
+#
+# test_expanded.to_csv(
+#     "test.csv",
+#     index=False
+# )
 
-    return expanded[sequence_cols]
-
-train_expanded = expand_by_count(train_df)
-test_expanded = expand_by_count(test_df)
-
-train_expanded.to_csv(
+train_df.to_csv(
     "train.csv",
     index=False
 )
 
-test_expanded.to_csv(
+test_df.to_csv(
     "test.csv",
     index=False
 )
-
-print("\nExpanded dataset sizes")
-print("Train:", len(train_expanded))
-print("Test :", len(test_expanded))
+print("done")

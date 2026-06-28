@@ -15,11 +15,11 @@ df["seq_len"] = df[OBS_COLS].notna().sum(axis=1)
 df["stratum"] = df["Time_1"] + "_len" + df["seq_len"].astype(str)
 
 print(f"Total unique scenarios : {len(df)}")
-print(f"Total instances (sum w): {int(df['Occurance'].sum())}")
+print(f"Total instances (sum w): {int(df['count'].sum())}")
 print(f"\nStrata breakdown:")
 print(df.groupby("stratum").agg(
-    n_scenarios=("Occurance", "count"),
-    total_instances=("Occurance", "sum")
+    n_scenarios=("count", "count"),
+    total_instances=("count", "sum")
 ).to_string())
 
 rng = np.random.default_rng(RANDOM_SEED)
@@ -36,7 +36,7 @@ for stratum, group in df.groupby("stratum"):
 train_df = df.loc[train_idx].reset_index(drop=True)
 test_df  = df.loc[test_idx].reset_index(drop=True)
 
-KEEP_COLS = OBS_COLS + ["Occurance"]
+KEEP_COLS = OBS_COLS + ["count"]
 
 train_out = train_df[KEEP_COLS].copy()
 test_out  = test_df[KEEP_COLS].copy()
@@ -48,8 +48,8 @@ train_out.to_csv(train_path, index=False)
 test_out.to_csv(test_path,  index=False)
 
 print(f"\n{'─'*50}")
-print(f"Train : {len(train_out)} unique scenarios  |  {int(train_out['Occurance'].sum())} instances")
-print(f"Test  : {len(test_out)}  unique scenarios  |  {int(test_out['Occurance'].sum())} instances")
+print(f"Train : {len(train_out)} unique scenarios  |  {int(train_out['count'].sum())} instances")
+print(f"Test  : {len(test_out)}  unique scenarios  |  {int(test_out['count'].sum())} instances")
 print(f"\nSaved: {train_path}")
 print(f"Saved: {test_path}")
 

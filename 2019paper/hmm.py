@@ -9,10 +9,10 @@ current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 
 BASE_DIR         = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}"
 
-WEIGHTED_TRAIN_CSV  = "weighted_train.csv"
+WEIGHTED_TRAIN_CSV  = "train.csv"
 TRAIN_ENC_CSV       = "encoded_train_of_APT.csv"
 TEST_ENC_CSV        = "encoded_test_of_APT.csv"
-TEST_SCENARIO_CSV   = "test_full_instances.csv"
+TEST_SCENARIO_CSV   = "test.csv"
 
 N_STATES   = 6
 N_OBS      = 11
@@ -43,17 +43,17 @@ def lse(log_vals: np.ndarray) -> float:
 
 def get_initial_hmm_params():
     A = np.array([
-        [0.001, 0.896, 0.001, 0.001, 0.001, 0.100],
-        [0.001, 0.001, 0.377, 0.275, 0.202, 0.145],
-        [0.001, 0.001, 0.001, 0.501, 0.308, 0.188],
-        [0.001, 0.001, 0.001, 0.001, 0.737, 0.259],
+        [0.001, 0.955, 0.001, 0.001, 0.001, 0.042],
+        [0.001, 0.001, 0.478, 0.261, 0.189, 0.150],
+        [0.001, 0.001, 0.001, 0.409, 0.318, 0.270],
+        [0.001, 0.001, 0.001, 0.001, 0.714, 0.282],
         [0.167, 0.167, 0.167, 0.167, 0.167, 0.167],
         [0.167, 0.167, 0.167, 0.167, 0.167, 0.167],
     ])
     B = np.array([
-        [0.601, 0.300, 0.090, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.514, 0.370, 0.108, 0.001, 0.001, 0.001, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.651, 0.340, 0.001, 0.001, 0.001],
+        [0.479, 0.373, 0.140, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.433, 0.370, 0.190, 0.001, 0.001, 0.001, 0.001, 0.001],
+        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.591, 0.400, 0.001, 0.001, 0.001],
         [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001, 0.001],
         [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001],
         [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990],
@@ -246,7 +246,7 @@ def plot_log_likelihood(log_likelihoods):
     print("  Plot saved -> hmm_convergence.png")
 
 def load_weighted_training_sequences(csv_path: Path, obs_mapping: dict) -> tuple[list[np.ndarray], np.ndarray]:
-    df       = pd.read_csv(csv_path)
+    df = pd.read_csv(csv_path)
     obs_cols = ['Time_1', 'Time_2', 'Time_3', 'Time_4', 'Time_5']
     all_obs = []
     weights = []
@@ -256,7 +256,7 @@ def load_weighted_training_sequences(csv_path: Path, obs_mapping: dict) -> tuple
         encoded = [obs_mapping[a] for a in alerts if a in obs_mapping]
         if len(encoded) >= 2:
             all_obs.append(np.array(encoded, dtype=int))
-            weights.append(int(row['Occurance']))
+            weights.append(int(row['count']))
 
     return all_obs, np.array(weights, dtype=np.float64)
 
@@ -308,8 +308,8 @@ def main():
     np.set_printoptions(precision=2, suppress=False, linewidth=120)
     print(f"\n  Final A =\n{np.exp(log_A_t)}")
     # print(f"\n  Final A =\n{np.exp(log_A_t).round(6)}")
-    print(f"\n  Final B =\n{np.exp(log_B_t).round(6)}")
-    print(f"\n  Final Pi = {np.exp(log_pi_t).round(6)}")
+    print(f"\n  Final B =\n{np.exp(log_B_t)}")
+    print(f"\n  Final Pi = {np.exp(log_pi_t)}")
 
     print(f"\n[4] Loading test scenarios from: {TEST_SCENARIO_CSV}")
     test_obs_seqs, true_state_seqs = load_test_scenario(
