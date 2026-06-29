@@ -2,8 +2,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-TRAIN_CSV =  "train.csv"
-TEST_CSV = "test.csv"
+TRAIN_CSV =  "original_dataset.csv"
+TEST_CSV =  "original_dataset.csv"
+# TEST_CSV = "test.csv"
 
 
 observation_mapping = {'disguised_exe_alert': 0,'hash_alert': 1, 'domain_alert': 2,
