@@ -9,15 +9,13 @@ current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
 
 BASE_DIR         = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}"
 
-WEIGHTED_TRAIN_CSV  = "train.csv"
-TRAIN_ENC_CSV       = "encoded_train_of_APT.csv"
-TEST_ENC_CSV        = "encoded_test_of_APT.csv"
-TEST_SCENARIO_CSV   = "test.csv"
+TRAIN_CSV  = "train.csv"
+TEST_CSV = "test.csv"
 
 N_STATES   = 6
 N_OBS      = 11
 LOG_ZERO   = -np.inf
-SMOOTH_EPS = 1e-4
+SMOOTH_EPS = 1e-5
 
 observation_mapping = {
     'disguised_exe_alert': 0, 'hash_alert': 1, 'domain_alert': 2,
@@ -43,22 +41,25 @@ def lse(log_vals: np.ndarray) -> float:
 
 def get_initial_hmm_params():
     A = np.array([
-        [0.001, 0.955, 0.001, 0.001, 0.001, 0.042],
-        [0.001, 0.001, 0.478, 0.261, 0.189, 0.150],
-        [0.001, 0.001, 0.001, 0.409, 0.318, 0.270],
-        [0.001, 0.001, 0.001, 0.001, 0.714, 0.282],
-        [0.167, 0.167, 0.167, 0.167, 0.167, 0.167],
-        [0.167, 0.167, 0.167, 0.167, 0.167, 0.167],
+        [0.00001, 0.90992, 0.00001, 0.00001, 0.00001, 0.09004],
+        [0.00001, 0.00001, 0.36903, 0.27357, 0.20256, 0.15483],
+        [0.00001, 0.00001, 0.00001, 0.47948, 0.28706, 0.23343],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.76741, 0.23255],
+        [0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
+        [0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
     ])
+
     B = np.array([
-        [0.479, 0.373, 0.140, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.433, 0.370, 0.190, 0.001, 0.001, 0.001, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.591, 0.400, 0.001, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001, 0.001],
-        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990, 0.001],
-        [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.990],
+        [0.61118, 0.30930, 0.07944, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.49472, 0.38064, 0.12455, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.70972, 0.29019, 0.00001, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990],
     ])
-    pi = np.array([0.995, 0.001, 0.001, 0.001, 0.001, 0.001])
+
+    pi = np.array([0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001])
+
 
     A  /= A.sum(axis=1, keepdims=True)
     B  /= B.sum(axis=1, keepdims=True)
@@ -110,7 +111,7 @@ def m_step(all_obs: list[np.ndarray], all_log_gamma: list[np.ndarray], all_log_x
             s_xi  = np.array([lse(lx[:, i, j]) for lx in all_log_xi])
             log_num_A[j] = lse(log_w + s_xi)
 
-        s_gam = np.array([lse(lg[:-1, i]) for lg in all_log_gamma])
+        # s_gam = np.array([lse(lg[:-1, i]) for lg in all_log_gamma])
         # log_den_A = lse(log_w + s_gam)
         log_num_A_smooth = np.array([lse(np.array([v, log_eps])) for v in log_num_A])
         new_log_A[i] = log_num_A_smooth - lse(log_num_A_smooth)
@@ -236,7 +237,7 @@ def table4_next_step_accuracy(log_pi, log_A, log_B, observation_sequences, state
 def plot_log_likelihood(log_likelihoods):
     plt.figure(figsize=(9, 5))
     plt.plot(log_likelihoods, linewidth=2, color='steelblue')
-    plt.title("HMM Training Convergence — Weighted Log-Likelihood (Eq 43)", fontsize=14)
+    plt.title("HMM Training Convergence — Weighted Log-Likelihood", fontsize=14)
     plt.xlabel("EM Iteration",          fontsize=12)
     plt.ylabel("Σ_k  w_k · log P(O^(k)|λ)", fontsize=12)
     plt.grid(True, alpha=0.4)
@@ -283,7 +284,7 @@ def load_test_scenario(csv_path, obs_mapping, st_map):
 
 def main():
     print(f"\n[1] Loading Training Data...")
-    all_train_obs, weights = load_weighted_training_sequences(WEIGHTED_TRAIN_CSV, observation_mapping)
+    all_train_obs, weights = load_weighted_training_sequences(TRAIN_CSV, observation_mapping)
     print(f"  Unique sequences : {len(all_train_obs)}")
 
     print("\n[2] Initializing HMM parameters...")
@@ -304,25 +305,25 @@ def main():
         verbose   = True,
     )
 
-    print(f"\n  Converged at iteration : {converged_at}")
-    np.set_printoptions(precision=2, suppress=False, linewidth=120)
-    print(f"\n  Final A =\n{np.exp(log_A_t)}")
+    print(f"\nConverged at iteration : {converged_at}")
+    # np.set_printoptions(precision=2, suppress=False, linewidth=120)
+    print(f"\nFinal A =\n{np.exp(log_A_t)}")
     # print(f"\n  Final A =\n{np.exp(log_A_t).round(6)}")
-    print(f"\n  Final B =\n{np.exp(log_B_t)}")
-    print(f"\n  Final Pi = {np.exp(log_pi_t)}")
+    print(f"\nFinal B =\n{np.exp(log_B_t)}")
+    print(f"\nFinal Pi = {np.exp(log_pi_t)}")
 
-    print(f"\n[4] Loading test scenarios from: {TEST_SCENARIO_CSV}")
+    print(f"\n[4] Loading test scenarios from: {TEST_CSV}")
     test_obs_seqs, true_state_seqs = load_test_scenario(
-        TEST_SCENARIO_CSV, observation_mapping, state_map
+        TEST_CSV, observation_mapping, state_map
     )
-    print(f"  Test instances: {len(test_obs_seqs)}")
+    print(f"Test instances: {len(test_obs_seqs)}")
 
     print("\n[5] Most Likely Stage Prediction (Table 3):")
     for k in [2, 3, 4, 5]:
         acc, n, N = compute_table3_accuracy(
             log_pi_t, log_A_t, log_B_t, test_obs_seqs, true_state_seqs, k
         )
-        print(f"  k={k}: accuracy={acc:.4f}  ({n}/{N})")
+        print(f"k={k}: accuracy={acc:.4f}  ({n}/{N})")
 
     print("\n[6] Next Stage Prediction (Table 4):")
     for k in [2, 3, 4]:
