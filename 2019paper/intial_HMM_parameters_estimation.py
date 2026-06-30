@@ -4,31 +4,13 @@ import numpy as np
 DATASET = "train.csv"
 
 OBS_MAP = {
-    'disguised_exe_alert': 0,
-    'hash_alert': 1,
-    'domain_alert': 2,
-    'ip_alert': 3,
-    'ssl_alert': 4,
-    'domain_flux_alert': 5,
-    'brute_force_alert': 6,
-    'pass_hash_alert': 7,
-    'scan_alert': 8,
-    'tor_alert': 9,
-    'nc_alert': 10,
+    'disguised_exe_alert': 0, 'hash_alert': 1,  'domain_alert': 2, 'ip_alert': 3, 'ssl_alert': 4,  'domain_flux_alert': 5, 'brute_force_alert': 6,
+    'pass_hash_alert': 7, 'scan_alert': 8, 'tor_alert': 9, 'nc_alert': 10,
 }
 
 STATE_MAP = {
-    'disguised_exe_alert': 0,
-    'hash_alert': 0,
-    'domain_alert': 0,
-    'ip_alert': 1,
-    'ssl_alert': 1,
-    'domain_flux_alert': 1,
-    'brute_force_alert': 2,
-    'pass_hash_alert': 2,
-    'scan_alert': 3,
-    'tor_alert': 4,
-    'nc_alert': 5,
+    'disguised_exe_alert': 0, 'hash_alert': 0, 'domain_alert': 0, 'ip_alert': 1, 'ssl_alert': 1, 'domain_flux_alert': 1, 'brute_force_alert': 2,
+    'pass_hash_alert': 2, 'scan_alert': 3,'tor_alert': 4,    'nc_alert': 5,
 }
 
 N       = 6
@@ -104,44 +86,27 @@ def estimate_hmm(data):
 
     return pi, A, B, W
 
-INV_OBS   = {v: k for k, v in OBS_MAP.items()}
-INV_STATE = {0:"Initial(dis/hash/dom)", 1:"Recon(ip/ssl/dflux)",
-             2:"LateralMov(bf/ph)",    3:"Scan/Collect",
-             4:"Exfil(tor)",           5:"NC(nc)"}
-
 def print_pi(pi):
-    print("\n=== π — Initial State Distribution ===")
-    for i in range(N):
-        print(f" {pi[i]:.8f}")
-    print(f"Sum = {pi.sum():.8f}")
+    print("\nInitial Pi=")
+    row = " ".join(f"{pi[i]:.5f}" for i in range(N))
+    print(f"[ {row} ]")
 
 def print_A(A):
-    print("\n=== A — Transition Matrix ===")
-    print("       " + "  ".join(f"  S{j}   " for j in range(N)))
+    print("\nInitial A=")
     for i in range(N):
         row = "  ".join(f"{A[i][j]:.5f}" for j in range(N))
-        print(f"S{i} [ {row} ]  Σ={A[i].sum():.5f}")
+        print(f"[ {row} ]")
 
 def print_B(B):
-    print("\n=== B — Emission Matrix ===")
-    print("       " + "  ".join(f" o{k:02d}    " for k in range(M)))
+    print("\nInitial B")
     for j in range(N):
         row = "  ".join(f"{B[j][k]:.5f}" for k in range(M))
-        print(f"  S{j} [ {row} ]  Σ={B[j].sum():.5f}")
+        print(f"[ {row} ]")
 
 
 if __name__ == "__main__":
-
     data = load_dataset(DATASET)
-    print(f"Loaded {len(data)} unique sequences, W = {sum(w for _,_,w in data)} total weight")
-
     pi, A, B, W = estimate_hmm(data)
-
     print_pi(pi)
     print_A(A)
     print_B(B)
-
-    print("\n=== Sanity Checks ===")
-    print(f"  π  sums to 1 : {np.isclose(pi.sum(), 1.0)}")
-    print(f"  A rows sum=1 : {np.all(np.isclose(A.sum(axis=1), 1.0))}")
-    print(f"  B rows sum=1 : {np.all(np.isclose(B.sum(axis=1), 1.0))}")
