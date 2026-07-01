@@ -2,12 +2,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from config.constants import FilePaths
-
-size = FilePaths.FILE_SIZE
-current_folder_name = "data_generation_no_feedback/dataset_9_Jun_2026_19_15"
-
-BASE_DIR         = FilePaths.FOLDER_PATH / current_folder_name / f"training_and_testing_{size}"
 
 TRAIN_CSV  = "train.csv"
 TEST_CSV = "test.csv"
@@ -18,16 +12,12 @@ LOG_ZERO   = -np.inf
 SMOOTH_EPS = 1e-5
 
 observation_mapping = {
-    'disguised_exe_alert': 0, 'hash_alert': 1, 'domain_alert': 2,
-    'ip_alert': 3, 'ssl_alert': 4, 'domain_flux_alert': 5,
-    'brute_force_alert': 6, 'pass_hash_alert': 7,
+    'disguised_exe_alert': 0, 'hash_alert': 1, 'domain_alert': 2, 'ip_alert': 3, 'ssl_alert': 4, 'domain_flux_alert': 5,'brute_force_alert': 6, 'pass_hash_alert': 7,
     'scan_alert': 8, 'tor_alert': 9, 'nc_alert': 10
 }
 
 state_map = {
-    'disguised_exe_alert': 0, 'hash_alert': 0, 'domain_alert': 0,
-    'ip_alert': 1, 'ssl_alert': 1, 'domain_flux_alert': 1,
-    'brute_force_alert': 2, 'pass_hash_alert': 2,
+    'disguised_exe_alert': 0, 'hash_alert': 0, 'domain_alert': 0, 'ip_alert': 1, 'ssl_alert': 1, 'domain_flux_alert': 1, 'brute_force_alert': 2, 'pass_hash_alert': 2,
     'scan_alert': 3, 'tor_alert': 4, 'nc_alert': 5
 }
 
@@ -40,27 +30,6 @@ def lse(log_vals: np.ndarray) -> float:
     return x_star + np.log(np.sum(np.exp(finite - x_star)))
 
 def get_initial_hmm_params():
-    # 80/20
-    # A = np.array([
-    #     [0.00001, 0.90992, 0.00001, 0.00001, 0.00001, 0.09004],
-    #     [0.00001, 0.00001, 0.36903, 0.27357, 0.20256, 0.15483],
-    #     [0.00001, 0.00001, 0.00001, 0.47948, 0.28706, 0.23343],
-    #     [0.00001, 0.00001, 0.00001, 0.00001, 0.76741, 0.23255],
-    #     [0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
-    #     [0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
-    # ])
-    #
-    # B = np.array([
-    #     [0.61118, 0.30930, 0.07944, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
-    #     [0.00001, 0.00001, 0.00001, 0.49472, 0.38064, 0.12455, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
-    #     [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.70972, 0.29019, 0.00001, 0.00001, 0.00001],
-    #     [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990, 0.00001, 0.00001],
-    #     [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990, 0.00001],
-    #     [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990],
-    # ])
-    #
-    # pi = np.array([0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001])
-
     A = np.array([
         [0.00001, 0.89971, 0.00001, 0.00001, 0.00001, 0.10025],
         [0.00001, 0.00001, 0.29857, 0.30285, 0.22000, 0.17857],
@@ -161,6 +130,10 @@ def baum_welch(all_obs: list[np.ndarray], N: int, M: int, log_A: np.ndarray, log
     log_likelihoods = []
 
     for iteration in range(max_iters):
+        # print pi, A, B values at each iteration
+
+        print_pi_A_B(log_likelihoods, iteration, log_pi, log_A, log_B)
+
         all_log_gamma = []
         all_log_xi    = []
         total_logL    = 0.0
@@ -178,7 +151,7 @@ def baum_welch(all_obs: list[np.ndarray], N: int, M: int, log_A: np.ndarray, log
         if iteration > 0:
             delta = log_likelihoods[-1] - log_likelihoods[-2]
             if delta < -1e-6:
-                print(f"  [WARNING] Log-likelihood DECREASED by {abs(delta):.2e} "
+                print(f" [WARNING] Log-likelihood DECREASED by {abs(delta):.2e} "
                       f"at iter {iteration} — possible numerical error.")
             if abs(delta) < epsilon:
                 converged_at = iteration
@@ -194,28 +167,28 @@ def viterbi(log_pi, log_A, log_B, obs_seq):
     N = log_A.shape[0]
     T = len(obs_seq)
     log_delta = np.full((T, N), LOG_ZERO)
-    psi       = np.zeros((T, N), dtype=int)
+    psi = np.zeros((T, N), dtype=int)
     log_delta[0] = log_pi + log_B[:, obs_seq[0]]
     for t in range(1, T):
         for j in range(N):
-            scores           = log_delta[t-1] + log_A[:, j]
-            psi[t, j]        = np.argmax(scores)
-            log_delta[t, j]  = scores[psi[t, j]] + log_B[j, obs_seq[t]]
-    states      = np.zeros(T, dtype=int)
+            scores = log_delta[t-1] + log_A[:, j]
+            psi[t, j] = np.argmax(scores)
+            log_delta[t, j] = scores[psi[t, j]] + log_B[j, obs_seq[t]]
+    states = np.zeros(T, dtype=int)
     states[T-1] = np.argmax(log_delta[T - 1])
     for t in range(T - 2, -1, -1):
         states[t] = psi[t + 1, states[t + 1]]
     return states
 
-def compute_table3_accuracy(log_pi, log_A, log_B, observation_sequences, true_state_sequences, k):
-    n_correct, N_total = 0, 0
-    for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
+def compute_table3_accuracy(log_pi, log_A, log_B, observation_sequences, true_state_sequences, weights, k):
+    n_correct, N_total = 0.0, 0.0
+    for obs_seq, true_states, w in zip(observation_sequences, true_state_sequences, weights):
         if len(obs_seq) < k:
             continue
         pred_k = viterbi(log_pi, log_A, log_B, obs_seq[:k])
         if np.array_equal(pred_k, true_states[:k]):
-            n_correct += 1
-        N_total += 1
+            n_correct += w
+        N_total += w
     accuracy = n_correct / N_total if N_total > 0 else 0.0
     return accuracy, n_correct, N_total
 
@@ -238,18 +211,18 @@ def algorithm3_next_step(log_pi, log_A, log_B, obs_seq):
     sorted_idx = np.argsort(-log_next)
     return log_next, int(sorted_idx[0]), sorted_idx[:2]
 
-def table4_next_step_accuracy(log_pi, log_A, log_B, observation_sequences, state_sequences, k):
-    top1_correct, top2_correct, total = 0, 0, 0
-    for obs_seq, true_states in zip(observation_sequences, state_sequences):
+def table4_next_step_accuracy(log_pi, log_A, log_B, observation_sequences, state_sequences, weights, k):
+    top1_correct, top2_correct, total = 0.0, 0.0, 0.0
+    for obs_seq, true_states, w in zip(observation_sequences, state_sequences, weights):
         if len(obs_seq) <= k:
             continue
         _, top1, top2 = algorithm3_next_step(log_pi, log_A, log_B, obs_seq[:k])
         true_next = true_states[k]
         if top1 == true_next:
-            top1_correct += 1
+            top1_correct += w
         if true_next in top2:
-            top2_correct += 1
-        total += 1
+            top2_correct += w
+        total += w
     top1_acc = top1_correct / total if total else 0.0
     top2_acc = top2_correct / total if total else 0.0
     return top1_acc, top2_acc, total
@@ -262,7 +235,7 @@ def plot_log_likelihood(log_likelihoods):
     plt.ylabel("Σ_k  w_k · log P(O^(k)|λ)", fontsize=12)
     plt.grid(True, alpha=0.4)
     plt.tight_layout()
-    plt.savefig(BASE_DIR / "hmm_convergence.png", dpi=150)
+    plt.savefig("hmm_convergence.png", dpi=150)
     plt.show()
     print("  Plot saved -> hmm_convergence.png")
 
@@ -291,39 +264,40 @@ def load_training_sequences(csv_path: Path) -> list[np.ndarray]:
     return sequences
 
 def load_test_scenario(csv_path, obs_mapping, st_map):
-    df   = pd.read_csv(csv_path)
-    rows = df.apply(lambda r: r.dropna().tolist(), axis=1).tolist()
-    test_obs_seqs, true_state_seqs = [], []
-    for row in rows:
-        obs    = [obs_mapping[a] for a in row if a in obs_mapping]
-        states = [st_map[a]      for a in row if a in st_map]
+    df = pd.read_csv(csv_path)
+    obs_cols = ['Time_1', 'Time_2', 'Time_3', 'Time_4', 'Time_5']
+    test_obs_seqs, true_state_seqs, weights = [], [], []
+    for _, row in df.iterrows():
+        alerts = [row[c] for c in obs_cols if pd.notna(row[c])]
+        obs    = [obs_mapping[a] for a in alerts if a in obs_mapping]
+        states = [st_map[a]      for a in alerts if a in st_map]
         if len(obs) >= 2:
-            test_obs_seqs.append(np.array(obs,    dtype=int))
+            test_obs_seqs.append(np.array(obs, dtype=int))
             true_state_seqs.append(np.array(states, dtype=int))
-    return test_obs_seqs, true_state_seqs
+            weights.append(int(row['count']))
+    return test_obs_seqs, true_state_seqs, np.array(weights, dtype=np.float64)
+
+def print_pi_A_B(log_likelihoods, iteration, pi, A, B):
+    print("--" * 50)
+    print(f"At Iteration : {iteration}, "
+          f"\tLog-Likelihood: {log_likelihoods[-1] if log_likelihoods else 'empty'}\t")
+    print(f"A =\n{np.exp(A)}")
+    print(f"B =\n{np.exp(B)}")
+    print(f"Pi = {np.exp(pi)}")
+
 
 def main():
-    print(f"\n[1] Loading Training Data...")
+    print(f"\nLoading Training Data...")
     all_train_obs, weights = load_weighted_training_sequences(TRAIN_CSV, observation_mapping)
     print(f"  Unique sequences : {len(all_train_obs)}")
 
-    print("\n[2] Initializing HMM parameters...")
+    print("\nInitializing HMM parameters...")
     log_A, log_B, log_pi = get_initial_hmm_params()
     print("  Done")
 
-    print("\n[3] Training Started...")
-    log_pi_t, log_A_t, log_B_t, converged_at, log_likelihoods = baum_welch(
-        all_obs   = all_train_obs,
-        N         = N_STATES,
-        M         = N_OBS,
-        log_A     = log_A,
-        log_B     = log_B,
-        log_pi    = log_pi,
-        weights   = weights,
-        epsilon   = 1e-5,
-        max_iters = 1000,
-        verbose   = True,
-    )
+    print("\nTraining Started...")
+    log_pi_t, log_A_t, log_B_t, converged_at, log_likelihoods = baum_welch( all_obs = all_train_obs, N = N_STATES, M = N_OBS, log_A = log_A, log_B = log_B,log_pi = log_pi,
+        weights= weights,epsilon = 1e-5, max_iters = 1000, verbose = True )
 
     print(f"\nConverged at iteration : {converged_at}")
     # np.set_printoptions(precision=2, suppress=False, linewidth=120)
@@ -332,27 +306,20 @@ def main():
     print(f"\nFinal B =\n{np.exp(log_B_t)}")
     print(f"\nFinal Pi = {np.exp(log_pi_t)}")
 
-    print(f"\n[4] Loading test scenarios from: {TEST_CSV}")
-    test_obs_seqs, true_state_seqs = load_test_scenario(
-        TEST_CSV, observation_mapping, state_map
-    )
-    print(f"Test instances: {len(test_obs_seqs)}")
+    print(f"\nLoading test scenarios from: {TEST_CSV}")
+    test_obs_seqs, true_state_seqs, test_weights = load_test_scenario(TEST_CSV, observation_mapping, state_map)
 
-    print("\n[5] Most Likely Stage Prediction (Table 3):")
+    print("\nMost Likely Stage Prediction (Table 3):")
     for k in [2, 3, 4, 5]:
-        acc, n, N = compute_table3_accuracy(
-            log_pi_t, log_A_t, log_B_t, test_obs_seqs, true_state_seqs, k
-        )
+        acc, n, N = compute_table3_accuracy(log_pi_t, log_A_t, log_B_t, test_obs_seqs, true_state_seqs, test_weights, k)
         print(f"k={k}: accuracy={acc:.4f}  ({n}/{N})")
 
-    print("\n[6] Next Stage Prediction (Table 4):")
+    print("\nNext Stage Prediction (Table 4):")
     for k in [2, 3, 4]:
-        t1, t2, total = table4_next_step_accuracy(
-            log_pi_t, log_A_t, log_B_t, test_obs_seqs, true_state_seqs, k=k
-        )
+        t1, t2, total = table4_next_step_accuracy( log_pi_t, log_A_t, log_B_t, test_obs_seqs, true_state_seqs, test_weights, k)
         print(f"  k={k}:  Top-1={t1:.4f}   Top-2={t2:.4f}   N={total}")
 
-    print("\n[7] Plotting weighted log-likelihood convergence ...")
+    print("\nPlotting weighted log-likelihood convergence ...")
     plot_log_likelihood(log_likelihoods)
 
 

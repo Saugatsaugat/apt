@@ -4,6 +4,8 @@ from collections import Counter
 
 # Load dataset
 df = pd.read_csv("apt_scenarios.csv")
+df = df.iloc[:500].copy()
+
 
 # Alert -> Stage Mapping
 alert_to_stage = {

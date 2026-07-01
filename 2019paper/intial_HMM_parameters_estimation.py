@@ -4,14 +4,20 @@ import numpy as np
 DATASET = "train.csv"
 
 OBS_MAP = {
-    'disguised_exe_alert': 0, 'hash_alert': 1,  'domain_alert': 2, 'ip_alert': 3, 'ssl_alert': 4,  'domain_flux_alert': 5, 'brute_force_alert': 6,
-    'pass_hash_alert': 7, 'scan_alert': 8, 'tor_alert': 9, 'nc_alert': 10,
+    'disguised_exe_alert': "o1", 'hash_alert': "o2",  'domain_alert': "o3", 'ip_alert': "o4", 'ssl_alert': "o5",  'domain_flux_alert': "o6",
+    'brute_force_alert': "o7",    'pass_hash_alert': "o8", 'scan_alert': "o9", 'tor_alert': "o10", 'nc_alert': "o11",
 }
 
 STATE_MAP = {
-    'disguised_exe_alert': 0, 'hash_alert': 0, 'domain_alert': 0, 'ip_alert': 1, 'ssl_alert': 1, 'domain_flux_alert': 1, 'brute_force_alert': 2,
-    'pass_hash_alert': 2, 'scan_alert': 3,'tor_alert': 4,    'nc_alert': 5,
+    'disguised_exe_alert': "S1", 'hash_alert': "S1", 'domain_alert': "S1",
+    'ip_alert': "S2", 'ssl_alert': "S2",'domain_flux_alert': "S2",
+    'brute_force_alert': "S3",    'pass_hash_alert': "S3",
+    'scan_alert': "S4",
+    'tor_alert': "S5",
+    'nc_alert': "S6",
 }
+STATE_INDEX = {"S1": 0,"S2": 1,"S3": 2,"S4": 3,"S5": 4,"S6": 5}
+OBS_INDEX = {"o1": 0,"o2": 1,"o3": 2,"o4": 3,"o5": 4,"o6": 5,"o7": 6,"o8": 7,"o9": 8,"o10": 9,"o11": 10}
 
 N       = 6
 M       = 11
@@ -44,20 +50,20 @@ def estimate_hmm(data):
     for obs_seq, state_seq, w in data:
         T = len(obs_seq)
 
-        i0 = state_seq[0]
-        pi_num[i0] += w * 1.0
+        i0 = STATE_INDEX[state_seq[0]]
+        pi_num[i0] += w
 
         for t in range(T - 1):
-            i = state_seq[t]
-            j = state_seq[t + 1]
-            A_num[i][j] += w * 1.0
-            A_den[i]    += w * 1.0
+            i = STATE_INDEX[state_seq[t]]
+            j = STATE_INDEX[state_seq[t + 1]]
+            A_num[i, j] += w
+            A_den[i] += w
 
         for t in range(T):
-            j = state_seq[t]
-            obs = obs_seq[t]
-            B_num[j][obs] += w * 1.0
-            B_den[j] += w * 1.0
+            j = STATE_INDEX[state_seq[t]]
+            obs = OBS_INDEX[obs_seq[t]]
+            B_num[j, obs] += w
+            B_den[j] += w
 
     pi = pi_num / W
     A = np.zeros((N, N))
@@ -73,16 +79,16 @@ def estimate_hmm(data):
     A[4] = np.zeros(N); A[4][0] = 1.0
     A[5] = np.zeros(N); A[5][0] = 1.0
 
-    pi[pi == 0] = EPSILON
-    pi /= pi.sum()
+    # pi[pi == 0] = EPSILON
+    # pi /= pi.sum()
 
-    for i in range(N):
-        A[i][A[i] == 0] = EPSILON
-        A[i] /= A[i].sum()
-
-    for j in range(N):
-        B[j][B[j] == 0] = EPSILON
-        B[j] /= B[j].sum()
+    # for i in range(N):
+        # A[i][A[i] == 0] = EPSILON
+    #     A[i] /= A[i].sum()
+    #
+    # for j in range(N):
+        # B[j][B[j] == 0] = EPSILON
+    #     B[j] /= B[j].sum()
 
     return pi, A, B, W
 
@@ -102,7 +108,6 @@ def print_B(B):
     for j in range(N):
         row = "  ".join(f"{B[j][k]:.5f}" for k in range(M))
         print(f"[ {row} ]")
-
 
 if __name__ == "__main__":
     data = load_dataset(DATASET)
