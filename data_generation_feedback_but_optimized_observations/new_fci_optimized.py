@@ -16,7 +16,7 @@ OUTPUT_CLUSTERED_FILTERED = FilePaths.FOLDER_PATH / current_folder_name / f"clus
 OUTPUT_CORRELATION = FilePaths.FOLDER_PATH / current_folder_name / f"correlation_dataset_{size}.csv"
 PROCESSED_FILTERED_CLUSTER = FilePaths.FOLDER_PATH / current_folder_name / f"processed_filtered_cluster_{size}.csv"
 OVERLAPPED_STAGE_CORRECTION_CLUSTERED = (
-    FilePaths.FOLDER_PATH / current_folder_name / f"overlapped_stage_correction_cluster_{size}.csv"
+        FilePaths.FOLDER_PATH / current_folder_name / f"overlapped_stage_correction_cluster_{size}.csv"
 )
 
 CORRELATION_TIME = timedelta(days=7)
@@ -62,6 +62,7 @@ alert_steps = {
 
 clusters_by_host = defaultdict(deque)
 
+
 def expire_clusters(first_row_time):
     all_expired = []
 
@@ -82,6 +83,7 @@ def expire_clusters(first_row_time):
         df = pd.DataFrame(all_expired)
         write_header = not OUTPUT_CLUSTERED.exists() or OUTPUT_CLUSTERED.stat().st_size == 0
         df.to_csv(OUTPUT_CLUSTERED, mode="a", header=write_header, index=False)
+
 
 def alerts_clustering(alerts_to_AC):
     columns = alerts_to_AC.columns.tolist()
@@ -105,7 +107,7 @@ def alerts_clustering(alerts_to_AC):
 
     for row in alerts_to_AC.itertuples(index=False, name=None):
         new_type = row[type_idx]
-        step = "S"+row[stage_idx]
+        step = "S" + row[stage_idx]
         new_time = row[ts_idx]
         infected_host = row[host_idx]
         candidate_clusters = clusters_by_host[infected_host]
@@ -148,8 +150,9 @@ def alerts_clustering(alerts_to_AC):
                 continue
 
         if not added:
-            cluster = {"steps": {step: alert_data}, "first_time": new_time }
+            cluster = {"steps": {step: alert_data}, "first_time": new_time}
             candidate_clusters.append(cluster)
+
 
 def flush_and_build_clustered_dataset():
     for host in list(clusters_by_host.keys()):
@@ -161,6 +164,7 @@ def flush_and_build_clustered_dataset():
 
     print(f"Total clusters: {len(clustered_dataset):,}")
     return clustered_dataset
+
 
 def filter_clustered_dataset(clustered_dataset):
     filtered_clustered_dataset = []
@@ -184,7 +188,7 @@ def filter_clustered_dataset(clustered_dataset):
             range_start_value = 1
 
         in_order = True
-        
+
         for i in range(range_start_value, len(decimals) - 1):
             if (decimals[i + 1] - decimals[i]) != 1:
                 in_order = False
@@ -198,6 +202,7 @@ def filter_clustered_dataset(clustered_dataset):
     print(f"AC Filter completed: {len(filtered_clustered_dataset):,}")
 
     return filtered_clustered_dataset
+
 
 def process_filtered_cluster_alert(filtered_clustered_alert):
     processed_clustered_alert = []
@@ -243,6 +248,7 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
         index=False
     )
 
+
 if __name__ == "__main__":
     start_all = time.time()
     print("\nLoading dataset in chunks...")
@@ -266,7 +272,7 @@ if __name__ == "__main__":
         del alerts_df
         gc.collect()
 
-#----------------------------------------------------------------
+    # ----------------------------------------------------------------
     t0 = time.time()
     clustered_dataset = flush_and_build_clustered_dataset()
     t1 = time.time()

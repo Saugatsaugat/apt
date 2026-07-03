@@ -41,7 +41,7 @@ def load_dataset(path):
 def estimate_hmm(data):
     W = sum(w for _, _, w in data)
 
-    pi_num  = np.zeros(N)
+    pi_num  = np.zeros(N)  
     A_num   = np.zeros((N, N))
     A_den   = np.zeros(N)
     B_num   = np.zeros((N, M))
