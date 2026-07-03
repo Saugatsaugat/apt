@@ -6,6 +6,7 @@ from config.constants import FilePaths
 import datetime
 import multiprocessing as mp
 import os
+import subprocess
 
 alert_types = [
     "disguised_exe_alert", "file_hash_alert", "email_attachment_alert",    # STAGE 0: INITIAL ACCESS
@@ -211,41 +212,32 @@ FIELDNAMES = [
     "protocol", "infected_host", "stage"
 ]
 
-#Generate Alerts
-def generate_alert_row(alert_id):
-    """Same logic as generate_alert(), but returns a list row directly —
-    no dict construction, no intermediate storage."""
+def generate_alert_row():
     alert_type = random.choice(alert_types)
     timestamp = random_timestamp()
     src_ip = random_ip(campus=True)
     src_port = random.randint(49152, 65535)
     dst_ip = calculate_dst_ip(alert_type)
     dst_port = calculate_dst_port(alert_type)
-    technique_id = technique_id_map[alert_type]
-    technique_name = technique_name_map[alert_type]
-    protocol = protocol_map[alert_type]
-    stage = getStage(alert_type)
 
     return [
-        alert_id, alert_type, timestamp, src_ip, src_port,
-        dst_ip, dst_port, technique_id, technique_name,
-        protocol, src_ip, stage
+        timestamp, alert_type, src_ip, src_port,
+        dst_ip, dst_port,
+        technique_id_map[alert_type], technique_name_map[alert_type],
+        protocol_map[alert_type], src_ip, getStage(alert_type)
     ]
 
 def worker(args):
-    start_id, end_id, filepath, seed = args
+    n_rows, filepath, seed = args
     random.seed(seed)
-
     with open(filepath, "w", newline="", buffering=1024 * 1024) as f:
         writer = csv.writer(f)
-        for alert_id in range(start_id, end_id):
-            writer.writerow(generate_alert_row(alert_id))
-
+        for _ in range(n_rows):
+            writer.writerow(generate_alert_row())
     return filepath
 
-def merge_files(part_files, output_path):
-    with open(output_path, "wb") as outfile:
-        outfile.write((",".join(FIELDNAMES) + "\n").encode())
+def concat_files(part_files, merged_path):
+    with open(merged_path, "wb") as outfile:
         for pf in part_files:
             with open(pf, "rb") as infile:
                 while True:
@@ -255,6 +247,27 @@ def merge_files(part_files, output_path):
                     outfile.write(buf)
             os.remove(pf)
 
+def external_sort_by_timestamp(merged_path, sorted_path, tmp_dir, mem_buffer="8G", n_threads=20):
+    subprocess.run([
+        "sort",
+        "-t", ",",
+        "-k", "1,1",
+        "-S", mem_buffer,
+        "--parallel", str(n_threads),
+        "--temporary-directory", str(tmp_dir),
+        "-o", str(sorted_path),
+        str(merged_path)
+    ], check=True)
+
+def add_ids_and_header(sorted_path, final_path):
+    with open(sorted_path, "r", newline="") as infile, \
+         open(final_path, "w", newline="", buffering=1024 * 1024) as outfile:
+        reader = csv.reader(infile)
+        writer = csv.writer(outfile)
+        writer.writerow(FIELDNAMES)
+        for i, row in enumerate(reader, start=1):
+            writer.writerow([i] + row)
+
 if __name__ == "__main__":
     start_all = time.time()
 
@@ -263,18 +276,33 @@ if __name__ == "__main__":
 
     out_dir = FilePaths.FOLDER_PATH / "data_generation_feedback_but_optimized_observations"
     out_dir.mkdir(parents=True, exist_ok=True)
+    tmp_dir = out_dir / "sort_tmp"
+    tmp_dir.mkdir(exist_ok=True)
+
+    merged_path = out_dir / "_merged_unsorted.csv"
+    sorted_path = out_dir / "_sorted_no_id.csv"
     final_path = out_dir / f"dataset_generated_{TOTAL}.csv"
 
     chunk = TOTAL // N_WORKERS
     tasks = []
     for i in range(N_WORKERS):
-        start_id = i * chunk + 1
-        end_id = TOTAL + 1 if i == N_WORKERS - 1 else (i + 1) * chunk + 1
-        tasks.append((start_id, end_id, out_dir / f"_part_{i}.csv", random.randint(0, 2**32 - 1)))
+        n_rows = TOTAL - chunk * (N_WORKERS - 1) if i == N_WORKERS - 1 else chunk
+        tasks.append((n_rows, out_dir / f"_part_{i}.csv", random.randint(0, 2**32 - 1)))
 
+    print("Generating...")
     with mp.Pool(N_WORKERS) as pool:
         part_files = pool.map(worker, tasks)
 
-    merge_files(part_files, final_path)
+    print("Concatenating...")
+    concat_files(part_files, merged_path)
+
+    print("Sorting by timestamp...")
+    external_sort_by_timestamp(merged_path, sorted_path, tmp_dir)
+    os.remove(merged_path)
+
+    print("Assigning IDs and writing final file...")
+    add_ids_and_header(sorted_path, final_path)
+    os.remove(sorted_path)
+    tmp_dir.rmdir()
 
     print(f"Total runtime: {time.time() - start_all:.3f} seconds")
