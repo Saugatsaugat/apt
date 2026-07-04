@@ -1,7 +1,7 @@
 import csv
 import numpy as np
 
-DATASET = "train.csv"
+DATASET = "original_dataset.csv"
 
 OBS_MAP = {
     'disguised_exe_alert': "o1", 'hash_alert': "o2",  'domain_alert': "o3", 'ip_alert': "o4", 'ssl_alert': "o5",  'domain_flux_alert': "o6",
@@ -79,16 +79,16 @@ def estimate_hmm(data):
     A[4] = np.zeros(N); A[4][0] = 1.0
     A[5] = np.zeros(N); A[5][0] = 1.0
 
-    # pi[pi == 0] = EPSILON
-    # pi /= pi.sum()
+    pi[pi == 0] = EPSILON
+    pi /= pi.sum()
 
-    # for i in range(N):
-        # A[i][A[i] == 0] = EPSILON
-    #     A[i] /= A[i].sum()
-    #
-    # for j in range(N):
-        # B[j][B[j] == 0] = EPSILON
-    #     B[j] /= B[j].sum()
+    for i in range(N):
+        A[i][A[i] == 0] = EPSILON
+        A[i] /= A[i].sum()
+
+    for j in range(N):
+        B[j][B[j] == 0] = EPSILON
+        B[j] /= B[j].sum()
 
     return pi, A, B, W
 

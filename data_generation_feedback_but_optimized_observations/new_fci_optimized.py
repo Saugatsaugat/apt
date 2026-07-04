@@ -95,17 +95,14 @@ def alerts_clustering(alerts_to_AC):
     ts_idx = col_index["timestamp"]
     type_idx = col_index["alert_type"]
     host_idx = col_index["infected_host"]
-
     technique_id_idx = col_index["technique_id"]
     technique_name_idx = col_index["technique_name"]
     protocol_idx = col_index["protocol"]
-
     src_ip_idx = col_index["src_ip"]
     src_port_idx = col_index["src_port"]
     dst_ip_idx = col_index["dst_ip"]
     dst_port_idx = col_index["dst_port"]
     stage_idx = col_index["stage"]
-
     alert_id_idx = col_index.get("alert_id", None)
 
     for row in alerts_to_AC.itertuples(index=False, name=None):
@@ -199,10 +196,10 @@ def filter_clustered_dataset(clustered_dataset):
                 break
         if in_order:
             filtered_clustered_dataset.append(cluster)
-    pd.DataFrame(filtered_clustered_dataset).to_csv(
-        OUTPUT_CLUSTERED_FILTERED,
-        index=False
-    )
+    # pd.DataFrame(filtered_clustered_dataset).to_csv(
+    #     OUTPUT_CLUSTERED_FILTERED,
+    #     index=False
+    # )
     print(f"AC Filter completed: {len(filtered_clustered_dataset):,}")
 
     return filtered_clustered_dataset
@@ -258,7 +255,8 @@ if __name__ == "__main__":
 
     CHUNK_SIZE = 1_000_000
 
-    for chunk_no, alerts_df in enumerate(pd.read_csv(INPUT_FILE, engine="pyarrow", chunksize=CHUNK_SIZE), start=1):
+    for chunk_no, alerts_df in enumerate(pd.read_csv(INPUT_FILE, chunksize=CHUNK_SIZE), start=1):
+        alerts_df["timestamp"] = pd.to_datetime(alerts_df["timestamp"])
         print(f"\nProcessing Chunk {chunk_no}")
         print(f"Rows: {len(alerts_df):,}")
 
