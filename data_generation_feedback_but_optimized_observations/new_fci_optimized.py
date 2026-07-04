@@ -4,6 +4,7 @@ import time
 from collections import defaultdict, deque
 from config.constants import FilePaths
 import gc
+import ast
 
 size = FilePaths.FILE_SIZE
 current_folder_name = "data_generation_feedback_but_optimized_observations"
@@ -207,9 +208,21 @@ def filter_clustered_dataset(clustered_dataset):
 def process_filtered_cluster_alert(filtered_clustered_alert):
     processed_clustered_alert = []
     for cluster in filtered_clustered_alert:
-        keys = list(cluster.keys())
-        values = list(cluster.values())
-        processed_clustered_alert.extend(values)
+        # keys = list(cluster.keys())
+        # values = list(cluster.values())
+        # processed_clustered_alert.extend(values)
+        processed_clustered_alert = []
+        for cluster in filtered_clustered_alert:
+            keys = [k for k in cluster.keys()
+                    if isinstance(k, str) and k.startswith("S") and pd.notna(cluster[k])]
+            keys.sort(key=lambda k: int(k[1:]))
+
+            for k in keys:
+                val = cluster[k]
+                if isinstance(val, str):
+                    val = ast.literal_eval(val)
+                processed_clustered_alert.append(val)
+
 
         if keys[0] == "S0" and keys[-1] != "S7":
             processed_clustered_alert.append({
