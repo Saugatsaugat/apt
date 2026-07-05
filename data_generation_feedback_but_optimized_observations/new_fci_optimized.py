@@ -20,7 +20,7 @@ OVERLAPPED_STAGE_CORRECTION_CLUSTERED = (
         FilePaths.FOLDER_PATH / current_folder_name / f"overlapped_stage_correction_cluster_{size}.csv"
 )
 
-CORRELATION_TIME = timedelta(days=7)
+CORRELATION_TIME = timedelta(days=7).total_seconds()
 
 EXPIRE_FLUSH_BATCH = 50_000
 
@@ -197,10 +197,6 @@ def filter_clustered_dataset(clustered_dataset):
                 break
         if in_order:
             filtered_clustered_dataset.append(cluster)
-    # pd.DataFrame(filtered_clustered_dataset).to_csv(
-    #     OUTPUT_CLUSTERED_FILTERED,
-    #     index=False
-    # )
     print(f"AC Filter completed: {len(filtered_clustered_dataset):,}")
 
     return filtered_clustered_dataset
@@ -212,16 +208,18 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
         # values = list(cluster.values())
         # processed_clustered_alert.extend(values)
         processed_clustered_alert = []
-        for cluster in filtered_clustered_alert:
-            keys = [k for k in cluster.keys()
-                    if isinstance(k, str) and k.startswith("S") and pd.notna(cluster[k])]
-            keys.sort(key=lambda k: int(k[1:]))
+        keys = [k for k in cluster.keys()
+                if isinstance(k, str) and k.startswith("S") and pd.notna(cluster[k])]
+        keys.sort(key=lambda k: int(k[1:]))
 
-            for k in keys:
-                val = cluster[k]
-                if isinstance(val, str):
-                    val = ast.literal_eval(val)
-                processed_clustered_alert.append(val)
+        for k in keys:
+            val = cluster[k]
+            if isinstance(val, str):
+                val = ast.literal_eval(val)
+            processed_clustered_alert.append(val)
+
+        if not keys:
+            continue
 
 
         if keys[0] == "S0" and keys[-1] != "S7":
@@ -269,7 +267,7 @@ if __name__ == "__main__":
     CHUNK_SIZE = 1_000_000
 
     for chunk_no, alerts_df in enumerate(pd.read_csv(INPUT_FILE, chunksize=CHUNK_SIZE), start=1):
-        alerts_df["timestamp"] = pd.to_datetime(alerts_df["timestamp"])
+        # alerts_df["timestamp"] = pd.to_datetime(alerts_df["timestamp"]).astype("int64")
         print(f"\nProcessing Chunk {chunk_no}")
         print(f"Rows: {len(alerts_df):,}")
 
