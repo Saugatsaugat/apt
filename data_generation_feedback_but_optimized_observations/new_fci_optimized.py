@@ -4,7 +4,7 @@ import time
 from collections import defaultdict, deque
 from config.constants import FilePaths
 import gc
-import ast
+import json
 
 size = FilePaths.FILE_SIZE
 current_folder_name = "data_generation_feedback_but_optimized_observations"
@@ -82,7 +82,11 @@ def _flush_expired_buffer(force=False):
     _expired_buffer = []
 
 def _expire_one_cluster(cluster):
-    row = dict(cluster["steps"])
+    row = cluster["steps"]
+    for k, v in row.items():
+        if isinstance(v, dict):
+            row[k] = json.dumps(v)
+
     row["first_time"] = cluster["first_time"]
     _expired_buffer.append(row)
     if len(_expired_buffer) >= EXPIRE_FLUSH_BATCH:
@@ -149,8 +153,6 @@ def alerts_clustering(alerts_to_AC):
         if not added:
             host_clusters.append({"steps": {step: alert_data}, "first_time": new_time})
 
-        if not host_clusters:
-            del clusters_by_host[infected_host]
 
 def flush_and_build_clustered_dataset():
     for host in list(clusters_by_host.keys()):
@@ -163,7 +165,10 @@ def flush_and_build_clustered_dataset():
 
     df = pd.read_csv(OUTPUT_CLUSTERED)
     df = df.sort_values("first_time").reset_index(drop=True)
-    clustered_dataset = df.to_dict(orient="records")
+    columns = df.columns.tolist()
+    clustered_dataset = [
+        dict(zip(columns, row)) for row in df.itertuples(index=False, name=None)
+    ]
 
     print(f"Total clusters: {len(clustered_dataset):,}")
     return clustered_dataset
@@ -207,7 +212,6 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
         # keys = list(cluster.keys())
         # values = list(cluster.values())
         # processed_clustered_alert.extend(values)
-        processed_clustered_alert = []
         keys = [k for k in cluster.keys()
                 if isinstance(k, str) and k.startswith("S") and pd.notna(cluster[k])]
         keys.sort(key=lambda k: int(k[1:]))
@@ -215,12 +219,11 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
         for k in keys:
             val = cluster[k]
             if isinstance(val, str):
-                val = ast.literal_eval(val)
+                val = json.loads(val)
             processed_clustered_alert.append(val)
 
         if not keys:
             continue
-
 
         if keys[0] == "S0" and keys[-1] != "S7":
             processed_clustered_alert.append({
