@@ -153,7 +153,6 @@ def alerts_clustering(alerts_to_AC):
         if not added:
             host_clusters.append({"steps": {step: alert_data}, "first_time": new_time})
 
-
 def flush_and_build_clustered_dataset():
     for host in list(clusters_by_host.keys()):
         host_clusters = clusters_by_host[host]
