@@ -168,10 +168,11 @@ def viterbi(pi, A, B, obs_seq):
 def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequences, k):
     n_correct, N_total = 0, 0
     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
-        if len(obs_seq) < k:
+        if len(obs_seq) != k:
             continue
-        pred_k = viterbi(pi, A, B, obs_seq[:k])
-        if np.array_equal(pred_k, true_states[:k]):
+        pred_k = viterbi(pi, A, B, obs_seq)
+        print(pred_k, true_states)
+        if np.array_equal(pred_k, true_states):
             n_correct += 1
         N_total += 1
     accuracy = n_correct / N_total if N_total > 0 else 0.0
@@ -219,11 +220,6 @@ def load_training_sequences(csv_path, obs_mapping):
     df = pd.read_csv(csv_path)
     df.columns = [c.strip() for c in df.columns]
 
-    missing_cols = [c for c in OBS_COLS if c not in df.columns]
-    if missing_cols:
-        print(f"  [WARNING] Expected columns {missing_cols} not found in {csv_path}. "
-              f"Actual columns: {list(df.columns)}")
-
     big_sequence = []
     unmapped = set()
 
@@ -246,14 +242,7 @@ def load_training_sequences(csv_path, obs_mapping):
 def load_test_scenario(csv_path, obs_mapping, st_map):
     df = pd.read_csv(csv_path)
     df.columns = [c.strip() for c in df.columns]
-
-    missing_cols = [c for c in OBS_COLS if c not in df.columns]
-    if missing_cols:
-        print(f"  [WARNING] Expected columns {missing_cols} not found in {csv_path}. "
-              f"Actual columns: {list(df.columns)}")
-
     test_obs_seqs, true_state_seqs = [], []
-    unmapped = set()
 
     for _, row in df.iterrows():
         alerts = [str(row[c]).strip() for c in OBS_COLS if c in df.columns and pd.notna(row[c])]
@@ -262,17 +251,12 @@ def load_test_scenario(csv_path, obs_mapping, st_map):
         for a in alerts:
             if a in obs_mapping:
                 obs.append(obs_mapping[a])
-            else:
-                unmapped.add(a)
+
             if a in st_map:
                 states.append(st_map[a])
-        if len(obs) >= 2:
+
             test_obs_seqs.append(np.array(obs, dtype=int))
             true_state_seqs.append(np.array(states, dtype=int))
-
-    if unmapped:
-        print(f"  [WARNING] {len(unmapped)} alert name(s) in {csv_path} did not match "
-              f"observation_mapping and were skipped: {sorted(unmapped)}")
 
     return test_obs_seqs, true_state_seqs
 
@@ -305,9 +289,7 @@ def main():
     print(f"\nFinal Pi = {pi_t}")
 
     print(f"\nLoading test scenarios from: {TEST_CSV}")
-    test_obs_seqs, true_state_seqs = load_test_scenario(
-        TEST_CSV, observation_mapping, state_map
-    )
+    test_obs_seqs, true_state_seqs = load_test_scenario( TEST_CSV, observation_mapping, state_map )
 
     print("\nMost Likely Stage Prediction (Table 3):")
     for k in [2, 3, 4, 5]:
