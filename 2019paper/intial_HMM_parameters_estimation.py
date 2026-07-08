@@ -21,7 +21,7 @@ OBS_INDEX = {"o1": 0,"o2": 1,"o3": 2,"o4": 3,"o5": 4,"o6": 5,"o7": 6,"o8": 7,"o9
 
 N       = 6
 M       = 11
-EPSILON = 1e-5
+EPSILON = 1e-2
 
 def load_dataset(path):
     data = []
@@ -94,19 +94,19 @@ def estimate_hmm(data):
 
 def print_pi(pi):
     print("\nInitial Pi=")
-    row = " ".join(f"{pi[i]:.5f}" for i in range(N))
+    row = " ".join(f"{pi[i]:.4f}" for i in range(N))
     print(f"[ {row} ]")
 
 def print_A(A):
     print("\nInitial A=")
     for i in range(N):
-        row = "  ".join(f"{A[i][j]:.5f}" for j in range(N))
+        row = "  ".join(f"{A[i][j]:.4f}" for j in range(N))
         print(f"[ {row} ]")
 
 def print_B(B):
     print("\nInitial B")
     for j in range(N):
-        row = "  ".join(f"{B[j][k]:.5f}" for k in range(M))
+        row = "  ".join(f"{B[j][k]:.4f}" for k in range(M))
         print(f"[ {row} ]")
 
 if __name__ == "__main__":

@@ -15,7 +15,6 @@ GROUP_COL = None
 df = pd.read_csv(INPUT_FILE)
 
 step_cols = STEP_COLUMNS or [c for c in df.columns if c.startswith(STEP_COL_PREFIX)]
-print(f"Detected step columns: {step_cols}")
 
 def join_steps(row):
     parts = [str(row[c]) for c in step_cols if pd.notna(row[c]) and str(row[c]).strip() != ""]

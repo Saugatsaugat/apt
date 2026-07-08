@@ -16,10 +16,7 @@ unique_scenarios = (
       .reset_index()
 )
 
-unique_scenarios = unique_scenarios.sort_values(
-    by="count",
-    ascending=False
-)
+unique_scenarios = unique_scenarios.sort_values(by="first_seen", ascending=True)
 
 unique_scenarios.to_csv(OUTPUT_FILE, index=False)
 
