@@ -28,24 +28,24 @@ state_map = {
 
 def get_initial_hmm_params():
     A = np.array([
-        [0.0096, 0.8869, 0.0096, 0.0096, 0.0096, 0.0746],
-        [0.0098, 0.0098, 0.4016, 0.3043, 0.1325, 0.1420],
-        [0.0097, 0.0097, 0.0097, 0.4315, 0.2942, 0.2452],
-        [0.0096, 0.0096, 0.0096, 0.0096, 0.7434, 0.2182],
-        [0.9524, 0.0095, 0.0095, 0.0095, 0.0095, 0.0095],
-        [0.9524, 0.0095, 0.0095, 0.0095, 0.0095, 0.0095]
+        [0.00001, 0.92235, 0.00001, 0.00001, 0.00001, 0.07761],
+        [0.00001, 0.00001, 0.40965, 0.31034, 0.13517, 0.14482],
+        [0.00001, 0.00001, 0.00001, 0.44443, 0.30302, 0.25252],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.77308, 0.22688],
+        [0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
+        [0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
     ])
 
     B = np.array([
-        [0.5266, 0.2957, 0.1037, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093],
-        [0.0093, 0.0093, 0.0093, 0.4010, 0.3793, 0.1456, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093],
-        [0.0092, 0.0092, 0.0092, 0.0092, 0.0092, 0.0092, 0.6302, 0.2873, 0.0092, 0.0092, 0.0092],
-        [0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.9091, 0.0091, 0.0091],
-        [0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.9091, 0.0091],
-        [0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.9091]
+        [0.56866, 0.31931, 0.11195, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.43307, 0.40962, 0.15723, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.68681, 0.31310, 0.00001, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990, 0.00001, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990, 0.00001],
+        [0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001, 0.99990],
     ])
 
-    pi = np.array([0.9524, 0.0095, 0.0095, 0.0095, 0.0095, 0.0095])
+    pi = np.array([0.99995, 0.00001, 0.00001, 0.00001, 0.00001, 0.00001])
 
     A /= A.sum(axis=1, keepdims=True)
     B /= B.sum(axis=1, keepdims=True)
@@ -125,6 +125,7 @@ def baum_welch(obs, N, M, A, B, pi,
     log_likelihoods = []
 
     for iteration in range(max_iters):
+        print_pi_A_B(log_likelihoods, iteration, pi, A, B)
         alpha, log_P = forward(A, B, pi, obs)
         beta = backward(A, B, obs)
         gamma, xi = compute_gamma_xi(A, B, obs, alpha, beta)
@@ -171,7 +172,7 @@ def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequence
         if len(obs_seq) != k:
             continue
         pred_k = viterbi(pi, A, B, obs_seq)
-        print(pred_k, true_states)
+        # print(pred_k, true_states)
         if np.array_equal(pred_k, true_states):
             n_correct += 1
         N_total += 1
@@ -221,8 +222,6 @@ def load_training_sequences(csv_path, obs_mapping):
     df.columns = [c.strip() for c in df.columns]
 
     big_sequence = []
-    unmapped = set()
-
     for _, row in df.iterrows():
         for c in OBS_COLS:
             if c not in df.columns or pd.isna(row[c]):
@@ -230,12 +229,6 @@ def load_training_sequences(csv_path, obs_mapping):
             a = str(row[c]).strip()
             if a in obs_mapping:
                 big_sequence.append(obs_mapping[a])
-            else:
-                unmapped.add(a)
-
-    if unmapped:
-        print(f"  [WARNING] {len(unmapped)} alert name(s) in {csv_path} did not match "
-              f"observation_mapping and were skipped: {sorted(unmapped)}")
 
     return np.array(big_sequence, dtype=int)
 
@@ -255,14 +248,13 @@ def load_test_scenario(csv_path, obs_mapping, st_map):
             if a in st_map:
                 states.append(st_map[a])
 
-            test_obs_seqs.append(np.array(obs, dtype=int))
-            true_state_seqs.append(np.array(states, dtype=int))
+        test_obs_seqs.append(np.array(obs, dtype=int))
+        true_state_seqs.append(np.array(states, dtype=int))
 
     return test_obs_seqs, true_state_seqs
 
 def print_pi_A_B(log_likelihoods, iteration, pi, A, B):
-    print("--" * 50)
-    print(f"At Iteration : {iteration}, "
+    print(f"\nAt Iteration : {iteration}, "
           f"\tLog-Likelihood: {log_likelihoods[-1] if log_likelihoods else 'empty'}\t")
     print(f"A =\n{A}")
     print(f"B =\n{B}")

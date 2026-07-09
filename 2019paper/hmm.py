@@ -131,8 +131,7 @@ def baum_welch(all_obs: list[np.ndarray], N: int, M: int, log_A: np.ndarray, log
 
     for iteration in range(max_iters):
         # print pi, A, B values at each iteration
-
-        # print_pi_A_B(log_likelihoods, iteration, log_pi, log_A, log_B)
+        print_pi_A_B(log_likelihoods, iteration, log_pi, log_A, log_B)
 
         all_log_gamma = []
         all_log_xi    = []
@@ -293,7 +292,7 @@ def main():
 
     print("\nInitializing HMM parameters...")
     log_A, log_B, log_pi = get_initial_hmm_params()
-    print("  Done")
+    print("Done")
 
     print("\nTraining Started...")
     log_pi_t, log_A_t, log_B_t, converged_at, log_likelihoods = baum_welch( all_obs = all_train_obs, N = N_STATES, M = N_OBS, log_A = log_A, log_B = log_B,log_pi = log_pi,
