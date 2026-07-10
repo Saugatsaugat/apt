@@ -9,9 +9,13 @@ INPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"dataset_generated_{
 OUTPUT = FilePaths.FOLDER_PATH / current_folder_name / f"dataset_{size}.csv"
 
 print("\nLoading dataset...")
-alerts_df = pd.read_csv(INPUT_FILE, engine="pyarrow", parse_dates=["timestamp"])
+alerts_df = pd.read_csv(INPUT_FILE, engine="pyarrow")
 alerts_df.columns = alerts_df.columns.str.strip()
-alerts_df["timestamp"] = alerts_df["timestamp"].astype("int64") // 10**9
+
+# alerts_df["timestamp"] = pd.to_datetime(alerts_df["timestamp"])
+# alerts_df["timestamp"] = alerts_df["timestamp"].astype("int64") // 10**9
+
+alerts_df["timestamp"] = (pd.to_datetime(alerts_df["timestamp"]).astype("int64") // 10**9)
 
 alerts_df = alerts_df.sort_values(by="timestamp", kind="mergesort").reset_index(drop=True)
 print(f"Loaded {len(alerts_df):,} alerts")
