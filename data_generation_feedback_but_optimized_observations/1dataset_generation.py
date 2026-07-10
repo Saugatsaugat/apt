@@ -101,10 +101,10 @@ def random_ip(campus=True):
 def random_timestamp():
     start = datetime.datetime(2025, 8, 1)
     end = datetime.datetime(2026, 3, 31, 23, 59, 59)
-    return (start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).strftime("%Y-%m-%d %H:%M:%S")
+    # return (start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).strftime("%Y-%m-%d %H:%M:%S")
 
     # return (start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).isoformat()
-    # return int((start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).timestamp())
+    return int((start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).timestamp())
 
 '''
 Calculate the IP address based on the alert types.
