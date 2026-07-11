@@ -204,21 +204,28 @@ def create_full_cluster_from_partial_clusters(processed_clustered_alert):
     print(f"\ncreate_full_cluster_from_partial_clusters started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     t0 = time.time()
 
-    real_ids = processed_clustered_alert.loc[processed_clustered_alert["alert_id"] != "", "alert_id"]
-    needed_ids = set(real_ids)
+    valid_mask = processed_clustered_alert["alert_id"].notna() & (processed_clustered_alert["alert_id"] != "")
+    needed_ids = set(processed_clustered_alert.loc[valid_mask, "alert_id"])
 
     chunks = []
     for chunk in pd.read_csv(
-            INPUT_FILE,
-            chunksize=1_000_000,
-            usecols=["alert_id", "src_ip", "src_port", "dst_ip", "dst_port","technique_id","technique_name", "protocol" ]
+        INPUT_FILE,
+        chunksize=1_000_000,
+        usecols=["alert_id","timestamp", "src_ip", "src_port", "dst_ip", "dst_port", "technique_id", "technique_name", "protocol"]
     ):
         matched = chunk[chunk["alert_id"].isin(needed_ids)]
         if not matched.empty:
             chunks.append(matched)
 
-    extra = pd.concat(chunks, ignore_index=True)
-    result = processed_clustered_alert.merge(extra, on="alert_id", how="left")
+    extra = pd.concat(chunks, ignore_index=True) if chunks else pd.DataFrame(columns=["alert_id"])
+    extra = extra.drop_duplicates(subset="alert_id", keep="first")
+
+    extra_indexed = extra.set_index("alert_id")
+    result = processed_clustered_alert.copy()
+
+    for col in ["src_ip", "src_port", "dst_ip", "dst_port", "technique_id", "technique_name", "protocol"]:
+        result[col] = result["alert_id"].map(extra_indexed[col])
+
     pd.DataFrame(result).to_csv(PROCESSED_FILTERED_CLUSTER, index=False)
 
     t1 = time.time()

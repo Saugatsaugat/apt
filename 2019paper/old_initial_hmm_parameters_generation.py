@@ -2,8 +2,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-TRAIN_CSV =  "original_dataset.csv"
-TEST_CSV =  "original_dataset.csv"
+TRAIN_CSV =  "train.csv"
+TEST_CSV =  "test.csv"
 # TEST_CSV = "test.csv"
 
 

@@ -6,9 +6,10 @@ start_all = time.time()
 print(f"Started at: {datetime.now()}")
 
 # DATA_PATH = "apt_scenarios.csv"
-DATA_PATH = "train.csv"
+DATA_PATH = "test_order.csv"
 OUTPUT_PATH = "unique_rows_by_observations.csv"
 df = pd.read_csv(DATA_PATH)
+df = df.drop(columns=["timestamp_of_first_alert"], errors="ignore")
 
 cols_to_compare = df.columns.tolist()
 if 'index' in cols_to_compare:

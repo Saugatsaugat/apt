@@ -2,11 +2,11 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 # df = pd.read_csv("original_dataset.csv")
-df = pd.read_csv("original_dataset.csv")
+df = pd.read_csv("apt_scenarios.csv")
 
-df["First_Alert_Timestamp"] = pd.to_datetime(
-    df["First_Alert_Timestamp"]
-)
+# df["First_Alert_Timestamp"] = pd.to_datetime(
+#     df["First_Alert_Timestamp"]
+# )
 
 #0.7 because 0.8 did not gave sufficient dataset.
 split_idx = int(len(df) * 0.5)
@@ -44,12 +44,12 @@ train_df = train_df.rename(columns=rename_map)
 test_df = test_df.rename(columns=rename_map)
 
 train_df.to_csv(
-    "train.csv",
+    "train_old.csv",
     index=False
 )
 
 test_df.to_csv(
-    "test.csv",
+    "test_old.csv",
     index=False
 )
 print("done")

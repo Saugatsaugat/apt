@@ -1,49 +1,52 @@
-Time_1,Time_2,Time_3,Time_4,Time_5,count,First_Alert_Timestamp
-disguised_exe_alert,ssl_alert,nc_alert,,,24,2016-01-01 04:03:50
-disguised_exe_alert,ip_alert,brute_force_alert,tor_alert,,26,2016-01-01 05:25:26
-hash_alert,domain_flux_alert,brute_force_alert,scan_alert,tor_alert,6,2016-01-01 10:13:11
-disguised_exe_alert,ssl_alert,brute_force_alert,scan_alert,tor_alert,23,2016-01-01 12:17:41
-disguised_exe_alert,ip_alert,nc_alert,,,37,2016-01-02 01:22:47
-disguised_exe_alert,ssl_alert,tor_alert,,,36,2016-01-02 08:09:56
-disguised_exe_alert,ssl_alert,scan_alert,tor_alert,,32,2016-01-02 11:31:46
-domain_alert,ip_alert,scan_alert,tor_alert,,14,2016-01-02 12:03:04
-disguised_exe_alert,ip_alert,pass_hash_alert,nc_alert,,13,2016-01-02 17:42:38
-hash_alert,domain_flux_alert,tor_alert,,,10,2016-01-03 05:53:33
-disguised_exe_alert,ssl_alert,pass_hash_alert,scan_alert,tor_alert,5,2016-01-03 13:57:37
-domain_alert,ip_alert,brute_force_alert,tor_alert,,8,2016-01-03 17:30:20
-hash_alert,ip_alert,tor_alert,,,19,2016-01-03 21:55:32
-disguised_exe_alert,domain_flux_alert,nc_alert,,,14,2016-01-04 06:58:52
-disguised_exe_alert,ip_alert,brute_force_alert,nc_alert,,17,2016-01-04 07:38:15
-disguised_exe_alert,ip_alert,brute_force_alert,scan_alert,nc_alert,4,2016-01-04 09:16:43
-hash_alert,domain_flux_alert,scan_alert,tor_alert,,8,2016-01-04 13:29:49
-domain_alert,ssl_alert,scan_alert,tor_alert,,4,2016-01-04 14:53:49
-disguised_exe_alert,ip_alert,pass_hash_alert,scan_alert,tor_alert,16,2016-01-04 15:26:11
-disguised_exe_alert,domain_flux_alert,scan_alert,tor_alert,,20,2016-01-04 15:30:57
-hash_alert,ssl_alert,pass_hash_alert,tor_alert,,7,2016-01-04 16:50:19
-disguised_exe_alert,ssl_alert,pass_hash_alert,nc_alert,,8,2016-01-04 20:45:35
-hash_alert,ssl_alert,tor_alert,,,24,2016-01-04 21:49:53
-hash_alert,ssl_alert,scan_alert,nc_alert,,5,2016-01-05 04:59:40
-hash_alert,ip_alert,pass_hash_alert,nc_alert,,5,2016-01-05 04:59:41
-hash_alert,ssl_alert,nc_alert,,,16,2016-01-05 06:44:45
-disguised_exe_alert,domain_flux_alert,brute_force_alert,scan_alert,tor_alert,8,2016-01-05 10:44:15
-hash_alert,ip_alert,scan_alert,nc_alert,,12,2016-01-05 11:04:36
-hash_alert,ip_alert,nc_alert,,,21,2016-01-05 11:39:36
-disguised_exe_alert,ssl_alert,scan_alert,nc_alert,,14,2016-01-05 12:29:36
-disguised_exe_alert,ip_alert,scan_alert,tor_alert,,47,2016-01-05 20:54:56
-domain_alert,domain_flux_alert,brute_force_alert,tor_alert,,2,2016-01-05 21:33:19
-hash_alert,nc_alert,,,,24,2016-01-06 10:10:01
-domain_alert,ssl_alert,nc_alert,,,6,2016-01-07 01:23:22
-hash_alert,ip_alert,pass_hash_alert,scan_alert,tor_alert,3,2016-01-07 09:12:47
-disguised_exe_alert,domain_flux_alert,brute_force_alert,tor_alert,,4,2016-01-08 03:16:43
-disguised_exe_alert,ip_alert,pass_hash_alert,tor_alert,,9,2016-01-08 22:42:12
-disguised_exe_alert,ssl_alert,brute_force_alert,tor_alert,,21,2016-01-09 00:16:19
-domain_alert,ssl_alert,scan_alert,nc_alert,,2,2016-01-09 12:40:18
-disguised_exe_alert,ip_alert,tor_alert,,,65,2016-01-10 05:10:36
-hash_alert,ssl_alert,scan_alert,tor_alert,,28,2016-01-10 15:43:15
-disguised_exe_alert,domain_flux_alert,pass_hash_alert,scan_alert,tor_alert,2,2016-01-11 03:04:18
-hash_alert,ssl_alert,brute_force_alert,nc_alert,,10,2016-01-13 21:47:45
-hash_alert,ip_alert,scan_alert,tor_alert,,26,2016-01-14 03:26:14
-domain_alert,ip_alert,nc_alert,,,7,2016-01-14 14:37:29
-disguised_exe_alert,nc_alert,,,,54,2016-01-14 15:04:10
-hash_alert,ip_alert,brute_force_alert,nc_alert,,6,2016-01-15 10:16:51
-hash_alert,ip_alert,brute_force_alert,scan_alert,nc_alert,6,2016-01-15 17:14:49
+Time_1,Time_2,Time_3,Time_4,Time_5
+disguised_exe_alert,ssl_alert,nc_alert,,
+disguised_exe_alert,ip_alert,brute_force_alert,tor_alert,
+hash_alert,domain_flux_alert,brute_force_alert,scan_alert,tor_alert
+disguised_exe_alert,ssl_alert,tor_alert,,
+disguised_exe_alert,ssl_alert,scan_alert,tor_alert,
+disguised_exe_alert,ip_alert,pass_hash_alert,nc_alert,
+disguised_exe_alert,ssl_alert,pass_hash_alert,scan_alert,tor_alert
+hash_alert,ip_alert,tor_alert,,
+disguised_exe_alert,domain_flux_alert,nc_alert,,
+disguised_exe_alert,ip_alert,brute_force_alert,scan_alert,nc_alert
+hash_alert,domain_flux_alert,scan_alert,tor_alert,
+disguised_exe_alert,domain_flux_alert,scan_alert,tor_alert,
+hash_alert,ssl_alert,pass_hash_alert,tor_alert,
+disguised_exe_alert,ssl_alert,pass_hash_alert,nc_alert,
+hash_alert,ssl_alert,scan_alert,nc_alert,
+disguised_exe_alert,domain_flux_alert,brute_force_alert,scan_alert,tor_alert
+hash_alert,ip_alert,nc_alert,,
+disguised_exe_alert,ssl_alert,scan_alert,nc_alert,
+hash_alert,nc_alert,,,
+disguised_exe_alert,domain_flux_alert,brute_force_alert,tor_alert,
+disguised_exe_alert,ssl_alert,brute_force_alert,tor_alert,
+disguised_exe_alert,ip_alert,tor_alert,,
+hash_alert,ssl_alert,scan_alert,tor_alert,
+disguised_exe_alert,domain_flux_alert,pass_hash_alert,scan_alert,tor_alert
+hash_alert,ssl_alert,brute_force_alert,nc_alert,
+domain_alert,ip_alert,nc_alert,,
+hash_alert,ip_alert,pass_hash_alert,scan_alert,nc_alert
+disguised_exe_alert,ip_alert,scan_alert,nc_alert,
+disguised_exe_alert,ssl_alert,pass_hash_alert,tor_alert,
+hash_alert,ssl_alert,brute_force_alert,scan_alert,nc_alert
+hash_alert,ssl_alert,pass_hash_alert,scan_alert,tor_alert
+domain_alert,nc_alert,,,
+disguised_exe_alert,ssl_alert,brute_force_alert,nc_alert,
+domain_alert,ip_alert,brute_force_alert,scan_alert,tor_alert
+domain_alert,ssl_alert,brute_force_alert,tor_alert,
+disguised_exe_alert,domain_flux_alert,brute_force_alert,scan_alert,nc_alert
+hash_alert,domain_flux_alert,scan_alert,nc_alert,
+domain_alert,ip_alert,pass_hash_alert,scan_alert,tor_alert
+domain_alert,ssl_alert,tor_alert,,
+hash_alert,ssl_alert,pass_hash_alert,nc_alert,
+disguised_exe_alert,ssl_alert,brute_force_alert,scan_alert,nc_alert
+disguised_exe_alert,domain_flux_alert,pass_hash_alert,tor_alert,
+disguised_exe_alert,ip_alert,pass_hash_alert,scan_alert,nc_alert
+domain_alert,domain_flux_alert,brute_force_alert,nc_alert,
+hash_alert,domain_flux_alert,brute_force_alert,tor_alert,
+domain_alert,domain_flux_alert,scan_alert,tor_alert,
+hash_alert,domain_flux_alert,pass_hash_alert,scan_alert,tor_alert
+disguised_exe_alert,domain_flux_alert,pass_hash_alert,nc_alert,
+disguised_exe_alert,domain_flux_alert,scan_alert,nc_alert,
+domain_alert,domain_flux_alert,nc_alert,,
+domain_alert,ssl_alert,brute_force_alert,nc_alert,
