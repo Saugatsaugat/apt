@@ -12,10 +12,11 @@ INPUT_FILE = FilePaths.FOLDER_PATH / current_folder_name / f"dataset_{size}.csv"
 
 OUTPUT_CLUSTERED = FilePaths.FOLDER_PATH / current_folder_name / f"clustered_dataset_{size}.csv"
 PROCESSED_FILTERED_CLUSTER = FilePaths.FOLDER_PATH / current_folder_name / f"processed_filtered_cluster_{size}.csv"
+FILTERED_CLUSTERED_DATA = FilePaths.FOLDER_PATH / current_folder_name / f"filtered_clustered_data_{size}.csv"
 
 CORRELATION_TIME = timedelta(days=7).total_seconds()
 
-output_files = [OUTPUT_CLUSTERED, PROCESSED_FILTERED_CLUSTER]
+output_files = [OUTPUT_CLUSTERED,FILTERED_CLUSTERED_DATA, PROCESSED_FILTERED_CLUSTER]
 
 clustered_dataset = []
 
@@ -156,7 +157,7 @@ def filter_clustered_dataset(clustered_dataset):
         if in_order:
             filtered_clustered_dataset.append(cluster)
     print(f"AC Filter completed: {len(filtered_clustered_dataset):,}")
-
+    pd.DataFrame(filtered_clustered_dataset).to_csv(FILTERED_CLUSTERED_DATA, index=False)
     return filtered_clustered_dataset
 
 def process_filtered_cluster_alert(filtered_clustered_alert):
@@ -171,13 +172,13 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
                 "alert_id": "",
                 "alert_type": "nc_alert",
                 "timestamp": "",
-                "src_ip": "",
-                "src_port": "",
-                "dst_ip": "",
-                "dst_port": "",
-                "technique_id": "",
-                "technique_name": "",
-                "protocol": "",
+                # "src_ip": "",
+                # "src_port": "",
+                # "dst_ip": "",
+                # "dst_port": "",
+                # "technique_id": "",
+                # "technique_name": "",
+                # "protocol": "",
                 "infected_host": "",
                 "stage": 8
             })
@@ -187,46 +188,63 @@ def process_filtered_cluster_alert(filtered_clustered_alert):
                 "alert_id": "",
                 "alert_type": "persistence_loop_alert",
                 "timestamp": "",
-                "src_ip": "",
-                "src_port": "",
-                "dst_ip": "",
-                "dst_port": "",
-                "technique_id": "",
-                "technique_name": "",
-                "protocol": "",
+                # "src_ip": "",
+                # "src_port": "",
+                # "dst_ip": "",
+                # "dst_port": "",
+                # "technique_id": "",
+                # "technique_name": "",
+                # "protocol": "",
                 "infected_host": "",
                 "stage": 9
             })
-    create_full_cluster_from_partial_clusters(processed_clustered_alert)
-    # pd.DataFrame(processed_clustered_alert).to_csv(PRE_PROCESSED_FILTERED_CLUSTER, index=False)
+    create_full_cluster_from_partial_clusters(pd.DataFrame(processed_clustered_alert))
+    # pd.DataFrame(processed_clustered_alert).to_csv(PROCESSED_FILTERED_CLUSTER, index=False)
 
 def create_full_cluster_from_partial_clusters(processed_clustered_alert):
-    print(f"\ncreate_full_cluster_from_partial_clusters started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     t0 = time.time()
-    process_filtered_cluster_alert(filtered_clustered_dataset)
+    print(f"\nCreating Full cluster from partial clusters started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    valid_mask = processed_clustered_alert["alert_id"].notna() & (processed_clustered_alert["alert_id"] != "")
+    needed_ids = set(processed_clustered_alert.loc[valid_mask, "alert_id"])
 
-    needed_ids = set(processed_clustered_alert["alert_id"])
     chunks = []
-    for chunk in pd.read_csv(INPUT_FILE,chunksize=1_000_000, usecols=["alert_id", "src_ip", "src_port", "dst_ip", "dst_port","technique_id","technique_name", "protocol", ],):
+    for chunk in pd.read_csv(
+        INPUT_FILE, 
+        chunksize=1_000_000, 
+        usecols=["alert_id", "timestamp", "src_ip", "src_port", "dst_ip", "dst_port", "technique_id", "technique_name", "protocol"]):
+        
         matched = chunk[chunk["alert_id"].isin(needed_ids)]
         if not matched.empty:
             chunks.append(matched)
+    
+    extra = pd.concat(chunks, ignore_index=True) if chunks else pd.DataFrame(columns=["alert_id"])
+    extra = extra.drop_duplicates(subset="alert_id", keep="first")
+    
+    extra_indexed = extra.set_index("alert_id")
+    result = processed_clustered_alert.copy()
 
-    extra = pd.concat(chunks, ignore_index=True)
-    result = processed_clustered_alert.merge(extra, on="alert_id", how="left")
+    for col in ["src_ip", "src_port", "dst_ip",  "dst_port", "technique_id", "technique_name", "protocol"]:
+        result[col] = result["alert_id"].map(extra_indexed[col])
+    
     pd.DataFrame(result).to_csv(PROCESSED_FILTERED_CLUSTER, index=False)
-
     t1 = time.time()
-    print(f"create_full_cluster_from_partial_clusters completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}, in {t1 - t0:.2f} sec")
+    print(f"\nCreating Full cluster from partial clusters completed at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}, in {t1 - t0:.2f} sec")
+
 
 '''
 Main 
 '''
 if __name__ == "__main__":
+
     start_all = time.time()
     print(f"\nLoading dataset started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    alerts_df = pd.read_csv(INPUT_FILE, engine='pyarrow', usecols=["alert_id", "alert_type", "timestamp", "infected_host", "stage"])
-    alerts_df["timestamp"] = pd.to_datetime(alerts_df["timestamp"]).astype("int64")
+    alerts_df = pd.read_csv(
+        INPUT_FILE,
+        engine="pyarrow",
+        usecols=["alert_id", "alert_type", "timestamp", "infected_host", "stage"],
+        dtype={"timestamp": "int64"}
+        )
+    # alerts_df["timestamp"] = pd.to_datetime(alerts_df["timestamp"]).astype("int64")
     print(f"\nLoading dataset completed at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
     print(f"\nAlert Clustering started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -234,36 +252,37 @@ if __name__ == "__main__":
     clustered_dataset = alerts_clustering(alerts_df)
     t1 = time.time()
     print(f"Alert Clustering Completed in {t1 - t0:.2f} sec (elapsed total {t1 - start_all:.2f} sec)")
-    print(f"Deleting alerts_df started at:{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+
+    print(f"\nDeleting alerts_df started at:{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     del alerts_df
     print(f"Deleting alerts_df ended at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"GC Collect started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+
+    print(f"\nGC Collect started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     gc.collect()
     print(f"GC Collect ended at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
     print(f"\nFilter cluster dataset started at:{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     t0 = time.time()
-    filtered_clustered_dataset = filter_clustered_dataset(clustered_dataset)
+    filtered_dataset = filter_clustered_dataset(clustered_dataset)
     t1 = time.time()
     print(f"AC Filter Cluster Dataset completed at:{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} in {t1 - t0:.2f} sec")
 
-
-    print(f"\nDeleting clustered_dataset started at :{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"\nDeleting clustered_dataset and gc started at :{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     t0 = time.time()
     del clustered_dataset
     gc.collect()
     t1 = time.time()
     print(f"GC Collect completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')},  in {t1 - t0:.2f} sec")
 
-    print(f"\nProcess Filtered Cluster started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}, in {t1 - t0:.2f} sec")
+    print(f"\nProcess Filtered Cluster started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} sec")
     t0 = time.time()
-    process_filtered_cluster_alert(filtered_clustered_dataset)
+    process_filtered_cluster_alert(filtered_dataset)
     t1 = time.time()
     print(f"Process Filtered Cluster completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}, in {t1 - t0:.2f} sec")
 
     print(f"\nDeleting filtered_clustered_dataset started at :{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     t0 = time.time()
-    del filtered_clustered_dataset
+    del filtered_dataset
     gc.collect()
     t1 = time.time()
     print(f"GC Collect completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')},  in {t1 - t0:.2f} sec")
