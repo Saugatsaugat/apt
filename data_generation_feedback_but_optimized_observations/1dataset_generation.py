@@ -80,11 +80,30 @@ tor_server_list = [f"198.51.100.{i}" for i in range(1, 10)]
 current_folder_name = "data_generation_feedback_but_optimized_observations"
 
 # outside default unit
+# def random_public_ip(exclude_prefixes=[]):
+#     while True:
+#         ip_int = random.randint(1, (1 << 32) - 1)
+#         ip = ipaddress.IPv4Address(ip_int)
+#         ip_str = str(ip)
+#         if not (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_multicast or ip.is_link_local):
+#             if not any(ip_str.startswith(prefix) for prefix in exclude_prefixes):
+#                 return ip_str
+
 def random_public_ip(exclude_prefixes=[]):
+    allowed_ranges = [
+        # ("1.0.0.0", "1.255.255.255"),
+        ("8.0.0.0", "8.255.255.255"),
+        ("203.0.113.0", "203.0.113.255"),
+        ("93.184.0.0", "93.184.255.255"),
+    ]
+
     while True:
-        ip_int = random.randint(1, (1 << 32) - 1)
-        ip = ipaddress.IPv4Address(ip_int)
+        start_str, end_str = random.choice(allowed_ranges)
+        start = int(ipaddress.IPv4Address(start_str))
+        end = int(ipaddress.IPv4Address(end_str))
+        ip = ipaddress.IPv4Address(random.randint(start, end))
         ip_str = str(ip)
+
         if not (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_multicast or ip.is_link_local):
             if not any(ip_str.startswith(prefix) for prefix in exclude_prefixes):
                 return ip_str
@@ -273,6 +292,34 @@ def write_alerts_to_csv(alerts, filename):
             alert_row = {"alert_id": i, **alert}
             writer.writerow(alert_row)
 
+def generate_alerts_stream(n_total, batch_size=100_000):
+    generated = 0
+    while generated < n_total:
+        current_batch = min(batch_size, n_total - generated)
+        batch = [generate_alert() for _ in range(current_batch)]
+        yield batch
+        generated += current_batch
+
+
+def write_alerts_to_csv_streaming(n_total, filename, batch_size=100_000):
+    fieldnames = [
+        "alert_id", "alert_type", "timestamp", "src_ip", "src_port",
+        "dst_ip", "dst_port", "technique_id", "technique_name", "protocol", "infected_host", "stage"
+    ]
+
+    alert_id = 1
+    with open(filename, mode='w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for batch in generate_alerts_stream(n_total, batch_size):
+            rows = []
+            for alert in batch:
+                rows.append({"alert_id": alert_id, **alert})
+                alert_id += 1
+            writer.writerows(rows)
+            print(f"Written {alert_id - 1:,} / {n_total:,} alerts")
+
 # Run the generator
 if __name__ == "__main__":
     print(FilePaths.FOLDER_PATH)
@@ -289,7 +336,7 @@ if __name__ == "__main__":
         file_path.touch()  # creates empty file
         print(f"File created: {file_path}")
 
-    write_alerts_to_csv(alerts, file_path)
+    write_alerts_to_csv_streaming(size, file_path, batch_size=10_000_000)
     end_all = time.time()
     print(f"Data Generation Done at: {0}", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     print(f"\nTotal runtime: {end_all - start_all:.3f} seconds")
