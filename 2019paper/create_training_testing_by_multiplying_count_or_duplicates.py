@@ -3,8 +3,8 @@ import pandas as pd
 # input_file = "test.csv"
 # output_file = "test_expanded.csv"
 
-input_file = "test.csv"
-output_file = "test_expanded.csv"
+input_file = "train.csv"
+output_file = "train_expanded.csv"
 
 df = pd.read_csv(input_file)
 

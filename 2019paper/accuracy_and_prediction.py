@@ -1,8 +1,8 @@
 import pandas as pd
 import numpy as np
 
-# TEST_CSV  = "test_expanded.csv"
-TEST_CSV  = "test_old.csv"
+TEST_CSV  = "test_even.csv"
+# TEST_CSV  = "test_old.csv"
 
 OBS_COLS = ["Time_1", "Time_2", "Time_3", "Time_4", "Time_5"]
 observation_mapping = {
@@ -39,7 +39,7 @@ def get_initial_hmm_params():
         [0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.9091],
     ])
 
-    pi = np.array([0.9524, 0.0095, 0.0095, 0.0095, 0.0095, 0.0095])
+    pi = np.array([0.9523, 0.0095, 0.0095, 0.0095, 0.0095, 0.0095])
 
     return A, B, pi
 
@@ -69,6 +69,7 @@ def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequence
             continue
         obs_k, true_k = obs_seq[:k], true_states[:k]
         pred_k = viterbi(pi, A, B, obs_k)
+        # print(f"obs: {true_k}, pred: {pred_k}")
         if np.array_equal(pred_k, true_k):
             n_correct += 1
         N_total += 1
