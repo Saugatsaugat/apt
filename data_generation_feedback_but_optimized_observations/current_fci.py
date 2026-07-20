@@ -118,6 +118,10 @@ def alerts_clustering(alerts_to_AC):
                     steps[step] = alert_data
                     added = True
                     break
+                # elif (step == "S7" and steps[0] == "S7"):
+                #     steps[step] = alert_data
+                #     added = True
+                #     break
                 continue
 
         if not added:

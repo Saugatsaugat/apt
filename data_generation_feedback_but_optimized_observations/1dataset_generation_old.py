@@ -79,24 +79,51 @@ protocol_map = {
 tor_server_list = [f"198.51.100.{i}" for i in range(1, 10)]
 current_folder_name = "data_generation_feedback_but_optimized_observations"
 
-# outside default unit
-def random_public_ip(exclude_prefixes=[]):
-    while True:
-        ip_int = random.randint(1, (1 << 32) - 1)
-        ip = ipaddress.IPv4Address(ip_int)
-        ip_str = str(ip)
-        if not (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_multicast or ip.is_link_local):
-            if not any(ip_str.startswith(prefix) for prefix in exclude_prefixes):
-                return ip_str
+def _ip_to_int(ip_str):
+    return int(ipaddress.IPv4Address(ip_str))
+
+_PUBLIC_RANGES = [
+    (_ip_to_int("8.0.0.0"), _ip_to_int("8.255.255.255")),
+    (_ip_to_int("203.0.113.0"), _ip_to_int("203.0.113.255")),
+    (_ip_to_int("93.184.0.0"), _ip_to_int("93.184.255.255")),
+]
+
+_CAMPUS_BASE = _ip_to_int("149.170.0.0")
+
+
+def _int_to_ip(ip_int):
+    return f"{(ip_int >> 24) & 255}.{(ip_int >> 16) & 255}.{(ip_int >> 8) & 255}.{ip_int & 255}"
+
+def random_public_ip():
+    start, end = random.choice(_PUBLIC_RANGES)
+    return _int_to_ip(random.randint(start, end))
 
 def random_ip(campus=True):
     if campus:
         # Default Unit Network: 149.170.0.0/16
-        base = int(ipaddress.IPv4Address("149.170.0.0"))
         offset = random.randint(1, (254 * 256) - 2)
-        return str(ipaddress.IPv4Address(base + offset))
+        return _int_to_ip(_CAMPUS_BASE + offset)
     else:
-        return random_public_ip(["149.170.", "198.51.100."])
+        return random_public_ip()
+
+# outside default unit
+# def random_public_ip(exclude_prefixes=[]):
+#     while True:
+#         ip_int = random.randint(1, (1 << 32) - 1)
+#         ip = ipaddress.IPv4Address(ip_int)
+#         ip_str = str(ip)
+#         if not (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_multicast or ip.is_link_local):
+#             if not any(ip_str.startswith(prefix) for prefix in exclude_prefixes):
+#                 return ip_str
+#
+# def random_ip(campus=True):
+#     if campus:
+#         # Default Unit Network: 149.170.0.0/16
+#         base = int(ipaddress.IPv4Address("149.170.0.0"))
+#         offset = random.randint(1, (254 * 256) - 2)
+#         return str(ipaddress.IPv4Address(base + offset))
+#     else:
+#         return random_public_ip(["149.170.", "198.51.100."])
 
 def random_timestamp():
     start = datetime.datetime(2025, 8, 1)
