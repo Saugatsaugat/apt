@@ -198,7 +198,7 @@ def load_test_scenario(csv_path, obs_mapping, st_map):
 
     return test_obs_seqs, true_state_seqs
 
-def floor_and_normalize(mat, floor=0.001):
+def floor_and_normalize(mat, floor=0.0001):
     mat = np.maximum(mat, floor)
     if mat.ndim == 1:
         return mat / mat.sum()
