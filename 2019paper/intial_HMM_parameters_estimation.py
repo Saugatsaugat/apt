@@ -2,7 +2,7 @@ import csv
 import numpy as np
 
 # DATASET = "train_order.csv"
-DATASET = "train_old.csv"
+DATASET = "verify/train_apt.csv"
 
 OBS_MAP = {
     'disguised_exe_alert': "o1", 'hash_alert': "o2",  'domain_alert': "o3", 'ip_alert': "o4", 'ssl_alert': "o5",  'domain_flux_alert': "o6",
