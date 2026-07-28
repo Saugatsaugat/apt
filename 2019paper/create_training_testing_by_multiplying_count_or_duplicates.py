@@ -1,9 +1,9 @@
 import pandas as pd
 
-input_file = "test.csv"
+input_file = "test_equal.csv"
 output_file = "test_expanded.csv"
 
-# input_file = "train.csv"
+# input_file = "train_equal.csv"
 # output_file = "train_expanded.csv"
 
 df = pd.read_csv(input_file)

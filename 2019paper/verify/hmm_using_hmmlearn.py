@@ -2,11 +2,11 @@ import numpy as np
 import pandas as pd
 from hmmlearn import hmm
 
-# TRAIN_CSV = "..//train_expanded.csv"
-# TEST_CSV  = "..//test_expanded.csv"
+TRAIN_CSV = "..//train_expanded.csv"
+TEST_CSV  = "..//test_expanded.csv"
 
-TRAIN_CSV = "train_apt.csv"
-TEST_CSV  = "test_apt.csv"
+# TRAIN_CSV = "train_apt.csv"
+# TEST_CSV  = "test_apt.csv"
 
 
 N_STATES = 6
@@ -64,18 +64,18 @@ def get_trained_hmm_param():
 
 def get_initial_hmm_params():
     A = np.array([
-        [0.0096, 0.8793, 0.0096, 0.0096, 0.0096, 0.0822],
-        [0.0098, 0.0098, 0.3708, 0.2536, 0.2067, 0.1492],
-        [0.0097, 0.0097, 0.0097, 0.4408, 0.3013, 0.2288],
-        [0.0096, 0.0096, 0.0096, 0.0096, 0.7042, 0.2574],
+        [0.0096, 0.8252, 0.0096, 0.0096, 0.0096, 0.1364],
+        [0.0098, 0.0098, 0.3946, 0.2991, 0.1620, 0.1246],
+        [0.0097, 0.0097, 0.0097, 0.4190, 0.3679, 0.1840],
+        [0.0096, 0.0096, 0.0096, 0.0096, 0.7318, 0.2297],
         [0.9523, 0.0095, 0.0095, 0.0095, 0.0095, 0.0095],
         [0.9523, 0.0095, 0.0095, 0.0095, 0.0095, 0.0095],
     ])
 
     B = np.array([
-        [0.5228, 0.3111, 0.0920, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093],
-        [0.0093, 0.0093, 0.0093, 0.4730, 0.3281, 0.1248, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093],
-        [0.0092, 0.0092, 0.0092, 0.0092, 0.0092, 0.0092, 0.6222, 0.2953, 0.0092, 0.0092, 0.0092],
+        [0.4848, 0.3805, 0.0606, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093],
+        [0.0093, 0.0093, 0.0093, 0.3806, 0.3845, 0.1609, 0.0093, 0.0093, 0.0093, 0.0093, 0.0093],
+        [0.0092, 0.0092, 0.0092, 0.0092, 0.0092, 0.0092, 0.6857, 0.2318, 0.0092, 0.0092, 0.0092],
         [0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.9091, 0.0091, 0.0091],
         [0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.9091, 0.0091],
         [0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.0091, 0.9091],
@@ -88,9 +88,33 @@ def get_initial_hmm_params():
     pi /= pi.sum()
     return A, B, pi
 
-def train_hmm_with_hmmlearn(obs_seqs, N, M, A_init, B_init, pi_init, n_iter=1000, tol=1e-5, verbose=True):
-    lengths = [len(s) for s in obs_seqs]
-    flat_obs = np.concatenate(obs_seqs).reshape(-1, 1)
+# def train_hmm_with_hmmlearn(obs_seqs, N, M, A_init, B_init, pi_init, n_iter=1000, tol=1e-5, verbose=True):
+#     lengths = [len(s) for s in obs_seqs]
+#     flat_obs = np.concatenate(obs_seqs).reshape(-1, 1)
+#
+#     model = hmm.CategoricalHMM(
+#         n_components=N,
+#         n_features=M,
+#         n_iter=n_iter,
+#         tol=tol,
+#         init_params="",
+#         params="ste",
+#         verbose=verbose,
+#     )
+#     model.startprob_ = pi_init.copy()
+#     model.transmat_ = A_init.copy()
+#     model.emissionprob_ = B_init.copy()
+#
+#     model.fit(flat_obs, lengths=lengths)
+#
+#     log_likelihoods = list(model.monitor_.history)
+#     converged_at = len(log_likelihoods) - 1
+#
+#     return model.startprob_, model.transmat_, model.emissionprob_, converged_at, log_likelihoods
+
+def train_hmm_with_hmmlearn(obs_seq, N, M, A_init, B_init, pi_init, n_iter=1000, tol=1e-5, verbose=True):
+    flat_obs = np.asarray(obs_seq, dtype=int).reshape(-1, 1)
+    lengths = [len(flat_obs)]  # one big sequence, no row boundaries anymore
 
     model = hmm.CategoricalHMM(
         n_components=N,
@@ -128,7 +152,7 @@ def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequence
     model = build_decoder(pi, A, B)
     n_correct, N_total = 0, 0
     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
-        if len(obs_seq) != k:
+        if len(obs_seq) < k:
             continue
         pred_k = hmmlearn_viterbi(model, obs_seq)
         if np.array_equal(pred_k, true_states):
@@ -163,23 +187,38 @@ def table4_next_step_accuracy(pi, A, B, observation_sequences, state_sequences, 
     top2_acc = top2_correct / total if total else 0.0
     return top1_acc, top2_acc, total
 
+# def load_training_scenarios(csv_path, obs_mapping):
+#     df = pd.read_csv(csv_path)
+#     df.columns = [c.strip() for c in df.columns]
+#
+#     scenarios = []
+#     for _, row in df.iterrows():
+#         obs = []
+#         for c in OBS_COLS:
+#             if c not in df.columns or pd.isna(row[c]):
+#                 continue
+#             a = str(row[c]).strip()
+#             if a in obs_mapping:
+#                 obs.append(obs_mapping[a])
+#         if obs:
+#             scenarios.append(np.array(obs, dtype=int))
+#
+#     return scenarios
+
 def load_training_scenarios(csv_path, obs_mapping):
     df = pd.read_csv(csv_path)
     df.columns = [c.strip() for c in df.columns]
 
     scenarios = []
     for _, row in df.iterrows():
-        obs = []
         for c in OBS_COLS:
             if c not in df.columns or pd.isna(row[c]):
                 continue
             a = str(row[c]).strip()
             if a in obs_mapping:
-                obs.append(obs_mapping[a])
-        if obs:
-            scenarios.append(np.array(obs, dtype=int))
+                scenarios.append(obs_mapping[a])
 
-    return scenarios
+    return np.array(scenarios, dtype=int)
 
 def load_test_scenario(csv_path, obs_mapping, st_map):
     df = pd.read_csv(csv_path)
@@ -202,7 +241,7 @@ def load_test_scenario(csv_path, obs_mapping, st_map):
 
     return test_obs_seqs, true_state_seqs
 
-def floor_and_normalize(mat, floor=0.0001):
+def floor_and_normalize(mat, floor=0.00001):
     mat = np.maximum(mat, floor)
     if mat.ndim == 1:
         return mat / mat.sum()
@@ -220,7 +259,7 @@ def main():
     pi_t, A_t, B_t, converged_at, log_likelihoods = train_hmm_with_hmmlearn(
         train_scenarios, N=N_STATES, M=N_OBS,
         A_init=A_init, B_init=B_init, pi_init=pi_init,
-        n_iter=1000, tol=1e-5, verbose=True,
+        n_iter=1000, tol=1e-6, verbose=True,
     )
 
     pi_t = floor_and_normalize(pi_t)

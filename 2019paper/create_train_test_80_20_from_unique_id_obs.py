@@ -4,7 +4,7 @@ import math
 INPUT_FILE = "original_dataset.csv"
 TRAIN_OUTPUT = "train.csv"
 TEST_OUTPUT = "test.csv"
-TRAIN_FRACTION = 0.8
+TRAIN_FRACTION = 0.5
 RANDOM_SEED = 42
 
 STEP_COL_PREFIX = "Time_"
