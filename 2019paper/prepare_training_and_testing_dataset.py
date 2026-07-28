@@ -1,14 +1,7 @@
 import pandas as pd
-from sklearn.model_selection import train_test_split
 
-# df = pd.read_csv("original_dataset.csv")
 df = pd.read_csv("apt_scenarios.csv")
 
-# df["First_Alert_Timestamp"] = pd.to_datetime(
-#     df["First_Alert_Timestamp"]
-# )
-
-#0.7 because 0.8 did not gave sufficient dataset.
 split_idx = int(len(df) * 0.5)
 
 train_df = df.iloc[:split_idx].copy()

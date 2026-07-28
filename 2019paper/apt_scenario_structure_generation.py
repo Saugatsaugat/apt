@@ -6,7 +6,7 @@ from datetime import datetime
 start_all = time.time()
 print(f"Started at: {datetime.now()}")
 
-dataset = "apt.csv"
+dataset = "train_old.csv"
 
 df = pd.read_csv(
     dataset,
@@ -38,10 +38,10 @@ for row in df.itertuples(index=False):
         output_rows.append(current_row)
         current_row = []
 
-columns = [f"step_{i}" for i in range(1,6)]
+columns = [f"Time_{i}" for i in range(1,6)]
 result_df = pd.DataFrame(output_rows, columns=columns)
 
-result_df.to_csv("apt_scenarios_new.csv", index=False)
+result_df.to_csv("train_expanded.csv", index=False)
 
 print("APT scenario table saved")
 

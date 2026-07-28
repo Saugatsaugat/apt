@@ -1,7 +1,7 @@
 import csv
 import numpy as np
 
-DATASET = "train_expanded.csv"
+DATASET = "train_old.csv"
 # DATASET = "verify/train_apt.csv"
 
 OBS_MAP = {

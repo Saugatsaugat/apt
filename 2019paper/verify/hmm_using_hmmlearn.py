@@ -112,9 +112,21 @@ def get_initial_hmm_params():
 #
 #     return model.startprob_, model.transmat_, model.emissionprob_, converged_at, log_likelihoods
 
-def train_hmm_with_hmmlearn(obs_seq, N, M, A_init, B_init, pi_init, n_iter=1000, tol=1e-5, verbose=True):
-    flat_obs = np.asarray(obs_seq, dtype=int).reshape(-1, 1)
-    lengths = [len(flat_obs)]  # one big sequence, no row boundaries anymore
+def train_hmm_with_hmmlearn(
+    obs_seqs,
+    N,
+    M,
+    A_init,
+    B_init,
+    pi_init,
+    n_iter=1000,
+    tol=1e-6,
+    verbose=True,
+):
+
+    lengths = [len(s) for s in obs_seqs]
+
+    flat_obs = np.concatenate(obs_seqs).reshape(-1, 1)
 
     model = hmm.CategoricalHMM(
         n_components=N,
@@ -125,16 +137,44 @@ def train_hmm_with_hmmlearn(obs_seq, N, M, A_init, B_init, pi_init, n_iter=1000,
         params="ste",
         verbose=verbose,
     )
+
     model.startprob_ = pi_init.copy()
     model.transmat_ = A_init.copy()
     model.emissionprob_ = B_init.copy()
 
-    model.fit(flat_obs, lengths=lengths)
+    model.fit(flat_obs, lengths)
 
-    log_likelihoods = list(model.monitor_.history)
-    converged_at = len(log_likelihoods) - 1
+    return (
+        model.startprob_,
+        model.transmat_,
+        model.emissionprob_,
+        len(model.monitor_.history),
+        list(model.monitor_.history),
+    )
 
-    return model.startprob_, model.transmat_, model.emissionprob_, converged_at, log_likelihoods
+# def train_hmm_with_hmmlearn(obs_seq, N, M, A_init, B_init, pi_init, n_iter=1000, tol=1e-5, verbose=True):
+#     flat_obs = np.asarray(obs_seq, dtype=int).reshape(-1, 1)
+#     lengths = [len(flat_obs)]  # one big sequence, no row boundaries anymore
+#
+#     model = hmm.CategoricalHMM(
+#         n_components=N,
+#         n_features=M,
+#         n_iter=n_iter,
+#         tol=tol,
+#         init_params="",
+#         params="ste",
+#         verbose=verbose,
+#     )
+#     model.startprob_ = pi_init.copy()
+#     model.transmat_ = A_init.copy()
+#     model.emissionprob_ = B_init.copy()
+#
+#     model.fit(flat_obs, lengths=lengths)
+#
+#     log_likelihoods = list(model.monitor_.history)
+#     converged_at = len(log_likelihoods) - 1
+#
+#     return model.startprob_, model.transmat_, model.emissionprob_, converged_at, log_likelihoods
 
 def build_decoder(pi, A, B):
     model = hmm.CategoricalHMM(n_components=A.shape[0], n_features=B.shape[1], init_params="" )
@@ -148,19 +188,39 @@ def hmmlearn_viterbi(model, obs_seq):
     _, states = model.decode(obs_2d, algorithm="viterbi")
     return states
 
-def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequences, k):
+# def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequences, k):
+#     model = build_decoder(pi, A, B)
+#     n_correct, N_total = 0, 0
+#     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
+#         if len(obs_seq) < k:
+#             continue
+#         pred_k = hmmlearn_viterbi(model, obs_seq)
+#         if np.array_equal(pred_k, true_states):
+#             n_correct += 1
+#         N_total += 1
+#     accuracy = n_correct / N_total if N_total > 0 else 0.0
+#     return accuracy, n_correct, N_total
+
+def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequences,  k):
     model = build_decoder(pi, A, B)
-    n_correct, N_total = 0, 0
+
+    correct = 0
+    total = 0
     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
+
         if len(obs_seq) < k:
             continue
-        pred_k = hmmlearn_viterbi(model, obs_seq)
-        if np.array_equal(pred_k, true_states):
-            n_correct += 1
-        N_total += 1
-    accuracy = n_correct / N_total if N_total > 0 else 0.0
-    return accuracy, n_correct, N_total
 
+        pred_states = hmmlearn_viterbi( model,  obs_seq[:k]  )
+
+        if np.array_equal( pred_states,true_states[:k] ):
+            correct += 1
+
+        total += 1
+
+    accuracy = correct / total if total else 0
+
+    return accuracy, correct, total
 def algorithm3_next_step(pi, A, B, obs_seq):
     N = A.shape[0]
     alpha = pi * B[:, obs_seq[0]]
@@ -187,6 +247,24 @@ def table4_next_step_accuracy(pi, A, B, observation_sequences, state_sequences, 
     top2_acc = top2_correct / total if total else 0.0
     return top1_acc, top2_acc, total
 
+def load_training_scenarios(csv_path, obs_mapping):
+    df = pd.read_csv(csv_path)
+    df.columns = [c.strip() for c in df.columns]
+    scenarios = []
+    for _, row in df.iterrows():
+        obs = []
+        for c in OBS_COLS:
+            if c not in df.columns:
+                continue
+            if pd.isna(row[c]):
+                continue
+            alert = str(row[c]).strip()
+            if alert in obs_mapping:
+                obs.append(obs_mapping[alert])
+        if len(obs):
+            scenarios.append(np.array(obs, dtype=int))
+    return scenarios
+
 # def load_training_scenarios(csv_path, obs_mapping):
 #     df = pd.read_csv(csv_path)
 #     df.columns = [c.strip() for c in df.columns]
@@ -205,20 +283,20 @@ def table4_next_step_accuracy(pi, A, B, observation_sequences, state_sequences, 
 #
 #     return scenarios
 
-def load_training_scenarios(csv_path, obs_mapping):
-    df = pd.read_csv(csv_path)
-    df.columns = [c.strip() for c in df.columns]
-
-    scenarios = []
-    for _, row in df.iterrows():
-        for c in OBS_COLS:
-            if c not in df.columns or pd.isna(row[c]):
-                continue
-            a = str(row[c]).strip()
-            if a in obs_mapping:
-                scenarios.append(obs_mapping[a])
-
-    return np.array(scenarios, dtype=int)
+# def load_training_scenarios(csv_path, obs_mapping):
+#     df = pd.read_csv(csv_path)
+#     df.columns = [c.strip() for c in df.columns]
+#
+#     scenarios = []
+#     for _, row in df.iterrows():
+#         for c in OBS_COLS:
+#             if c not in df.columns or pd.isna(row[c]):
+#                 continue
+#             a = str(row[c]).strip()
+#             if a in obs_mapping:
+#                 scenarios.append(obs_mapping[a])
+#
+#     return np.array(scenarios, dtype=int)
 
 def load_test_scenario(csv_path, obs_mapping, st_map):
     df = pd.read_csv(csv_path)

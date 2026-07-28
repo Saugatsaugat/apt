@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from hmmlearn import hmm
 
-TEST_CSV = "2019paper/test_expanded.csv"
+TEST_CSV = "apt_scenarios.csv"
 
 OBS_COLS = ["Time_1", "Time_2", "Time_3", "Time_4", "Time_5"]
 
@@ -77,6 +77,7 @@ def viterbi_hmmlearn(pi, A, B, obs_seq):
 
     obs = np.array(obs_seq, dtype=int).reshape(-1, 1)
     _, states = model.decode(obs, algorithm="viterbi")
+    print (obs, states)
     return states
 
 def compare_viterbi(pi, A, B, obs_seqs, true_state_seqs):
