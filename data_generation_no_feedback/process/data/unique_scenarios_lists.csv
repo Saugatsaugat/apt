@@ -1,0 +1,568 @@
+unique_scenario_id,stage_sequence,observation_sequence,count
+unique_1,S0 -> S1 -> S7,disguised_exe_alert -> backdoor_alert -> nc_alert,12410
+unique_1,S0 -> S1 -> S7,email_attachment_alert -> backdoor_alert -> nc_alert,12218
+unique_1,S0 -> S1 -> S7,file_hash_alert -> backdoor_alert -> nc_alert,12407
+unique_1,S0 -> S1 -> S7,file_hash_alert -> powershell_exe_alert -> nc_alert,12108
+unique_1,S0 -> S1 -> S7,email_attachment_alert -> powershell_exe_alert -> nc_alert,12351
+unique_1,S0 -> S1 -> S7,disguised_exe_alert -> powershell_exe_alert -> nc_alert,12370
+unique_2,S0 -> S7,disguised_exe_alert -> nc_alert,84708
+unique_2,S0 -> S7,file_hash_alert -> nc_alert,84126
+unique_2,S0 -> S7,email_attachment_alert -> nc_alert,84629
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> nc_alert,624
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> nc_alert,577
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> nc_alert,605
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> nc_alert,592
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> nc_alert,582
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> nc_alert,584
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> nc_alert,593
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> nc_alert,558
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> nc_alert,573
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> nc_alert,582
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> nc_alert,570
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> nc_alert,614
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> nc_alert,599
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> nc_alert,604
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> nc_alert,613
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> nc_alert,599
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> nc_alert,600
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> nc_alert,579
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> nc_alert,583
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> nc_alert,560
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> nc_alert,588
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> nc_alert,555
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> nc_alert,574
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> nc_alert,575
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> nc_alert,617
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> nc_alert,601
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> nc_alert,586
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> nc_alert,637
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> nc_alert,604
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> nc_alert,594
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> nc_alert,600
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> nc_alert,581
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> nc_alert,614
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> nc_alert,587
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> nc_alert,597
+unique_3,S0 -> S1 -> S2 -> S3 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> nc_alert,572
+unique_4,S0 -> S1 -> S2 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> nc_alert,4432
+unique_4,S0 -> S1 -> S2 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> nc_alert,4441
+unique_4,S0 -> S1 -> S2 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> nc_alert,4549
+unique_4,S0 -> S1 -> S2 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> nc_alert,4414
+unique_4,S0 -> S1 -> S2 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> nc_alert,4377
+unique_4,S0 -> S1 -> S2 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> nc_alert,4411
+unique_4,S0 -> S1 -> S2 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> nc_alert,4429
+unique_4,S0 -> S1 -> S2 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> nc_alert,4363
+unique_4,S0 -> S1 -> S2 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> nc_alert,4237
+unique_4,S0 -> S1 -> S2 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> nc_alert,4379
+unique_4,S0 -> S1 -> S2 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> nc_alert,4464
+unique_4,S0 -> S1 -> S2 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> nc_alert,4361
+unique_4,S0 -> S1 -> S2 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> nc_alert,4414
+unique_4,S0 -> S1 -> S2 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> nc_alert,4252
+unique_4,S0 -> S1 -> S2 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> nc_alert,4464
+unique_4,S0 -> S1 -> S2 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> nc_alert,4460
+unique_4,S0 -> S1 -> S2 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> nc_alert,4445
+unique_4,S0 -> S1 -> S2 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> nc_alert,4403
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,106
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> nc_alert,109
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> nc_alert,112
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> nc_alert,113
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> nc_alert,107
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> nc_alert,105
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,90
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,85
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,90
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,90
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> nc_alert,87
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,108
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> nc_alert,105
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> nc_alert,101
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,102
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,98
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> nc_alert,88
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,97
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> nc_alert,108
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> nc_alert,89
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,97
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,98
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> nc_alert,92
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,98
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> nc_alert,96
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,114
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,99
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> nc_alert,103
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> nc_alert,99
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> nc_alert,79
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,100
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,97
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> nc_alert,110
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,114
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,87
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> nc_alert,99
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,99
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,69
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,112
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> nc_alert,96
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> nc_alert,90
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,98
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> nc_alert,88
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> nc_alert,92
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> nc_alert,99
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> nc_alert,92
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,103
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> nc_alert,90
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,85
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,86
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,114
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> nc_alert,110
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,81
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,101
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,90
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,108
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> nc_alert,97
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,114
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> nc_alert,93
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> nc_alert,91
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> nc_alert,90
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,104
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> nc_alert,108
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> nc_alert,83
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> nc_alert,110
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,105
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,100
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> nc_alert,97
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> nc_alert,105
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> nc_alert,79
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> nc_alert,95
+unique_5,S0 -> S1 -> S2 -> S3 -> S4 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> nc_alert,104
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,27
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,24
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,16
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,30
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,29
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,30
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,28
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,26
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,27
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,28
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,29
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,30
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,27
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,28
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,31
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,33
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,26
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,27
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,24
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,16
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,31
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,13
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,24
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,29
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,26
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,13
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,28
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,24
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,34
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,24
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,13
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,14
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,27
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,35
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,16
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,24
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,14
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,36
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,16
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,31
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,25
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,28
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,22
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,28
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,12
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> nc_alert,15
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,19
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,20
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,21
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> nc_alert,17
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,23
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> nc_alert,18
+unique_6,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S7,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> nc_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,12
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,15
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,14
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,12
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,11
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,10
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,9
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,8
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,6
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> tor_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,7
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,email_attachment_alert -> backdoor_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> credential_dump_alert -> wmi_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,4
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,5
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> log_tamper_alert -> credential_dump_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> log_tamper_alert -> brute_force_alert -> pass_hash_alert -> data_stage_alert -> dns_tunnel_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,disguised_exe_alert -> backdoor_alert -> lolbins_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> dns_tunnel_alert,2
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> powershell_exe_alert -> process_injection_alert -> brute_force_alert -> pass_hash_alert -> compressed_encrypted_data_alert -> tor_alert,3
+unique_7,S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S6,file_hash_alert -> backdoor_alert -> lolbins_alert -> credential_dump_alert -> wmi_alert -> data_stage_alert -> dns_tunnel_alert,1
