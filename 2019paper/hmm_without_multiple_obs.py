@@ -209,7 +209,7 @@ def forward(A, B, pi, obs):
         c[t] = 1.0 / np.sum(alpha[t])
         alpha[t] *= c[t]
 
-    log_P = -np.sum(np.log(c))  # true log P(O|lambda), never underflows
+    log_P = -np.sum(np.log(c))
     return alpha, log_P
 
 def backward(A, B, obs):
