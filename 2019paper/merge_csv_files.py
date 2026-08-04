@@ -13,6 +13,6 @@ files = [
 df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
 
 # Save merged file
-df.to_csv("apt_scenarios.csv", index=False)
+df.to_csv("apt_scenario_structured_3676.csv", index=False)
 
 print(f"Total rows : {len(df)}")

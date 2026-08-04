@@ -15,7 +15,7 @@ STATE_NAMES = {
     2: "S2 Covering Tracks",
     3: "S3 Privilege Escalation",
     4: "S4 Lateral Movement",
-    5: "S5 Data Collection",
+    5: "S5 Data Collection & Preparation",
     6: "S6 Data Exfiltration",
     7: "S7 Non-Complete",
 }
@@ -198,9 +198,9 @@ def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequence
     for obs_seq, true_states in zip(observation_sequences, true_state_sequences):
         if len(obs_seq) < k:
             continue
-        pred_k = viterbi(pi, A, B, obs_seq)
+        pred_k = viterbi(pi, A, B, obs_seq[:k])
         # print(pred_k, true_states)
-        if np.array_equal(pred_k, true_states):
+        if np.array_equal(pred_k, true_states[:k]):
             n_correct += 1
         N_total += 1
     accuracy = n_correct / N_total if N_total > 0 else 0.0
@@ -209,10 +209,11 @@ def compute_table3_accuracy(pi, A, B, observation_sequences, true_state_sequence
 def algorithm3_next_step(pi, A, B, obs_seq):
     N = A.shape[0]
     alpha = pi * B[:, obs_seq[0]]
+    alpha /= alpha.sum()
     for o_t in obs_seq[1:]:
-        alpha = np.array([np.sum(alpha * A[:, j]) * B[j, o_t] for j in range(N)])
-
-    next_probs = np.array([np.sum(alpha * A[:, j]) for j in range(N)])
+        alpha = (alpha @ A) * B[:, o_t]
+        alpha /= alpha.sum()
+    next_probs = alpha @ A
     sorted_idx = np.argsort(-next_probs)
     return next_probs, int(sorted_idx[0]), sorted_idx[:2]
 

@@ -1,7 +1,7 @@
 import csv
 import numpy as np
 
-DATASET = "data/train_expanded.csv"
+DATASET = "data/train.csv"
 
 OBS_MAP = {
     'disguised_exe_alert': "o0", 'file_hash_alert': "o1",  'email_attachment_alert': "o2", 'backdoor_alert': "o3", 'powershell_exe_alert': "o4",  'log_tamper_alert': "o5",
@@ -39,8 +39,8 @@ def load_dataset(path):
                 if alert:
                     obs_seq.append(OBS_MAP[alert])
                     state_seq.append(STATE_MAP[alert])
-            # weight = int(row["count"])
-            weight = 1
+            weight = int(row["count"])
+            # weight = 1
             data.append((obs_seq, state_seq, weight))
     return data
 
@@ -82,8 +82,8 @@ def estimate_hmm(data):
         if B_den[j] > 0:
             B[j] = B_num[j] / B_den[j]
 
-    A[6] = np.zeros(N); A[6][0] = 1.0
-    A[7] = np.zeros(N); A[7][0] = 1.0
+    # A[6] = np.zeros(N); A[6][0] = 1.0
+    # A[7] = np.zeros(N); A[7][0] = 1.0
 
     pi[pi == 0] = EPSILON
     pi /= pi.sum()

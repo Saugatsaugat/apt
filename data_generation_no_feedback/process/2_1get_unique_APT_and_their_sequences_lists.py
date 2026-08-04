@@ -3,7 +3,7 @@ from collections import defaultdict
 from collections import Counter
 
 # Load dataset
-df = pd.read_csv("data/apt_scenarios.csv")
+df = pd.read_csv("data/train_e2e1_2.csv")
 
 # Alert -> Stage Mapping
 alert_to_stage = {
@@ -52,6 +52,6 @@ for idx, (stage_seq, obs_sequences) in enumerate(
 result_df = pd.DataFrame(output_rows)
 
 # Save
-result_df.to_csv("data/unique_scenarios_lists.csv", index=False)
+result_df.to_csv("data/unique_scenarios_lists_e2e1_2.csv", index=False)
 
 print(f"Saved {len(result_df)} rows to unique_scenarios_list.csv")

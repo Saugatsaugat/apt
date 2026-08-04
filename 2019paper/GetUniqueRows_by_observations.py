@@ -5,7 +5,7 @@ import time
 start_all = time.time()
 print(f"Started at: {datetime.now()}")
 
-# DATA_PATH = "apt_scenarios.csv"
+# DATA_PATH = "apt_scenario_structured_3676.csv"
 DATA_PATH = "test_order.csv"
 OUTPUT_PATH = "unique_rows_by_observations.csv"
 df = pd.read_csv(DATA_PATH)

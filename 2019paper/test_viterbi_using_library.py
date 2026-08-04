@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from hmmlearn import hmm
 
-TEST_CSV = "apt_scenarios.csv"
+TEST_CSV = "apt_scenario_structured_3676.csv"
 
 OBS_COLS = ["Time_1", "Time_2", "Time_3", "Time_4", "Time_5"]
 

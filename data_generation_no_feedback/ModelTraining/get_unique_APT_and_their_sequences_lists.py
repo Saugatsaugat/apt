@@ -3,7 +3,7 @@ from collections import defaultdict
 from collections import Counter
 
 # Load dataset
-df = pd.read_csv("apt_scenarios.csv")
+df = pd.read_csv("apt_scenario_structured_3676.csv")
 df = df.iloc[:500].copy()
 
 

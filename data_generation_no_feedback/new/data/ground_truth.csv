@@ -1,0 +1,951 @@
+scenario_id,scenario_type,num_stages,stages_included,stage_names,infected_host,scenario_start,scenario_end,n_alerts,alert_ids
+APT-00001,sub,2,0;1,Initial Access;Establish Foothold,149.170.201.145,2025-08-18 09:42:30,2025-08-24 06:48:04,2,362;513
+APT-00002,sub,2,0;1,Initial Access;Establish Foothold,149.170.148.31,2026-01-01 12:13:23,2026-01-08 10:29:08,2,4163;4269
+APT-00003,sub,2,0;1,Initial Access;Establish Foothold,149.170.84.207,2026-01-05 21:10:23,2026-01-07 23:02:58,2,4244;4258
+APT-00004,sub,2,0;1,Initial Access;Establish Foothold,149.170.122.28,2026-02-01 06:34:41,2026-02-07 15:17:10,2,4960;5061
+APT-00005,sub,2,0;1,Initial Access;Establish Foothold,149.170.6.190,2025-09-14 02:18:36,2025-09-20 21:33:02,2,1027;1175
+APT-00006,sub,2,0;1,Initial Access;Establish Foothold,149.170.75.214,2025-11-23 03:08:33,2025-11-27 01:27:00,2,2937;3004
+APT-00007,sub,2,0;1,Initial Access;Establish Foothold,149.170.175.203,2025-08-11 06:32:58,2025-08-14 22:44:02,2,209;268
+APT-00008,sub,2,0;1,Initial Access;Establish Foothold,149.170.73.12,2026-03-06 11:02:31,2026-03-11 10:05:05,2,5758;5874
+APT-00009,sub,2,0;1,Initial Access;Establish Foothold,149.170.74.148,2026-03-10 13:40:29,2026-03-15 09:39:25,2,5845;5984
+APT-00010,sub,2,0;1,Initial Access;Establish Foothold,149.170.17.49,2026-03-14 18:11:42,2026-03-20 11:44:22,2,6126;6144
+APT-00011,sub,2,0;1,Initial Access;Establish Foothold,149.170.56.175,2025-11-27 05:46:42,2025-12-01 05:42:36,2,3054;3126
+APT-00012,sub,2,0;1,Initial Access;Establish Foothold,149.170.25.14,2025-10-21 00:39:46,2025-10-28 00:20:17,2,2111;2123
+APT-00013,sub,2,0;1,Initial Access;Establish Foothold,149.170.168.59,2025-09-14 09:34:15,2025-09-19 20:28:20,2,1092;1145
+APT-00014,sub,2,0;1,Initial Access;Establish Foothold,149.170.68.156,2026-03-24 09:30:54,2026-03-27 12:21:52,2,6298;6330
+APT-00015,sub,2,0;1,Initial Access;Establish Foothold,149.170.116.95,2026-03-05 04:57:11,2026-03-08 18:40:59,2,5726;5813
+APT-00016,sub,2,0;1,Initial Access;Establish Foothold,149.170.87.129,2025-11-06 13:39:26,2025-11-11 03:04:18,2,2521;2576
+APT-00017,sub,2,0;1,Initial Access;Establish Foothold,149.170.188.24,2026-01-04 07:19:48,2026-01-08 20:38:43,2,4175;4283
+APT-00018,sub,2,0;1,Initial Access;Establish Foothold,149.170.219.151,2026-01-02 14:30:13,2026-01-07 15:55:12,2,4170;4250
+APT-00019,sub,2,0;1,Initial Access;Establish Foothold,149.170.230.148,2025-08-26 23:53:43,2025-08-30 03:26:58,2,582;633
+APT-00020,sub,2,0;1,Initial Access;Establish Foothold,149.170.78.230,2025-09-20 13:30:55,2025-09-25 12:27:38,2,1283;1320
+APT-00021,sub,2,0;1,Initial Access;Establish Foothold,149.170.218.47,2025-09-23 12:20:48,2025-09-27 01:37:30,2,1321;1375
+APT-00022,sub,2,0;1,Initial Access;Establish Foothold,149.170.147.5,2025-11-03 21:36:20,2025-11-09 07:14:11,2,2341;2520
+APT-00023,sub,2,0;1,Initial Access;Establish Foothold,149.170.140.87,2026-03-17 10:11:24,2026-03-20 01:53:37,2,6059;6129
+APT-00024,sub,2,0;1,Initial Access;Establish Foothold,149.170.22.173,2025-08-11 15:24:28,2025-08-18 13:30:03,2,330;355
+APT-00025,sub,2,0;1,Initial Access;Establish Foothold,149.170.91.203,2025-09-04 00:36:49,2025-09-10 18:02:12,2,759;928
+APT-00026,sub,2,0;1,Initial Access;Establish Foothold,149.170.235.84,2026-01-21 14:30:38,2026-01-22 05:27:30,2,4656;4665
+APT-00027,sub,2,0;1,Initial Access;Establish Foothold,149.170.203.158,2025-11-18 03:45:52,2025-11-22 23:14:11,2,2824;2886
+APT-00028,sub,2,0;1,Initial Access;Establish Foothold,149.170.92.153,2025-09-28 12:32:54,2025-10-05 01:25:38,2,1527;1555
+APT-00029,sub,2,0;1,Initial Access;Establish Foothold,149.170.81.6,2025-10-19 21:20:37,2025-10-26 01:54:21,2,1989;2070
+APT-00030,sub,2,0;1,Initial Access;Establish Foothold,149.170.49.229,2025-09-14 19:07:53,2025-09-16 15:45:37,2,1018;1055
+APT-00031,sub,2,0;1,Initial Access;Establish Foothold,149.170.116.79,2026-02-02 23:35:22,2026-02-05 07:15:34,2,4992;4999
+APT-00032,sub,2,0;1,Initial Access;Establish Foothold,149.170.143.147,2026-02-18 18:48:41,2026-02-21 23:16:18,2,5334;5398
+APT-00033,sub,2,0;1,Initial Access;Establish Foothold,149.170.149.12,2025-10-01 21:37:18,2025-10-05 05:27:51,2,1551;1557
+APT-00034,sub,2,0;1,Initial Access;Establish Foothold,149.170.74.224,2026-03-16 08:49:02,2026-03-21 01:18:54,2,6097;6155
+APT-00035,sub,2,0;1,Initial Access;Establish Foothold,149.170.41.39,2025-09-22 04:45:48,2025-09-24 22:19:51,2,1267;1303
+APT-00036,sub,2,0;1,Initial Access;Establish Foothold,149.170.240.128,2026-01-01 21:36:29,2026-01-07 12:13:44,2,4144;4247
+APT-00037,sub,2,0;1,Initial Access;Establish Foothold,149.170.113.37,2026-02-12 19:21:23,2026-02-17 10:07:06,2,5190;5288
+APT-00038,sub,2,0;1,Initial Access;Establish Foothold,149.170.116.238,2026-01-04 12:31:15,2026-01-10 10:46:28,2,4251;4328
+APT-00039,sub,2,0;1,Initial Access;Establish Foothold,149.170.135.71,2026-01-11 11:31:30,2026-01-14 04:30:23,2,4401;4427
+APT-00040,sub,2,0;1,Initial Access;Establish Foothold,149.170.91.86,2025-08-05 03:31:32,2025-08-10 02:44:55,2,78;150
+APT-00041,sub,2,0;1,Initial Access;Establish Foothold,149.170.183.91,2025-11-18 11:14:26,2025-11-25 06:01:46,2,2857;2950
+APT-00042,sub,2,0;1,Initial Access;Establish Foothold,149.170.175.106,2025-12-21 17:01:45,2025-12-22 05:37:06,2,3727;3739
+APT-00043,sub,2,0;1,Initial Access;Establish Foothold,149.170.169.14,2025-08-09 09:52:20,2025-08-15 21:19:19,2,148;295
+APT-00044,sub,2,0;1,Initial Access;Establish Foothold,149.170.87.23,2026-03-22 15:26:07,2026-03-28 03:05:24,2,6209;6345
+APT-00045,sub,2,0;1,Initial Access;Establish Foothold,149.170.168.162,2025-09-29 08:45:02,2025-10-06 05:12:38,2,1571;1584
+APT-00046,sub,2,0;1,Initial Access;Establish Foothold,149.170.251.196,2025-11-10 23:46:27,2025-11-15 10:23:02,2,2604;2688
+APT-00047,sub,2,0;1,Initial Access;Establish Foothold,149.170.154.214,2026-01-18 19:32:13,2026-01-24 17:50:55,2,4660;4730
+APT-00048,sub,2,0;1,Initial Access;Establish Foothold,149.170.233.61,2026-03-07 14:50:15,2026-03-13 11:48:16,2,5848;5927
+APT-00049,sub,2,0;1,Initial Access;Establish Foothold,149.170.215.42,2025-12-17 09:55:54,2025-12-23 01:11:09,2,3661;3781
+APT-00050,sub,2,0;1,Initial Access;Establish Foothold,149.170.140.80,2026-03-05 19:38:14,2026-03-10 11:48:39,2,5751;5839
+APT-00051,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.121.182,2026-01-14 11:35:44,2026-01-17 21:30:13,3,4469;4478;4534
+APT-00052,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.1.234,2025-11-21 14:04:57,2025-11-27 10:24:32,3,2861;2976;3015
+APT-00053,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.31.198,2025-09-25 06:37:44,2025-10-01 18:44:32,3,1361;1379;1491
+APT-00054,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.185.249,2025-12-23 10:39:04,2025-12-30 07:18:53,3,3846;3881;4029
+APT-00055,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.146.249,2025-08-09 16:06:44,2025-08-16 08:12:47,3,215;260;311
+APT-00056,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.122.51,2025-10-30 00:39:36,2025-11-05 08:06:25,3,2197;2219;2385
+APT-00057,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.97.240,2025-11-29 19:48:45,2025-12-05 20:11:57,3,3219;3232;3266
+APT-00058,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.22.112,2025-09-24 05:08:05,2025-09-26 11:35:37,3,1309;1351;1356
+APT-00059,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.14.197,2025-09-24 06:38:45,2025-10-01 00:58:50,3,1339;1461;1474
+APT-00060,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.198.205,2026-02-01 04:00:30,2026-02-08 02:07:45,3,4963;4996;5075
+APT-00061,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.174.225,2025-11-12 02:32:23,2025-11-17 14:15:21,3,2687;2724;2766
+APT-00062,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.62.21,2025-11-18 21:12:08,2025-11-25 19:10:44,3,2856;2907;2970
+APT-00063,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.246.125,2026-03-16 21:52:25,2026-03-23 20:17:44,3,6091;6096;6224
+APT-00064,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.208.48,2025-09-11 11:18:23,2025-09-16 18:05:30,3,952;1040;1059
+APT-00065,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.193.233,2025-11-02 14:24:22,2025-11-08 17:46:14,3,2330;2415;2506
+APT-00066,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.165.30,2025-11-26 11:00:23,2025-12-01 01:46:00,3,2992;3041;3121
+APT-00067,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.0.226,2025-10-28 02:32:06,2025-11-03 08:27:42,3,2164;2218;2309
+APT-00068,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.32.72,2026-03-12 06:35:50,2026-03-18 12:51:53,3,5925;6063;6090
+APT-00069,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.109.53,2026-01-01 09:20:37,2026-01-08 08:11:58,3,4160;4224;4266
+APT-00070,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.132.91,2025-08-02 23:43:43,2025-08-09 02:33:53,3,20;46;132
+APT-00071,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.206.161,2026-03-22 05:35:58,2026-03-27 13:42:34,3,6228;6283;6332
+APT-00072,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.111.130,2026-03-10 20:26:16,2026-03-15 08:06:09,3,5895;5950;5983
+APT-00073,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.156.47,2026-01-21 07:54:57,2026-01-25 00:50:25,3,4645;4649;4743
+APT-00074,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.219.245,2026-02-01 04:24:45,2026-02-03 19:19:52,3,4928;4949;4958
+APT-00075,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.66.69,2026-03-21 16:47:28,2026-03-26 01:25:38,3,6282;6300;6303
+APT-00076,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.86.239,2025-12-07 21:04:09,2025-12-10 02:13:27,3,3368;3372;3413
+APT-00077,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.109.67,2025-08-17 10:31:16,2025-08-23 23:15:26,3,402;414;503
+APT-00078,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.238.60,2026-01-04 16:30:19,2026-01-11 09:52:48,3,4236;4246;4350
+APT-00079,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.222.203,2026-02-04 01:03:29,2026-02-09 00:40:19,3,4975;5067;5102
+APT-00080,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.9.233,2026-02-21 17:56:43,2026-02-25 20:48:16,3,5416;5512;5515
+APT-00081,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.160.63,2025-10-10 10:38:51,2025-10-15 18:43:30,3,1782;1807;1823
+APT-00082,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.90.154,2025-10-25 20:55:44,2025-11-01 19:00:32,3,2064;2145;2264
+APT-00083,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.47.191,2026-03-04 23:22:09,2026-03-11 03:49:54,3,5766;5836;5863
+APT-00084,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.189.32,2025-12-21 20:08:51,2025-12-27 17:48:46,3,3735;3954;3965
+APT-00085,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.37.182,2026-01-14 12:10:04,2026-01-18 18:54:15,3,4531;4536;4571
+APT-00086,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.47.129,2025-11-05 15:33:55,2025-11-08 17:24:48,3,2440;2492;2505
+APT-00087,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.109.207,2026-01-19 11:12:10,2026-01-23 02:00:14,3,4670;4680;4688
+APT-00088,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.121.245,2025-08-25 07:38:34,2025-08-29 10:38:40,3,553;554;625
+APT-00089,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.131.180,2025-10-06 18:26:05,2025-10-12 10:03:56,3,1672;1727;1744
+APT-00090,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.231.154,2025-11-28 07:49:46,2025-12-05 06:17:21,3,3111;3122;3246
+APT-00091,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.60.76,2026-03-10 23:03:36,2026-03-17 12:39:20,3,5931;5992;6058
+APT-00092,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.144.250,2025-12-29 04:42:18,2026-01-04 01:03:44,3,4096;4116;4162
+APT-00093,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.127.237,2026-02-19 11:56:50,2026-02-21 01:07:37,3,5355;5364;5368
+APT-00094,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.175.99,2025-08-06 12:12:26,2025-08-13 00:35:02,3,100;147;217
+APT-00095,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.219.36,2026-02-04 15:21:12,2026-02-11 02:18:08,3,5048;5111;5151
+APT-00096,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.82.43,2026-02-23 10:33:29,2026-02-28 05:24:17,3,5447;5550;5603
+APT-00097,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.189.189,2026-03-17 13:21:37,2026-03-23 20:46:06,3,6079;6122;6226
+APT-00098,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.179.56,2025-10-05 09:18:00,2025-10-12 02:36:30,3,1560;1646;1732
+APT-00099,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.244.253,2025-11-11 21:45:59,2025-11-16 20:03:55,3,2625;2630;2735
+APT-00100,sub,3,0;1;2,Initial Access;Establish Foothold;Defense Evasion,149.170.135.202,2025-08-19 13:29:20,2025-08-24 18:57:54,3,398;466;523
+APT-00101,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.102.149,2025-09-14 21:44:32,2025-09-21 16:58:07,3,1070;1121;1202
+APT-00102,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.201.130,2026-03-21 21:39:58,2026-03-27 10:34:07,3,6322;6326;6328
+APT-00103,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.164.196,2025-08-17 03:14:30,2025-08-23 09:23:50,3,345;346;497
+APT-00104,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.246.242,2025-11-30 00:37:04,2025-12-06 12:16:28,3,3222;3284;3299
+APT-00105,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.124.21,2025-10-21 13:18:37,2025-10-28 07:32:01,3,2006;2080;2129
+APT-00106,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.20.183,2025-09-17 11:25:31,2025-09-21 08:37:32,3,1086;1106;1188
+APT-00107,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.198.152,2025-08-15 00:47:15,2025-08-18 21:45:20,3,278;352;363
+APT-00108,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.136.139,2025-12-08 13:25:37,2025-12-11 15:15:18,3,3423;3441;3453
+APT-00109,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.190.56,2026-01-08 08:20:51,2026-01-14 10:17:32,3,4344;4371;4435
+APT-00110,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.66.115,2025-11-26 09:49:11,2025-12-03 09:30:56,3,3032;3128;3186
+APT-00111,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.0.36,2026-01-26 07:32:02,2026-01-30 05:53:06,3,4810;4839;4856
+APT-00112,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.1.219,2026-01-13 00:52:41,2026-01-17 22:22:10,3,4414;4457;4538
+APT-00113,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.60.66,2025-11-29 19:29:35,2025-12-06 18:34:42,3,3137;3168;3309
+APT-00114,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.116.249,2025-10-13 18:07:14,2025-10-19 21:25:47,3,1859;1902;1918
+APT-00115,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.10.14,2026-03-03 22:26:24,2026-03-08 07:16:30,3,5700;5710;5795
+APT-00116,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.135.84,2025-12-27 15:03:31,2026-01-01 10:42:53,3,3975;4010;4098
+APT-00117,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.162.87,2026-01-30 18:17:05,2026-02-04 16:17:01,3,4919;4941;4983
+APT-00118,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.54.76,2026-02-09 23:09:07,2026-02-13 22:17:10,3,5170;5213;5216
+APT-00119,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.81.26,2026-01-30 14:40:13,2026-02-01 20:18:09,3,4890;4907;4909
+APT-00120,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.22.129,2025-11-26 21:48:40,2025-12-03 15:10:18,3,3010;3140;3189
+APT-00121,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.54.13,2026-03-07 18:29:35,2026-03-14 10:33:32,3,5832;5909;5962
+APT-00122,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.220.19,2025-08-13 03:21:08,2025-08-18 07:22:42,3,223;317;344
+APT-00123,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.127.34,2026-02-03 21:07:34,2026-02-10 01:59:50,3,4968;5120;5123
+APT-00124,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.19.217,2025-12-13 20:02:09,2025-12-20 03:34:42,3,3524;3583;3664
+APT-00125,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.61.170,2025-11-21 02:08:53,2025-11-27 12:42:40,3,2860;2978;3018
+APT-00126,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.152.246,2026-03-18 08:12:16,2026-03-21 16:25:42,3,6110;6171;6172
+APT-00127,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.235.182,2026-02-18 04:29:40,2026-02-24 17:06:25,3,5385;5475;5483
+APT-00128,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.144.214,2025-09-19 13:21:20,2025-09-25 01:28:12,3,1170;1295;1307
+APT-00129,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.232.72,2025-10-26 04:04:11,2025-11-01 07:47:08,3,2086;2191;2252
+APT-00130,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.244.234,2025-10-27 02:42:12,2025-11-02 15:46:57,3,2211;2265;2288
+APT-00131,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.100.1,2026-02-02 04:27:20,2026-02-07 00:02:54,3,4989;5043;5049
+APT-00132,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.17.191,2025-11-20 09:01:17,2025-11-25 16:01:26,3,2902;2936;2963
+APT-00133,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.40.175,2026-01-14 14:11:57,2026-01-18 18:35:14,3,4479;4563;4570
+APT-00134,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.70.245,2025-09-20 02:40:17,2025-09-24 23:57:46,3,1208;1269;1306
+APT-00135,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.176.157,2025-11-23 06:11:34,2025-11-29 00:37:50,3,3000;3051;3063
+APT-00136,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.77.28,2025-12-31 08:14:22,2026-01-06 17:33:17,3,4179;4186;4218
+APT-00137,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.67.175,2025-09-20 21:40:51,2025-09-26 20:48:26,3,1260;1319;1367
+APT-00138,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.56.227,2026-03-10 17:21:54,2026-03-16 21:33:57,3,5916;5938;6034
+APT-00139,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.75.14,2025-12-21 05:08:23,2025-12-22 22:49:41,3,3706;3744;3774
+APT-00140,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.118.112,2025-08-04 11:31:35,2025-08-08 10:17:48,3,50;89;122
+APT-00141,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.162.12,2026-01-04 23:20:30,2026-01-09 17:13:38,3,4243;4259;4300
+APT-00142,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.123.24,2026-01-14 20:27:20,2026-01-20 09:11:09,3,4558;4599;4614
+APT-00143,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.45.5,2026-03-11 00:22:29,2026-03-17 13:21:18,3,5902;5929;6062
+APT-00144,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.138.213,2025-10-09 11:07:55,2025-10-16 07:55:22,3,1745;1766;1846
+APT-00145,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.57.148,2025-11-09 02:41:35,2025-11-15 21:10:33,3,2659;2668;2703
+APT-00146,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.243.238,2025-12-16 09:23:15,2025-12-22 17:16:36,3,3623;3754;3756
+APT-00147,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.110.227,2025-12-01 07:41:05,2025-12-06 02:31:28,3,3203;3241;3282
+APT-00148,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.111.78,2025-11-13 20:35:24,2025-11-18 12:07:03,3,2684;2707;2788
+APT-00149,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.80.111,2026-03-09 23:24:26,2026-03-13 23:55:16,3,5864;5891;5949
+APT-00150,sub,3,0;1;3,Initial Access;Establish Foothold;Privilege Escalation,149.170.110.87,2026-02-25 22:08:16,2026-03-02 22:31:55,3,5617;5671;5672
+APT-00151,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.137.224,2025-09-22 01:57:02,2025-09-27 20:38:07,3,1254;1385;1398
+APT-00152,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.207.215,2026-03-07 09:42:36,2026-03-09 11:18:09,3,5808;5810;5823
+APT-00153,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.237.3,2025-12-23 23:23:43,2025-12-26 00:07:25,3,3871;3887;3897
+APT-00154,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.229.136,2026-02-19 22:05:51,2026-02-25 13:04:41,3,5477;5504;5507
+APT-00155,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.89.187,2025-10-28 16:01:33,2025-11-04 12:29:51,3,2190;2273;2350
+APT-00156,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.240.171,2025-12-13 13:38:05,2025-12-20 11:48:17,3,3626;3654;3678
+APT-00157,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.207.40,2025-11-10 20:29:48,2025-11-16 13:29:55,3,2591;2654;2725
+APT-00158,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.73.248,2025-08-24 15:14:41,2025-08-28 15:36:54,3,529;569;611
+APT-00159,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.101.232,2025-10-11 03:25:34,2025-10-15 19:33:48,3,1789;1798;1825
+APT-00160,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.14.211,2025-10-18 17:58:19,2025-10-24 05:38:19,3,1969;1995;2028
+APT-00161,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.40.172,2025-09-29 17:08:42,2025-10-06 05:05:30,3,1490;1502;1583
+APT-00162,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.187.64,2025-12-09 08:28:23,2025-12-15 18:52:34,3,3400;3502;3550
+APT-00163,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.5.17,2025-09-26 01:55:53,2025-09-30 20:28:10,3,1428;1439;1469
+APT-00164,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.211.184,2025-11-18 01:44:47,2025-11-24 06:29:22,3,2804;2840;2918
+APT-00165,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.200.182,2025-11-02 13:56:17,2025-11-09 08:06:06,3,2284;2411;2523
+APT-00166,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.139.82,2026-02-26 21:50:54,2026-02-28 16:32:26,3,5580;5610;5620
+APT-00167,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.84.231,2025-08-01 03:29:09,2025-08-05 14:04:29,3,21;37;52
+APT-00168,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.243.174,2025-12-19 03:56:15,2025-12-25 08:25:50,3,3762;3872;3876
+APT-00169,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.41.90,2026-03-20 01:42:50,2026-03-23 06:18:04,3,6131;6173;6208
+APT-00170,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.235.25,2026-01-31 03:45:49,2026-02-04 06:26:45,3,4921;4967;4969
+APT-00171,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.141.137,2026-03-19 01:29:08,2026-03-25 14:00:49,3,6148;6262;6285
+APT-00172,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.172.25,2025-09-18 10:03:48,2025-09-25 07:58:32,3,1136;1177;1314
+APT-00173,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.243.197,2025-09-16 02:04:06,2025-09-18 20:42:14,3,1047;1060;1115
+APT-00174,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.231.79,2026-02-09 02:38:06,2026-02-13 15:14:23,3,5167;5192;5206
+APT-00175,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.177.105,2026-02-05 00:41:52,2026-02-11 22:17:12,3,5019;5064;5172
+APT-00176,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.31.240,2026-01-13 13:24:19,2026-01-17 22:04:25,3,4443;4492;4537
+APT-00177,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.33.240,2026-01-28 11:32:47,2026-02-03 08:00:41,3,4917;4943;4950
+APT-00178,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.253.220,2025-09-28 03:53:17,2025-10-01 16:18:56,3,1415;1429;1487
+APT-00179,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.191.244,2025-09-28 01:43:44,2025-10-02 08:28:11,3,1406;1412;1505
+APT-00180,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.200.145,2025-08-30 07:33:35,2025-09-06 01:11:09,3,673;741;790
+APT-00181,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.218.215,2025-12-28 16:38:23,2026-01-04 06:16:50,3,4106;4142;4167
+APT-00182,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.173.118,2025-10-31 11:59:54,2025-11-07 06:35:35,3,2282;2318;2455
+APT-00183,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.146.6,2025-12-03 08:36:47,2025-12-09 02:07:00,3,3258;3334;3392
+APT-00184,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.169.20,2025-11-24 18:42:29,2025-11-28 23:37:51,3,2967;3035;3059
+APT-00185,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.85.76,2026-01-22 23:02:23,2026-01-29 00:29:47,3,4751;4764;4826
+APT-00186,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.24.12,2025-11-16 04:34:15,2025-11-22 15:22:44,3,2754;2760;2877
+APT-00187,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.63.219,2026-01-31 16:32:47,2026-02-06 04:17:05,3,4891;4946;5026
+APT-00188,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.228.19,2025-10-24 19:09:21,2025-10-31 01:01:19,3,2114;2179;2217
+APT-00189,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.117.15,2026-03-21 04:13:14,2026-03-27 19:17:22,3,6302;6325;6338
+APT-00190,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.34.240,2025-10-07 01:25:43,2025-10-12 23:43:11,3,1640;1701;1762
+APT-00191,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.22.196,2025-11-30 14:41:06,2025-12-04 20:12:42,3,3130;3207;3231
+APT-00192,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.115.164,2025-09-16 20:49:58,2025-09-22 21:00:47,3,1105;1211;1231
+APT-00193,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.7.147,2026-02-24 19:28:01,2026-03-01 20:36:54,3,5540;5575;5646
+APT-00194,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.95.19,2026-02-18 21:05:23,2026-02-25 07:34:52,3,5344;5435;5497
+APT-00195,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.3.48,2025-09-16 00:26:06,2025-09-20 18:56:46,3,1098;1123;1171
+APT-00196,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.132.237,2025-12-26 13:52:56,2025-12-30 17:57:13,3,3924;3996;4043
+APT-00197,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.9.224,2026-01-12 05:15:43,2026-01-19 04:22:14,3,4387;4477;4578
+APT-00198,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.43.16,2025-10-01 00:35:21,2025-10-06 04:00:53,3,1492;1578;1581
+APT-00199,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.52.166,2025-08-10 04:46:58,2025-08-14 19:33:12,3,162;236;266
+APT-00200,sub,3,0;1;4,Initial Access;Establish Foothold;Lateral Movement,149.170.213.124,2026-02-28 04:42:31,2026-03-07 04:15:17,3,5609;5654;5762
+APT-00201,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.177.6,2025-09-22 10:37:19,2025-09-28 01:24:10,3,1228;1364;1403
+APT-00202,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.11.38,2025-12-23 18:01:00,2025-12-26 16:49:13,3,3813;3906;3922
+APT-00203,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.163.214,2025-09-10 04:02:57,2025-09-16 19:06:20,3,967;992;1061
+APT-00204,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.47.169,2026-02-18 03:50:23,2026-02-21 21:27:27,3,5320;5393;5394
+APT-00205,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.124.132,2026-03-14 12:58:18,2026-03-19 16:40:36,3,5977;6031;6117
+APT-00206,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.9.72,2025-08-16 17:22:17,2025-08-21 07:36:04,3,351;393;435
+APT-00207,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.85.47,2025-12-18 03:07:26,2025-12-21 10:22:01,3,3638;3675;3710
+APT-00208,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.66.158,2025-10-03 10:24:54,2025-10-08 14:04:22,3,1601;1609;1641
+APT-00209,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.1.65,2025-08-08 01:39:17,2025-08-15 00:59:06,3,213;247;269
+APT-00210,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.76.200,2026-02-20 19:00:51,2026-02-23 17:42:42,3,5396;5430;5455
+APT-00211,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.183.15,2025-09-18 14:46:41,2025-09-24 07:07:24,3,1120;1189;1277
+APT-00212,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.151.3,2025-12-25 22:26:51,2025-12-30 14:48:39,3,3937;3938;4039
+APT-00213,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.166.230,2025-08-23 16:50:09,2025-08-25 18:04:12,3,508;534;545
+APT-00214,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.169.223,2025-11-14 06:16:04,2025-11-17 23:36:23,3,2732;2755;2775
+APT-00215,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.240.144,2025-11-11 23:32:47,2025-11-17 08:55:27,3,2611;2694;2759
+APT-00216,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.248.206,2026-02-14 08:17:29,2026-02-19 05:08:33,3,5234;5301;5327
+APT-00217,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.63.197,2026-03-09 20:18:16,2026-03-14 17:02:22,3,5838;5907;5970
+APT-00218,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.5.146,2026-03-01 21:17:03,2026-03-06 23:21:49,3,5694;5753;5757
+APT-00219,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.229.11,2025-10-15 06:48:13,2025-10-20 14:39:15,3,1840;1876;1936
+APT-00220,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.201.33,2025-10-31 13:36:11,2025-11-04 13:13:38,3,2278;2310;2354
+APT-00221,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.119.7,2025-09-12 02:20:58,2025-09-17 08:30:46,3,968;1006;1075
+APT-00222,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.56.247,2025-08-31 03:07:10,2025-09-06 00:53:36,3,659;689;788
+APT-00223,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.88.61,2025-08-08 14:38:27,2025-08-14 06:25:21,3,134;218;252
+APT-00224,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.4.182,2025-10-21 08:12:51,2025-10-26 14:33:53,3,2074;2078;2088
+APT-00225,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.22.164,2026-02-05 02:32:44,2026-02-10 09:40:53,3,5016;5070;5133
+APT-00226,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.207.55,2025-09-03 07:41:32,2025-09-06 14:53:56,3,738;746;807
+APT-00227,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.163.38,2026-02-20 13:28:34,2026-02-22 18:07:03,3,5362;5369;5423
+APT-00228,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.198.134,2025-12-25 04:55:44,2025-12-30 22:10:27,3,3905;4008;4046
+APT-00229,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.245.86,2025-10-23 17:44:47,2025-10-29 22:29:02,3,2043;2162;2178
+APT-00230,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.208.196,2025-11-15 21:36:16,2025-11-22 21:07:49,3,2793;2817;2882
+APT-00231,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.186.30,2025-08-08 05:17:56,2025-08-12 17:07:37,3,115;200;210
+APT-00232,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.205.251,2026-03-15 16:42:25,2026-03-21 21:57:01,3,6092;6138;6175
+APT-00233,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.38.36,2025-12-18 09:55:29,2025-12-22 06:08:53,3,3712;3722;3741
+APT-00234,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.111.53,2025-10-09 17:01:35,2025-10-16 06:35:42,3,1830;1841;1845
+APT-00235,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.157.164,2025-12-28 10:28:22,2026-01-03 20:00:42,3,4112;4136;4156
+APT-00236,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.5.244,2026-02-06 08:17:27,2026-02-11 12:40:48,3,5117;5156;5165
+APT-00237,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.201.76,2025-10-07 16:22:54,2025-10-12 04:35:03,3,1651;1723;1734
+APT-00238,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.241.54,2025-08-15 15:27:13,2025-08-19 15:00:22,3,304;339;382
+APT-00239,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.6.199,2026-01-09 14:05:09,2026-01-15 13:02:28,3,4408;4441;4473
+APT-00240,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.147.74,2025-12-24 05:54:26,2025-12-30 00:45:05,3,3930;3942;4024
+APT-00241,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.20.202,2025-10-20 18:41:33,2025-10-25 16:15:42,3,1978;1999;2055
+APT-00242,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.55.143,2026-02-28 03:14:07,2026-03-05 02:26:16,3,5642;5679;5716
+APT-00243,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.32.13,2025-12-30 07:05:57,2026-01-06 03:18:24,3,4063;4125;4208
+APT-00244,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.34.20,2025-11-11 14:10:57,2025-11-15 14:29:14,3,2656;2658;2696
+APT-00245,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.228.106,2025-09-08 23:04:49,2025-09-14 10:07:00,3,924;974;1007
+APT-00246,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.19.211,2025-12-08 16:17:17,2025-12-14 09:58:49,3,3377;3498;3514
+APT-00247,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.82.142,2026-03-17 13:44:55,2026-03-22 05:02:22,3,6132;6140;6184
+APT-00248,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.55.94,2026-03-18 11:26:50,2026-03-25 10:20:59,3,6119;6212;6278
+APT-00249,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.240.51,2025-11-11 02:01:20,2025-11-16 01:28:16,3,2605;2699;2710
+APT-00250,sub,3,0;1;5,Initial Access;Establish Foothold;Data Collection & Preparation,149.170.91.63,2026-01-14 07:30:00,2026-01-20 04:27:57,3,4535;4605;4606
+APT-00251,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.158.251,2025-09-16 21:35:02,2025-09-21 19:39:09,3,1114;1139;1203
+APT-00252,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.157.87,2026-01-26 20:03:25,2026-02-02 14:06:51,3,4905;4908;4930
+APT-00253,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.186.64,2025-09-08 08:25:17,2025-09-11 20:14:10,3,911;925;956
+APT-00254,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.81.206,2025-08-23 15:43:04,2025-08-28 03:23:30,3,577;589;599
+APT-00255,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.20.39,2025-09-14 02:47:49,2025-09-18 10:31:21,3,1077;1093;1102
+APT-00256,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.12.92,2025-10-29 07:18:21,2025-11-05 07:00:31,3,2230;2345;2383
+APT-00257,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.54.126,2025-12-12 17:26:57,2025-12-19 10:40:04,3,3540;3554;3643
+APT-00258,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.136.96,2025-08-27 00:01:46,2025-08-31 05:12:29,3,607;645;655
+APT-00259,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.39.4,2025-10-23 14:29:00,2025-10-30 02:47:23,3,2092;2126;2188
+APT-00260,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.162.188,2026-03-18 07:02:35,2026-03-24 23:25:37,3,6089;6104;6256
+APT-00261,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.164.198,2025-09-25 08:10:33,2025-09-30 09:23:11,3,1338;1380;1455
+APT-00262,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.126.45,2025-12-26 09:25:18,2026-01-01 21:58:31,3,3982;4033;4108
+APT-00263,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.41.142,2026-03-02 16:54:50,2026-03-08 11:08:17,3,5693;5792;5800
+APT-00264,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.105.41,2026-01-21 18:51:25,2026-01-25 19:10:07,3,4674;4720;4768
+APT-00265,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.72.112,2026-02-05 08:13:44,2026-02-10 13:41:58,3,5012;5074;5138
+APT-00266,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.93.10,2026-03-12 11:05:02,2026-03-18 00:50:09,3,5933;6047;6072
+APT-00267,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.22.189,2025-10-13 08:13:50,2025-10-17 16:56:44,3,1828;1871;1877
+APT-00268,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.186.68,2025-09-22 16:15:07,2025-09-27 19:24:46,3,1308;1315;1397
+APT-00269,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.83.28,2026-03-20 14:33:37,2026-03-26 12:02:38,3,6163;6192;6305
+APT-00270,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.239.217,2025-11-06 18:32:29,2025-11-11 02:10:37,3,2442;2485;2575
+APT-00271,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.212.5,2025-08-08 16:56:24,2025-08-14 09:33:50,3,216;228;253
+APT-00272,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.30.141,2026-03-08 22:28:07,2026-03-13 01:02:40,3,5885;5887;5914
+APT-00273,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.161.159,2025-11-30 16:04:33,2025-12-04 19:18:28,3,3148;3161;3230
+APT-00274,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.120.116,2025-09-01 22:34:26,2025-09-08 05:11:19,3,706;819;855
+APT-00275,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.29.65,2025-11-23 04:34:15,2025-11-28 10:09:00,3,2906;3031;3043
+APT-00276,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.215.36,2026-02-24 12:00:06,2026-03-01 04:09:54,3,5492;5557;5632
+APT-00277,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.14.196,2025-11-20 03:11:44,2025-11-26 14:20:59,3,2842;2985;2991
+APT-00278,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.217.107,2026-02-22 06:17:33,2026-02-28 16:48:35,3,5444;5484;5621
+APT-00279,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.89.224,2025-08-01 10:25:49,2025-08-06 17:34:50,3,9;44;79
+APT-00280,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.228.181,2025-11-22 16:49:51,2025-11-28 13:52:32,3,2932;3002;3049
+APT-00281,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.36.109,2025-09-20 21:38:03,2025-09-27 21:14:44,3,1176;1323;1401
+APT-00282,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.26.118,2025-11-07 20:32:29,2025-11-10 18:40:11,3,2489;2502;2566
+APT-00283,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.209.119,2025-08-30 19:08:02,2025-09-03 04:41:47,3,649;695;720
+APT-00284,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.110.148,2025-09-06 21:04:11,2025-09-12 13:18:36,3,906;930;969
+APT-00285,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.46.95,2025-08-15 21:16:20,2025-08-20 18:57:37,3,387;389;415
+APT-00286,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.78.227,2025-11-16 07:55:52,2025-11-20 02:10:26,3,2751;2763;2821
+APT-00287,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.3.1,2025-08-08 09:31:16,2025-08-14 00:33:26,3,177;242;245
+APT-00288,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.81.129,2025-10-23 05:05:46,2025-10-27 19:23:10,3,2022;2071;2118
+APT-00289,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.28.249,2025-08-11 11:34:32,2025-08-14 19:30:27,3,224;244;265
+APT-00290,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.9.123,2026-01-12 20:38:12,2026-01-17 11:15:49,3,4409;4424;4525
+APT-00291,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.121.54,2025-10-26 16:42:39,2025-11-01 11:54:29,3,2134;2240;2256
+APT-00292,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.116.198,2025-11-07 19:29:34,2025-11-11 01:23:02,3,2541;2559;2574
+APT-00293,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.79.52,2026-01-09 00:40:41,2026-01-15 12:11:06,3,4348;4384;4471
+APT-00294,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.7.12,2026-01-27 06:11:56,2026-01-31 15:30:48,3,4824;4877;4887
+APT-00295,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.203.138,2025-09-05 20:58:14,2025-09-11 12:00:37,3,793;815;949
+APT-00296,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.209.144,2026-03-21 18:00:30,2026-03-28 01:02:39,3,6195;6331;6342
+APT-00297,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.114.199,2025-09-22 00:28:23,2025-09-27 06:30:45,3,1224;1296;1384
+APT-00298,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.1.1,2025-09-21 23:29:42,2025-09-25 16:39:16,3,1238;1256;1328
+APT-00299,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.82.243,2025-11-15 13:19:47,2025-11-20 01:06:17,3,2750;2795;2820
+APT-00300,sub,3,0;1;6,Initial Access;Establish Foothold;Data Exfiltration,149.170.20.242,2026-02-02 01:04:52,2026-02-07 17:07:40,3,4922;4966;5066
+APT-00301,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.50.156,2025-10-20 01:51:10,2025-10-27 01:39:41,4,1941;1998;2048;2098
+APT-00302,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.229.186,2025-09-10 14:47:25,2025-09-17 02:06:24,4,929;982;1051;1068
+APT-00303,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.101.4,2025-12-10 22:02:11,2025-12-14 04:59:44,4,3436;3492;3503;3510
+APT-00304,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.175.151,2026-03-23 07:51:35,2026-03-26 18:47:13,4,6220;6244;6297;6311
+APT-00305,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.196.17,2025-10-02 04:36:18,2025-10-05 20:54:47,4,1546;1562;1568;1572
+APT-00306,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.246.33,2025-11-08 04:49:49,2025-11-13 18:05:22,4,2526;2580;2608;2643
+APT-00307,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.31.22,2025-12-02 06:54:05,2025-12-08 05:00:38,4,3177;3188;3305;3355
+APT-00308,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.184.102,2025-10-29 12:44:21,2025-11-03 03:05:54,4,2168;2259;2270;2300
+APT-00309,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.82.242,2025-11-03 19:03:00,2025-11-10 02:35:29,4,2363;2414;2416;2545
+APT-00310,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.98.109,2026-02-24 00:58:20,2026-02-27 14:53:52,4,5526;5527;5577;5578
+APT-00311,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.164.102,2025-10-05 08:00:45,2025-10-08 22:58:37,4,1559;1588;1600;1652
+APT-00312,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.31.160,2026-02-27 10:35:07,2026-03-04 10:15:11,4,5586;5623;5657;5701
+APT-00313,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.56.204,2025-08-11 12:20:26,2025-08-16 05:54:45,4,187;199;303;306
+APT-00314,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.18.106,2025-10-16 13:48:34,2025-10-21 23:29:05,4,1881;1905;1914;1964
+APT-00315,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.223.152,2025-11-23 08:29:27,2025-11-28 23:45:07,4,2900;3028;3036;3061
+APT-00316,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.240.198,2025-08-10 05:10:42,2025-08-14 15:29:40,4,175;194;232;261
+APT-00317,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.215.80,2025-08-18 06:03:12,2025-08-22 12:40:46,4,377;416;445;473
+APT-00318,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.54.221,2025-12-12 07:45:44,2025-12-18 20:24:05,4,3467;3522;3586;3622
+APT-00319,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.161.203,2026-01-19 23:19:49,2026-01-25 09:35:29,4,4600;4627;4672;4753
+APT-00320,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.210.149,2026-01-16 15:02:34,2026-01-21 17:19:18,4,4555;4615;4625;4648
+APT-00321,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.146.70,2025-11-27 23:25:56,2025-12-04 08:08:37,4,3142;3196;3201;3220
+APT-00322,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.235.164,2025-09-18 01:57:41,2025-09-24 23:11:02,4,1112;1219;1253;1304
+APT-00323,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.150.253,2026-01-26 16:21:48,2026-01-29 08:46:33,4,4806;4815;4820;4833
+APT-00324,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.142.175,2026-02-04 08:51:02,2026-02-10 11:57:52,4,5031;5057;5098;5136
+APT-00325,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.136.147,2025-08-14 14:58:59,2025-08-21 11:27:01,4,262;300;323;444
+APT-00326,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.98.163,2026-01-11 14:40:14,2026-01-18 09:27:40,4,4369;4432;4548;4551
+APT-00327,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.1.252,2025-08-05 16:43:21,2025-08-07 07:26:35,4,57;60;70;96
+APT-00328,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.189.7,2025-10-10 20:31:51,2025-10-16 15:44:56,4,1711;1771;1773;1852
+APT-00329,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.230.62,2025-12-06 03:23:30,2025-12-12 13:52:53,4,3319;3338;3412;3474
+APT-00330,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.185.130,2025-08-24 19:36:47,2025-08-28 21:09:31,4,525;561;587;615
+APT-00331,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.206.241,2026-02-16 02:27:44,2026-02-22 00:37:12,4,5266;5345;5399;5400
+APT-00332,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.95.219,2025-10-07 16:09:49,2025-10-13 13:52:25,4,1659;1717;1728;1778
+APT-00333,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.71.154,2025-08-23 09:04:19,2025-08-29 10:34:45,4,504;594;601;624
+APT-00334,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.45.169,2026-02-22 08:23:20,2026-02-28 04:22:41,4,5422;5490;5524;5602
+APT-00335,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.90.93,2025-11-05 15:11:23,2025-11-10 17:12:37,4,2452;2508;2542;2564
+APT-00336,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.103.27,2025-08-16 18:19:40,2025-08-23 03:58:00,4,321;359;424;488
+APT-00337,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.99.227,2025-09-04 20:56:34,2025-09-10 04:49:03,4,812;857;877;913
+APT-00338,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.94.134,2026-01-21 02:51:35,2026-01-28 00:19:12,4,4729;4742;4758;4809
+APT-00339,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.237.213,2026-03-22 16:10:56,2026-03-29 11:58:58,4,6210;6327;6370;6372
+APT-00340,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.89.27,2025-09-30 02:10:00,2025-10-04 21:38:24,4,1523;1526;1533;1548
+APT-00341,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.84.62,2026-01-21 12:45:42,2026-01-26 03:18:01,4,4657;4658;4733;4774
+APT-00342,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.252.29,2026-02-07 01:12:04,2026-02-13 04:38:59,4,5114;5130;5146;5195
+APT-00343,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.113.107,2025-12-24 07:46:04,2025-12-30 13:23:49,4,3867;3961;3981;4037
+APT-00344,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.133.237,2026-03-05 08:25:24,2026-03-11 12:28:55,4,5789;5790;5797;5880
+APT-00345,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.222.71,2025-12-15 21:54:48,2025-12-19 14:32:29,4,3578;3642;3647;3650
+APT-00346,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.18.88,2025-11-05 10:41:18,2025-11-11 17:22:03,4,2420;2512;2565;2592
+APT-00347,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.81.40,2025-10-05 12:02:12,2025-10-11 05:09:59,4,1593;1686;1693;1710
+APT-00348,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.167.231,2025-12-03 22:12:11,2025-12-07 06:25:20,4,3209;3254;3263;3325
+APT-00349,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.83.181,2025-12-24 22:21:30,2025-12-30 06:12:39,4,3962;4007;4026;4027
+APT-00350,sub,4,0;1;2;3,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation,149.170.60.2,2025-12-03 01:11:50,2025-12-07 06:54:28,4,3194;3269;3286;3326
+APT-00351,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.227.97,2025-08-09 18:41:31,2025-08-15 21:10:23,4,154;188;272;292
+APT-00352,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.10.156,2026-03-02 02:16:56,2026-03-08 12:19:05,4,5677;5697;5730;5802
+APT-00353,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.250.229,2026-03-10 13:15:51,2026-03-16 07:36:30,4,5923;5952;5953;6018
+APT-00354,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.5.193,2026-01-01 01:25:47,2026-01-06 00:45:53,4,4102;4143;4191;4206
+APT-00355,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.251.185,2026-03-19 03:55:47,2026-03-24 14:30:48,4,6113;6121;6215;6248
+APT-00356,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.64.213,2025-11-28 18:02:57,2025-12-03 00:57:42,4,3074;3153;3156;3175
+APT-00357,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.146.11,2026-02-16 08:28:04,2026-02-19 18:04:18,4,5276;5284;5293;5343
+APT-00358,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.99.47,2025-10-26 09:14:51,2025-11-01 06:56:56,4,2094;2119;2120;2251
+APT-00359,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.172.107,2026-02-19 01:06:06,2026-02-25 16:59:45,4,5328;5397;5402;5509
+APT-00360,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.74.167,2025-11-18 01:30:25,2025-11-24 02:20:19,4,2798;2806;2814;2911
+APT-00361,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.41.32,2025-11-24 09:16:25,2025-12-01 04:49:07,4,3081;3114;3120;3125
+APT-00362,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.43.69,2025-11-23 13:40:49,2025-11-30 12:39:04,4,2995;3012;3023;3112
+APT-00363,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.13.151,2026-02-17 17:38:21,2026-02-24 11:46:04,4,5298;5325;5375;5472
+APT-00364,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.73.169,2025-12-06 10:20:01,2025-12-10 06:28:31,4,3312;3363;3376;3417
+APT-00365,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.62.99,2025-09-15 04:49:03,2025-09-19 17:47:01,4,1038;1045;1076;1142
+APT-00366,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.170.165,2025-09-03 04:41:41,2025-09-09 14:37:40,4,763;823;872;894
+APT-00367,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.143.94,2025-12-28 03:29:56,2026-01-03 01:20:46,4,4020;4083;4122;4137
+APT-00368,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.148.186,2025-11-04 20:24:50,2025-11-11 00:35:23,4,2372;2389;2450;2572
+APT-00369,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.166.18,2026-01-07 05:03:23,2026-01-12 02:42:56,4,4275;4284;4318;4368
+APT-00370,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.101.143,2025-09-07 20:03:42,2025-09-11 20:45:19,4,852;868;908;960
+APT-00371,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.135.63,2025-12-07 01:27:25,2025-12-13 04:57:41,4,3370;3433;3486;3494
+APT-00372,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.155.127,2025-11-01 00:42:56,2025-11-06 19:52:05,4,2245;2336;2373;2437
+APT-00373,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.191.56,2025-08-18 05:06:06,2025-08-23 23:54:39,4,383;400;447;506
+APT-00374,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.200.118,2025-12-20 14:49:26,2025-12-27 08:41:02,4,3686;3742;3849;3950
+APT-00375,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.241.29,2026-01-25 14:14:09,2026-02-01 10:54:55,4,4805;4831;4886;4899
+APT-00376,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.46.54,2025-12-16 17:40:38,2025-12-20 19:43:16,4,3590;3601;3645;3691
+APT-00377,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.231.86,2025-08-17 08:15:30,2025-08-23 23:51:18,4,388;401;441;505
+APT-00378,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.15.164,2025-11-05 05:23:12,2025-11-11 11:04:00,4,2532;2543;2560;2583
+APT-00379,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.106.224,2025-09-12 15:00:43,2025-09-19 03:58:35,4,988;1031;1043;1122
+APT-00380,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.60.156,2025-08-20 09:39:55,2025-08-26 13:10:00,4,477;524;552;565
+APT-00381,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.198.140,2025-11-09 19:22:39,2025-11-15 14:51:18,4,2537;2586;2631;2697
+APT-00382,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.84.120,2026-03-07 07:51:17,2026-03-09 09:36:49,4,5774;5814;5820;5821
+APT-00383,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.68.241,2025-11-26 00:54:30,2025-12-02 11:51:56,4,3013;3048;3080;3157
+APT-00384,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.143.228,2026-03-22 23:10:59,2026-03-28 01:44:45,4,6205;6221;6284;6344
+APT-00385,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.213.187,2026-02-17 01:06:14,2026-02-23 04:07:57,4,5358;5361;5379;5433
+APT-00386,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.142.213,2026-02-18 01:54:34,2026-02-24 21:03:59,4,5418;5474;5485;5489
+APT-00387,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.207.70,2025-10-21 01:40:26,2025-10-27 05:55:38,4,1988;2054;2085;2107
+APT-00388,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.163.164,2025-11-29 19:25:49,2025-12-06 01:24:58,4,3151;3154;3226;3278
+APT-00389,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.12.98,2026-01-06 05:27:26,2026-01-12 17:42:25,4,4311;4321;4360;4389
+APT-00390,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.115.205,2026-01-25 00:58:01,2026-01-27 04:30:25,4,4755;4781;4783;4791
+APT-00391,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.229.43,2025-09-15 08:47:26,2025-09-19 18:05:39,4,1063;1124;1128;1143
+APT-00392,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.215.96,2025-11-12 16:12:24,2025-11-17 06:19:54,4,2615;2680;2743;2757
+APT-00393,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.169.243,2025-11-03 02:48:55,2025-11-08 15:07:02,4,2353;2392;2453;2503
+APT-00394,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.231.57,2026-02-12 23:54:58,2026-02-15 18:43:07,4,5244;5245;5251;5254
+APT-00395,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.19.65,2025-08-21 19:20:48,2025-08-25 15:39:59,4,511;516;527;542
+APT-00396,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.44.39,2025-09-18 04:53:53,2025-09-23 22:59:21,4,1152;1186;1252;1268
+APT-00397,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.30.170,2025-10-25 16:48:49,2025-10-30 14:01:31,4,2073;2167;2177;2203
+APT-00398,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.186.118,2026-03-24 08:07:35,2026-03-29 08:16:10,4,6249;6270;6308;6368
+APT-00399,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.90.4,2026-02-04 12:26:06,2026-02-11 09:23:40,4,4985;5011;5110;5160
+APT-00400,sub,4,0;1;2;4,Initial Access;Establish Foothold;Defense Evasion;Lateral Movement,149.170.104.221,2025-11-20 16:11:51,2025-11-26 09:16:43,4,2855;2960;2962;2984
+APT-00401,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.16.141,2025-10-30 19:52:29,2025-11-06 14:17:21,4,2213;2325;2404;2428
+APT-00402,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.150.224,2025-08-16 09:36:55,2025-08-21 14:24:03,4,342;358;396;453
+APT-00403,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.201.131,2025-10-19 06:55:40,2025-10-23 14:52:16,4,1906;1962;1997;2012
+APT-00404,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.181.181,2025-12-08 18:24:59,2025-12-14 16:28:58,4,3424;3431;3451;3523
+APT-00405,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.161.227,2025-12-05 23:27:16,2025-12-12 15:48:20,4,3415;3419;3470;3479
+APT-00406,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.48.111,2026-02-23 05:32:19,2026-03-01 20:17:02,4,5491;5534;5607;5645
+APT-00407,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.211.219,2026-03-08 22:13:41,2026-03-15 12:19:54,4,5840;5918;5969;5988
+APT-00408,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.114.180,2025-12-10 09:22:13,2025-12-15 19:12:14,4,3475;3480;3520;3551
+APT-00409,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.30.106,2025-11-05 01:49:59,2025-11-10 06:30:58,4,2422;2467;2469;2550
+APT-00410,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.159.4,2026-02-18 12:55:30,2026-02-24 17:05:11,4,5326;5389;5408;5482
+APT-00411,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.86.165,2026-02-16 00:11:34,2026-02-20 19:08:53,4,5281;5291;5352;5363
+APT-00412,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.55.82,2025-09-05 12:17:26,2025-09-11 05:37:41,4,808;859;917;941
+APT-00413,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.190.192,2025-10-14 06:57:47,2025-10-20 11:37:31,4,1884;1910;1926;1932
+APT-00414,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.21.76,2025-12-17 00:11:29,2025-12-21 19:02:00,4,3599;3605;3629;3725
+APT-00415,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.7.183,2025-09-22 20:02:18,2025-09-29 08:06:21,4,1259;1301;1327;1434
+APT-00416,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.32.78,2026-03-10 22:32:50,2026-03-16 05:40:56,4,5857;5994;5997;6017
+APT-00417,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.105.165,2025-11-11 22:48:05,2025-11-18 15:14:35,4,2641;2648;2655;2791
+APT-00418,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.126.0,2026-03-11 06:55:57,2026-03-17 20:14:51,4,5872;5886;5911;6070
+APT-00419,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.190.74,2026-01-05 08:54:52,2026-01-11 21:56:02,4,4192;4261;4338;4363
+APT-00420,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.10.88,2025-09-19 16:09:11,2025-09-25 08:54:53,4,1167;1173;1288;1317
+APT-00421,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.43.246,2025-12-09 09:01:04,2025-12-15 18:27:00,4,3406;3472;3546;3549
+APT-00422,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.237.18,2025-11-15 10:11:13,2025-11-20 03:27:03,4,2785;2787;2796;2823
+APT-00423,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.233.186,2025-11-22 18:20:42,2025-11-29 10:44:24,4,2949;2955;3038;3071
+APT-00424,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.246.254,2025-09-18 13:23:24,2025-09-23 19:42:31,4,1193;1199;1205;1263
+APT-00425,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.168.123,2025-09-01 09:03:39,2025-09-06 00:34:24,4,683;724;728;787
+APT-00426,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.250.255,2025-12-26 21:54:00,2026-01-02 18:13:39,4,4006;4076;4113;4130
+APT-00427,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.100.196,2025-08-28 03:06:21,2025-09-03 10:28:26,4,606;619;654;726
+APT-00428,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.141.188,2026-01-20 16:41:07,2026-01-26 23:45:25,4,4663;4666;4699;4787
+APT-00429,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.158.225,2025-08-06 09:46:53,2025-08-10 05:38:04,4,110;120;133;153
+APT-00430,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.144.185,2025-10-30 05:49:05,2025-11-02 23:46:34,4,2196;2198;2235;2296
+APT-00431,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.30.59,2025-12-22 07:02:32,2025-12-28 18:14:37,4,3831;3885;3960;3986
+APT-00432,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.28.228,2025-10-25 07:48:51,2025-10-31 09:31:53,4,2052;2082;2101;2226
+APT-00433,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.94.70,2025-10-16 20:00:07,2025-10-20 16:13:00,4,1883;1920;1930;1938
+APT-00434,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.192.184,2026-02-06 10:46:48,2026-02-13 04:02:33,4,5085;5150;5173;5193
+APT-00435,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.89.226,2026-02-02 03:50:44,2026-02-05 19:59:27,4,4953;4978;4990;5015
+APT-00436,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.252.126,2025-12-30 09:21:20,2026-01-05 18:49:19,4,4031;4085;4132;4201
+APT-00437,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.239.179,2025-11-23 14:11:05,2025-11-30 06:10:13,4,2916;2953;2972;3099
+APT-00438,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.64.66,2025-08-06 17:23:05,2025-08-12 17:43:05,4,156;183;204;211
+APT-00439,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.204.23,2025-11-10 10:24:51,2025-11-16 11:06:17,4,2598;2614;2717;2718
+APT-00440,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.179.193,2025-11-12 11:37:04,2025-11-17 21:43:00,4,2673;2741;2749;2773
+APT-00441,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.4.84,2026-02-20 07:49:49,2026-02-26 00:19:48,4,5377;5405;5493;5522
+APT-00442,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.185.234,2025-09-12 05:23:03,2025-09-15 23:27:15,4,971;1035;1036;1041
+APT-00443,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.185.85,2026-03-09 11:38:06,2026-03-16 08:08:38,4,5901;5959;5982;6019
+APT-00444,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.216.165,2026-03-06 01:30:03,2026-03-11 18:50:54,4,5763;5842;5843;5890
+APT-00445,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.24.196,2025-12-19 05:18:52,2025-12-26 04:34:54,4,3777;3778;3795;3901
+APT-00446,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.84.82,2026-02-25 06:19:52,2026-03-04 03:58:50,4,5583;5681;5698;5699
+APT-00447,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.174.109,2025-08-12 00:49:51,2025-08-18 21:23:17,4,234;250;305;361
+APT-00448,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.91.145,2025-12-01 11:39:46,2025-12-05 23:42:01,4,3167;3218;3240;3274
+APT-00449,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.180.206,2025-11-15 20:40:41,2025-11-19 14:34:16,4,2736;2737;2761;2816
+APT-00450,sub,4,0;1;2;5,Initial Access;Establish Foothold;Defense Evasion;Data Collection & Preparation,149.170.196.233,2026-03-06 11:38:00,2026-03-13 05:26:36,4,5744;5867;5871;5920
+APT-00451,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.7.215,2026-02-22 09:13:57,2026-02-28 23:45:38,4,5419;5487;5537;5627
+APT-00452,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.85.67,2025-11-16 22:37:02,2025-11-22 23:05:10,4,2794;2844;2869;2885
+APT-00453,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.24.88,2025-11-13 09:37:46,2025-11-18 19:23:52,4,2739;2742;2784;2799
+APT-00454,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.42.13,2025-10-18 13:35:14,2025-10-25 04:38:20,4,1943;1967;1994;2045
+APT-00455,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.164.26,2025-09-28 09:04:08,2025-10-04 21:47:49,4,1450;1497;1498;1549
+APT-00456,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.27.111,2026-01-14 02:57:22,2026-01-20 17:00:38,4,4522;4546;4591;4623
+APT-00457,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.48.139,2026-01-02 22:54:32,2026-01-08 19:29:02,4,4245;4274;4280;4282
+APT-00458,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.220.230,2025-11-26 02:34:04,2025-12-02 13:51:39,4,2979;3047;3102;3160
+APT-00459,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.45.18,2025-09-17 18:16:30,2025-09-23 06:04:11,4,1089;1184;1187;1243
+APT-00460,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.218.240,2025-10-21 03:20:55,2025-10-27 21:27:54,4,2036;2050;2099;2122
+APT-00461,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.17.104,2026-01-28 03:51:47,2026-02-03 05:06:14,4,4816;4868;4936;4948
+APT-00462,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.84.52,2025-11-18 05:12:05,2025-11-24 22:41:59,4,2818;2833;2890;2940
+APT-00463,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.131.241,2026-02-20 16:13:06,2026-02-27 12:32:32,4,5395;5403;5488;5576
+APT-00464,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.191.176,2025-08-25 00:33:21,2025-08-30 17:16:25,4,558;623;631;644
+APT-00465,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.215.55,2026-02-03 02:53:02,2026-02-09 13:00:51,4,4979;4995;5001;5113
+APT-00466,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.115.76,2026-02-10 15:48:45,2026-02-16 11:55:36,4,5153;5226;5253;5271
+APT-00467,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.7.127,2025-10-10 13:27:58,2025-10-16 19:26:23,4,1768;1770;1777;1856
+APT-00468,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.107.179,2026-03-21 10:28:36,2026-03-27 04:45:09,4,6197;6199;6312;6321
+APT-00469,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.205.157,2025-11-26 22:09:55,2025-12-02 03:35:14,4,3011;3019;3119;3145
+APT-00470,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.247.32,2026-01-14 13:00:13,2026-01-20 03:22:31,4,4544;4567;4589;4604
+APT-00471,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.114.228,2025-12-03 05:50:17,2025-12-09 18:49:42,4,3276;3316;3366;3405
+APT-00472,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.47.94,2025-08-26 01:46:12,2025-08-31 12:38:00,4,597;642;648;662
+APT-00473,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.142.187,2025-09-04 22:27:23,2025-09-11 20:41:39,4,831;833;923;959
+APT-00474,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.240.111,2026-01-11 14:24:26,2026-01-18 09:57:28,4,4355;4545;4552;4553
+APT-00475,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.215.5,2026-03-19 10:42:26,2026-03-25 02:51:48,4,6109;6134;6246;6267
+APT-00476,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.170.38,2026-03-23 11:07:23,2026-03-29 23:58:44,4,6289;6323;6365;6378
+APT-00477,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.46.175,2025-10-15 14:27:04,2025-10-19 21:34:15,4,1887;1894;1900;1919
+APT-00478,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.135.113,2026-03-18 22:20:49,2026-03-22 00:15:56,4,6149;6153;6164;6178
+APT-00479,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.215.144,2025-10-18 16:29:26,2025-10-22 21:09:43,4,1931;1945;1974;1993
+APT-00480,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.243.245,2025-11-02 13:50:53,2025-11-07 07:31:51,4,2302;2401;2406;2458
+APT-00481,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.162.191,2025-09-15 10:09:54,2025-09-21 11:57:44,4,1048;1053;1147;1198
+APT-00482,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.14.250,2025-10-24 04:49:14,2025-10-29 15:19:17,4,2037;2062;2157;2163
+APT-00483,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.68.59,2025-12-06 09:37:04,2025-12-12 23:55:47,4,3320;3396;3468;3487
+APT-00484,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.41.147,2025-11-30 08:56:53,2025-12-06 03:01:18,4,3204;3224;3261;3283
+APT-00485,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.48.219,2025-10-04 02:17:41,2025-10-10 06:54:07,4,1541;1577;1668;1690
+APT-00486,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.86.206,2026-03-01 16:48:15,2026-03-08 15:34:35,4,5648;5658;5775;5806
+APT-00487,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.209.86,2026-03-03 17:39:21,2026-03-09 09:47:11,4,5735;5767;5787;5822
+APT-00488,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.7.88,2026-02-25 02:13:06,2026-03-03 14:26:15,4,5573;5614;5662;5685
+APT-00489,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.136.80,2025-12-16 02:45:03,2025-12-23 02:22:03,4,3666;3704;3765;3784
+APT-00490,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.45.247,2026-02-20 23:12:41,2026-02-27 16:45:00,4,5521;5532;5574;5584
+APT-00491,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.153.125,2025-12-14 10:50:18,2025-12-20 14:42:21,4,3518;3536;3602;3683
+APT-00492,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.100.150,2026-01-13 02:57:08,2026-01-18 03:41:26,4,4403;4447;4505;4547
+APT-00493,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.125.83,2025-12-31 17:18:36,2026-01-07 02:48:47,4,4094;4123;4151;4234
+APT-00494,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.80.91,2026-02-17 16:55:10,2026-02-23 16:51:15,4,5331;5382;5425;5452
+APT-00495,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.80.99,2025-11-22 02:01:51,2025-11-26 13:27:41,4,2872;2898;2927;2989
+APT-00496,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.72.112,2026-02-17 08:04:32,2026-02-23 00:09:38,4,5292;5366;5411;5431
+APT-00497,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.11.13,2025-11-18 01:24:16,2025-11-23 03:24:26,4,2805;2868;2887;2888
+APT-00498,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.26.134,2025-12-16 17:11:11,2025-12-23 13:45:13,4,3575;3723;3780;3801
+APT-00499,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.117.100,2025-11-15 12:26:56,2025-11-21 06:37:30,4,2721;2740;2746;2852
+APT-00500,sub,4,0;1;2;6,Initial Access;Establish Foothold;Defense Evasion;Data Exfiltration,149.170.197.82,2026-02-24 00:45:03,2026-03-02 12:39:46,4,5538;5581;5660;5663
+APT-00501,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.175.166,2026-01-10 23:31:24,2026-01-16 17:15:43,5,4366;4373;4398;4484;4504
+APT-00502,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.155.180,2026-03-20 16:11:07,2026-03-27 02:42:03,5,6191;6194;6200;6239;6319
+APT-00503,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.180.183,2026-01-13 19:38:08,2026-01-19 09:50:16,5,4425;4485;4515;4577;4587
+APT-00504,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.25.11,2025-10-12 08:38:34,2025-10-17 10:14:57,5,1791;1816;1831;1869;1870
+APT-00505,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.245.68,2025-09-15 23:01:29,2025-09-20 16:34:59,5,1082;1095;1103;1113;1166
+APT-00506,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.152.31,2026-01-02 00:59:46,2026-01-08 17:33:20,5,4196;4209;4239;4260;4278
+APT-00507,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.187.154,2026-03-06 21:31:11,2026-03-13 03:56:14,5,5794;5796;5817;5878;5917
+APT-00508,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.77.219,2025-08-04 08:55:21,2025-08-09 17:56:33,5,48;72;102;128;140
+APT-00509,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.245.174,2025-10-21 18:23:35,2025-10-27 13:09:36,5,1972;2002;2030;2102;2112
+APT-00510,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.72.243,2026-02-21 03:31:53,2026-02-28 03:08:01,5,5428;5439;5486;5593;5598
+APT-00511,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.6.186,2025-10-02 05:15:48,2025-10-09 00:36:33,5,1503;1554;1643;1650;1654
+APT-00512,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.12.9,2026-03-21 16:39:35,2026-03-27 00:08:13,5,6254;6275;6279;6288;6316
+APT-00513,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.41.71,2025-10-29 00:28:44,2025-11-04 18:59:42,5,2202;2228;2275;2324;2368
+APT-00514,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.113.103,2025-09-12 18:51:29,2025-09-19 17:09:42,5,981;1015;1074;1132;1141
+APT-00515,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.23.165,2025-10-29 08:55:37,2025-11-03 12:21:39,5,2150;2151;2280;2306;2313
+APT-00516,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.47.20,2025-12-24 05:58:27,2025-12-29 15:19:03,5,3856;3904;3925;4000;4012
+APT-00517,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.61.9,2026-03-10 07:06:27,2026-03-15 22:41:45,5,5877;5883;5889;5963;6005
+APT-00518,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.64.247,2026-03-01 11:10:13,2026-03-06 04:29:58,5,5643;5722;5724;5734;5737
+APT-00519,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.148.23,2025-12-28 08:30:24,2026-01-02 17:52:10,5,4040;4095;4114;4119;4129
+APT-00520,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.35.251,2025-08-17 22:54:23,2025-08-23 20:04:49,5,371;372;409;490;502
+APT-00521,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.55.221,2025-10-04 07:33:58,2025-10-10 21:14:36,5,1569;1608;1633;1678;1705
+APT-00522,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.112.54,2026-01-03 17:47:01,2026-01-10 14:19:23,5,4198;4205;4265;4271;4332
+APT-00523,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.147.206,2025-10-02 10:55:01,2025-10-07 03:39:32,5,1534;1590;1591;1604;1607
+APT-00524,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.191.171,2025-12-24 15:14:15,2025-12-29 19:30:55,5,3851;3860;3893;3995;4018
+APT-00525,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.20.251,2025-11-10 02:14:59,2025-11-16 16:54:55,5,2551;2567;2626;2649;2731
+APT-00526,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.147.19,2025-11-02 00:50:31,2025-11-08 01:50:24,5,2308;2338;2427;2480;2484
+APT-00527,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.248.220,2025-10-28 03:50:47,2025-11-03 04:43:49,5,2136;2181;2244;2301;2303
+APT-00528,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.228.206,2026-02-22 22:31:55,2026-03-01 04:29:44,5,5498;5596;5618;5631;5634
+APT-00529,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.200.186,2026-03-18 07:02:54,2026-03-25 04:23:39,5,6187;6190;6216;6240;6271
+APT-00530,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.154.158,2025-09-18 06:47:22,2025-09-24 12:25:29,5,1137;1204;1240;1245;1285
+APT-00531,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.85.138,2025-09-29 06:34:21,2025-10-04 22:33:44,5,1446;1462;1525;1540;1550
+APT-00532,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.211.144,2026-01-25 16:07:01,2026-01-30 22:00:32,5,4762;4763;4786;4801;4875
+APT-00533,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.174.24,2025-11-03 08:21:25,2025-11-09 14:34:45,5,2334;2349;2441;2449;2527
+APT-00534,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.199.140,2026-03-24 21:14:19,2026-03-30 18:31:36,5,6301;6343;6362;6385;6387
+APT-00535,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.145.231,2025-11-01 21:14:01,2025-11-06 19:22:10,5,2321;2375;2386;2396;2435
+APT-00536,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.217.101,2025-11-05 10:21:29,2025-11-12 01:24:02,5,2472;2488;2498;2599;2600
+APT-00537,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.128.50,2026-01-26 02:23:05,2026-02-02 02:05:14,5,4821;4823;4857;4912;4918
+APT-00538,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.157.204,2025-09-10 02:56:23,2025-09-17 00:43:19,5,946;963;980;1001;1065
+APT-00539,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.241.171,2025-12-06 19:10:31,2025-12-13 19:05:17,5,3382;3399;3438;3457;3506
+APT-00540,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.148.229,2026-02-04 06:49:47,2026-02-10 16:43:36,5,5000;5092;5095;5101;5142
+APT-00541,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.4.110,2026-01-10 07:29:15,2026-01-16 18:05:58,5,4334;4453;4489;4491;4506
+APT-00542,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.121.53,2025-08-19 23:37:04,2025-08-26 10:11:28,5,430;457;517;549;563
+APT-00543,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.137.27,2025-11-30 19:28:31,2025-12-07 17:15:26,5,3181;3249;3256;3291;3345
+APT-00544,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.150.88,2025-08-15 17:19:40,2025-08-21 14:34:48,5,390;391;423;434;455
+APT-00545,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.27.70,2025-10-29 13:02:10,2025-11-03 05:03:12,5,2161;2189;2206;2238;2304
+APT-00546,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.194.99,2025-11-10 13:36:16,2025-11-17 07:56:01,5,2617;2653;2661;2708;2758
+APT-00547,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.190.129,2025-11-25 17:27:57,2025-11-30 10:25:42,5,3009;3034;3088;3104;3108
+APT-00548,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.139.231,2026-02-12 08:06:30,2026-02-15 03:06:55,5,5189;5215;5224;5225;5240
+APT-00549,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.180.208,2026-01-24 20:00:38,2026-01-30 17:20:46,5,4739;4777;4838;4862;4870
+APT-00550,sub,5,0;1;2;3;4,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement,149.170.202.190,2026-02-13 08:23:03,2026-02-19 01:01:15,5,5212;5295;5311;5319;5322
+APT-00551,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.48.13,2025-11-15 15:39:25,2025-11-22 06:13:57,5,2752;2809;2837;2865;2867
+APT-00552,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.68.223,2025-10-28 20:03:37,2025-10-31 09:23:41,5,2142;2143;2156;2169;2224
+APT-00553,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.220.79,2025-10-06 14:14:15,2025-10-12 18:07:28,5,1610;1630;1677;1688;1757
+APT-00554,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.75.95,2025-10-20 02:35:14,2025-10-26 10:16:01,5,1942;1977;2004;2039;2079
+APT-00555,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.68.234,2026-01-10 21:32:57,2026-01-17 09:59:22,5,4454;4462;4468;4510;4523
+APT-00556,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.198.22,2026-02-26 09:08:11,2026-03-02 01:40:26,5,5551;5554;5591;5615;5650
+APT-00557,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.114.243,2025-08-21 03:32:37,2025-08-26 17:00:40,5,438;509;519;571;572
+APT-00558,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.141.95,2025-11-04 09:58:44,2025-11-11 03:21:32,5,2400;2425;2443;2447;2578
+APT-00559,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.148.214,2026-03-11 19:45:37,2026-03-16 16:23:05,5,5903;5960;5974;6010;6027
+APT-00560,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.200.176,2026-02-25 09:57:05,2026-03-02 19:04:27,5,5529;5533;5608;5636;5666
+APT-00561,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.174.103,2025-09-24 14:42:01,2025-09-29 08:04:32,5,1293;1297;1388;1419;1433
+APT-00562,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.221.237,2025-11-03 12:40:21,2025-11-10 09:28:05,5,2494;2513;2517;2528;2556
+APT-00563,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.2.21,2026-01-11 18:13:12,2026-01-17 00:45:08,5,4364;4393;4423;4459;4517
+APT-00564,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.4.186,2025-09-06 02:13:58,2025-09-12 05:36:29,5,862;915;945;948;964
+APT-00565,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.236.170,2026-01-29 20:55:17,2026-02-03 22:12:28,5,4883;4938;4947;4951;4961
+APT-00566,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.1.254,2026-03-01 17:58:57,2026-03-06 20:23:54,5,5644;5659;5687;5750;5752
+APT-00567,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.180.93,2025-10-21 10:53:57,2025-10-27 10:34:04,5,1970;2001;2083;2097;2110
+APT-00568,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.191.130,2025-10-02 01:53:56,2025-10-07 16:22:59,5,1513;1531;1579;1616;1622
+APT-00569,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.153.240,2025-11-28 19:42:18,2025-12-03 19:16:03,5,3067;3087;3141;3185;3198
+APT-00570,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.248.119,2025-11-17 19:49:54,2025-11-24 11:07:57,5,2792;2829;2831;2919;2923
+APT-00571,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.112.218,2025-09-12 10:45:43,2025-09-16 19:36:06,5,973;1042;1044;1050;1062
+APT-00572,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.112.109,2026-01-05 10:55:46,2026-01-11 02:42:18,5,4273;4286;4293;4326;4341
+APT-00573,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.93.178,2025-12-25 12:54:52,2025-12-31 16:16:22,5,3951;3970;3985;4057;4074
+APT-00574,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.194.104,2025-12-08 15:47:12,2025-12-15 06:45:00,5,3380;3386;3429;3484;3538
+APT-00575,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.112.183,2026-01-19 01:51:26,2026-01-25 18:35:46,5,4592;4646;4697;4756;4766
+APT-00576,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.110.88,2026-02-13 12:41:29,2026-02-18 17:42:40,5,5222;5237;5261;5286;5316
+APT-00577,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.38.1,2025-08-10 08:58:43,2025-08-16 07:27:13,5,221;239;286;289;308
+APT-00578,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.143.198,2025-09-06 12:58:59,2025-09-13 07:39:30,5,813;822;842;870;986
+APT-00579,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.59.176,2026-01-15 17:54:59,2026-01-22 13:42:21,5,4507;4518;4550;4622;4676
+APT-00580,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.167.41,2026-03-12 05:26:17,2026-03-18 10:58:54,5,5908;5947;5964;6003;6084
+APT-00581,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.70.32,2025-11-21 07:32:18,2025-11-27 16:41:43,5,2876;2908;2954;3003;3026
+APT-00582,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.176.173,2025-12-02 03:08:01,2025-12-06 09:35:23,5,3164;3176;3179;3237;3294
+APT-00583,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.0.20,2025-12-29 13:27:36,2026-01-05 05:40:46,5,4050;4054;4157;4172;4187
+APT-00584,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.18.21,2025-10-12 09:12:05,2025-10-18 00:42:11,5,1821;1848;1866;1880;1885
+APT-00585,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.242.146,2025-12-19 00:14:33,2025-12-25 01:09:42,5,3646;3794;3830;3832;3866
+APT-00586,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.18.210,2025-09-23 21:13:39,2025-09-29 13:46:53,5,1325;1386;1410;1420;1440
+APT-00587,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.123.57,2025-10-07 19:11:59,2025-10-14 09:34:57,5,1662;1733;1738;1794;1797
+APT-00588,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.209.138,2025-11-04 18:35:40,2025-11-11 09:21:00,5,2371;2444;2463;2493;2581
+APT-00589,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.53.240,2025-11-29 20:31:46,2025-12-06 13:31:58,5,3171;3191;3225;3262;3302
+APT-00590,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.70.125,2025-08-30 17:51:49,2025-09-06 15:34:19,5,646;686;755;767;810
+APT-00591,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.183.168,2026-01-03 17:24:46,2026-01-10 00:30:06,5,4164;4207;4279;4285;4309
+APT-00592,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.232.5,2026-01-19 23:27:08,2026-01-26 11:56:39,5,4601;4643;4719;4748;4778
+APT-00593,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.218.222,2025-11-12 15:54:04,2025-11-17 14:44:19,5,2618;2657;2669;2676;2767
+APT-00594,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.46.245,2026-01-19 12:59:17,2026-01-24 01:23:57,5,4641;4669;4700;4710;4712
+APT-00595,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.73.226,2025-08-08 08:22:08,2025-08-14 00:41:26,5,143;166;207;219;246
+APT-00596,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.169.75,2025-11-26 22:52:05,2025-12-03 16:05:12,5,3052;3077;3101;3131;3192
+APT-00597,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.251.15,2025-11-01 17:31:10,2025-11-08 16:37:05,5,2298;2365;2397;2464;2504
+APT-00598,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.44.43,2025-11-17 19:40:26,2025-11-24 18:40:10,5,2777;2810;2827;2846;2933
+APT-00599,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.0.120,2026-03-12 06:38:05,2026-03-19 05:21:57,5,5939;5978;6013;6065;6102
+APT-00600,sub,5,0;1;2;3;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Collection & Preparation,149.170.71.52,2025-12-13 12:33:23,2025-12-16 14:10:35,5,3526;3548;3552;3560;3570
+APT-00601,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.161.187,2026-03-18 18:25:03,2026-03-25 03:39:09,5,6106;6157;6213;6242;6269
+APT-00602,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.70.78,2025-11-12 15:00:41,2025-11-19 08:19:55,5,2640;2650;2672;2803;2815
+APT-00603,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.117.148,2025-09-02 17:53:54,2025-09-09 01:18:47,5,707;736;780;864;885
+APT-00604,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.182.5,2025-12-04 00:21:07,2025-12-09 22:21:53,5,3281;3313;3329;3407;3409
+APT-00605,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.225.43,2025-09-20 18:25:20,2025-09-27 06:27:27,5,1174;1232;1264;1274;1383
+APT-00606,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.73.55,2025-11-11 21:03:33,2025-11-15 08:30:17,5,2633;2637;2642;2679;2686
+APT-00607,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.78.162,2025-08-26 10:35:32,2025-09-02 07:41:52,5,588;614;637;650;697
+APT-00608,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.7.171,2025-08-18 06:09:57,2025-08-24 18:00:22,5,413;420;422;483;522
+APT-00609,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.30.210,2025-12-20 15:45:48,2025-12-26 14:37:58,5,3862;3903;3909;3915;3919
+APT-00610,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.59.210,2025-11-23 16:42:58,2025-11-30 11:18:14,5,2904;2980;3044;3065;3109
+APT-00611,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.73.116,2025-11-29 22:53:34,2025-12-06 00:27:03,5,3105;3106;3146;3252;3277
+APT-00612,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.41.199,2025-09-01 14:05:56,2025-09-07 22:02:00,5,722;744;799;832;848
+APT-00613,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.192.121,2026-03-19 18:21:33,2026-03-25 19:57:25,5,6142;6161;6211;6260;6292
+APT-00614,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.10.156,2026-03-09 03:58:03,2026-03-14 22:20:31,5,5837;5858;5879;5961;5973
+APT-00615,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.145.103,2025-12-21 06:40:42,2025-12-25 19:37:05,5,3737;3782;3850;3865;3890
+APT-00616,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.57.52,2025-08-06 02:01:37,2025-08-12 03:34:41,5,93;99;157;184;195
+APT-00617,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.124.162,2025-12-31 18:58:52,2026-01-06 23:02:25,5,4087;4147;4174;4200;4229
+APT-00618,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.206.14,2025-10-04 16:47:58,2025-10-11 11:20:54,5,1580;1594;1637;1638;1718
+APT-00619,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.207.33,2026-02-22 07:29:44,2026-02-28 13:58:53,5,5412;5458;5514;5588;5613
+APT-00620,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.8.68,2026-02-15 09:13:58,2026-02-22 02:15:13,5,5263;5265;5277;5356;5401
+APT-00621,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.173.51,2026-02-17 21:13:47,2026-02-24 06:33:45,5,5347;5350;5351;5374;5469
+APT-00622,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.131.63,2025-09-25 21:10:38,2025-10-02 04:55:15,5,1335;1350;1417;1499;1500
+APT-00623,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.96.252,2026-03-01 07:35:17,2026-03-06 05:34:34,5,5639;5640;5674;5733;5740
+APT-00624,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.182.18,2025-10-10 03:41:33,2025-10-15 01:43:47,5,1713;1714;1746;1803;1811
+APT-00625,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.235.233,2026-02-09 11:58:59,2026-02-12 16:47:53,5,5116;5168;5174;5181;5183
+APT-00626,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.216.237,2025-10-08 02:28:50,2025-10-10 08:45:41,5,1644;1679;1682;1684;1694
+APT-00627,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.205.121,2025-12-04 09:23:13,2025-12-09 11:42:16,5,3245;3264;3337;3348;3397
+APT-00628,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.69.103,2026-01-09 05:50:59,2026-01-14 06:55:43,5,4303;4346;4377;4419;4431
+APT-00629,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.32.63,2025-11-29 00:04:11,2025-12-03 19:22:35,5,3086;3113;3139;3183;3199
+APT-00630,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.240.152,2026-01-08 18:03:33,2026-01-14 07:36:43,5,4296;4314;4362;4376;4433
+APT-00631,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.146.42,2025-12-31 22:06:52,2026-01-07 19:00:24,5,4126;4188;4221;4253;4256
+APT-00632,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.66.141,2025-10-01 20:40:43,2025-10-07 13:21:03,5,1512;1528;1532;1542;1619
+APT-00633,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.175.159,2025-09-17 07:58:30,2025-09-24 04:54:40,5,1158;1165;1235;1266;1275
+APT-00634,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.218.25,2025-11-01 09:14:46,2025-11-07 07:40:53,5,2287;2332;2398;2429;2460
+APT-00635,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.249.251,2026-01-08 12:47:18,2026-01-13 18:45:14,5,4295;4308;4330;4405;4413
+APT-00636,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.12.77,2026-01-10 07:52:38,2026-01-16 14:13:12,5,4397;4446;4455;4490;4498
+APT-00637,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.101.21,2026-01-18 18:51:39,2026-01-25 09:56:17,5,4617;4689;4693;4727;4754
+APT-00638,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.0.33,2025-11-17 08:50:18,2025-11-24 06:02:33,5,2774;2789;2828;2841;2917
+APT-00639,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.73.75,2025-12-23 11:01:22,2025-12-28 22:57:19,5,3853;3900;3959;3990;3992
+APT-00640,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.87.11,2025-12-27 09:51:58,2026-01-03 03:06:02,5,3974;4025;4120;4135;4139
+APT-00641,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.67.159,2026-01-10 01:05:17,2026-01-16 16:18:58,5,4345;4382;4439;4483;4501
+APT-00642,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.250.128,2026-02-26 07:40:41,2026-03-04 13:55:45,5,5536;5605;5665;5680;5707
+APT-00643,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.173.192,2025-12-05 19:25:55,2025-12-12 06:04:30,5,3333;3351;3430;3461;3466
+APT-00644,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.18.79,2026-01-23 23:47:53,2026-01-30 17:17:11,5,4759;4796;4846;4858;4869
+APT-00645,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.4.140,2025-11-15 05:12:24,2025-11-21 04:30:19,5,2689;2728;2786;2790;2850
+APT-00646,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.229.201,2026-01-20 21:59:14,2026-01-27 00:17:55,5,4640;4647;4705;4776;4789
+APT-00647,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.134.210,2025-08-15 02:35:55,2025-08-20 16:45:31,5,279;325;334;356;410
+APT-00648,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.171.20,2025-10-02 10:24:20,2025-10-09 05:57:14,5,1514;1535;1536;1656;1658
+APT-00649,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.156.182,2025-11-22 15:01:39,2025-11-25 22:48:25,5,2895;2930;2951;2971;2975
+APT-00650,sub,5,0;1;2;3;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Data Exfiltration,149.170.88.224,2025-11-02 04:23:17,2025-11-08 12:02:52,5,2340;2393;2459;2487;2499
+APT-00651,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.241.5,2026-03-06 04:43:17,2026-03-12 02:51:17,6,5777;5809;5829;5868;5876;5896
+APT-00652,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.17.229,2025-08-28 20:06:45,2025-09-04 04:55:51,6,652;653;670;675;731;742
+APT-00653,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.159.236,2026-01-05 16:49:02,2026-01-10 18:31:43,6,4213;4225;4255;4305;4327;4337
+APT-00654,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.246.39,2025-11-26 08:53:31,2025-12-02 01:30:53,6,3006;3020;3070;3091;3134;3143
+APT-00655,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.110.161,2025-09-12 19:45:55,2025-09-18 19:12:37,6,983;995;1025;1026;1072;1110
+APT-00656,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.9.98,2026-01-10 22:39:38,2026-01-17 10:56:52,6,4402;4430;4440;4458;4461;4524
+APT-00657,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.221.31,2026-01-18 02:21:15,2026-01-24 05:31:59,6,4636;4639;4652;4708;4714;4718
+APT-00658,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.196.227,2025-12-19 06:52:00,2025-12-24 21:53:52,6,3677;3695;3789;3817;3828;3858
+APT-00659,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.48.39,2026-02-15 21:46:37,2026-02-20 05:59:10,6,5269;5289;5308;5317;5332;5354
+APT-00660,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.237.236,2026-01-19 09:42:52,2026-01-24 03:33:01,6,4595;4596;4667;4681;4687;4717
+APT-00661,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.142.103,2026-01-28 02:17:36,2026-02-03 13:05:05,6,4850;4902;4913;4924;4954;4955
+APT-00662,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.20.221,2026-01-16 10:18:31,2026-01-23 05:18:28,6,4499;4527;4530;4579;4632;4694
+APT-00663,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.43.21,2026-01-11 20:51:46,2026-01-18 20:23:47,6,4451;4470;4509;4565;4572;4573
+APT-00664,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.76.66,2025-09-25 17:33:47,2025-10-01 13:29:43,6,1405;1426;1432;1460;1463;1484
+APT-00665,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.243.140,2025-10-22 09:28:27,2025-10-28 19:03:05,6,2011;2034;2044;2121;2135;2140
+APT-00666,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.156.77,2025-08-28 02:11:56,2025-09-03 07:37:46,6,602;618;632;639;669;723
+APT-00667,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.234.240,2025-11-07 02:39:31,2025-11-11 01:20:07,6,2475;2481;2524;2531;2548;2573
+APT-00668,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.221.236,2025-12-20 20:51:34,2025-12-26 20:34:06,6,3748;3838;3882;3895;3908;3927
+APT-00669,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.78.83,2026-03-13 01:06:45,2026-03-19 14:49:16,6,5958;6039;6056;6076;6086;6112
+APT-00670,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.223.158,2026-03-11 12:30:20,2026-03-16 20:34:22,6,5897;5915;5924;5937;6024;6032
+APT-00671,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.116.245,2026-03-22 02:54:01,2026-03-27 12:12:05,6,6203;6204;6234;6258;6291;6329
+APT-00672,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.141.239,2025-10-28 06:47:27,2025-11-02 04:36:06,6,2193;2223;2237;2267;2271;2276
+APT-00673,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.6.14,2026-01-07 23:03:50,2026-01-14 01:40:53,6,4262;4331;4339;4381;4407;4422
+APT-00674,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.130.67,2025-12-04 07:03:31,2025-12-10 19:57:22,6,3267;3341;3344;3346;3416;3432
+APT-00675,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.51.121,2025-11-15 08:50:53,2025-11-21 03:44:42,6,2769;2802;2825;2826;2848;2849
+APT-00676,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.182.216,2025-12-30 07:02:14,2026-01-05 17:29:43,6,4034;4089;4152;4181;4197;4199
+APT-00677,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.163.224,2025-09-10 13:54:02,2025-09-16 04:56:36,6,940;978;1002;1028;1039;1046
+APT-00678,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.32.120,2025-12-21 16:51:04,2025-12-26 11:11:06,6,3747;3798;3810;3844;3907;3913
+APT-00679,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.135.3,2025-08-19 15:05:15,2025-08-25 06:38:10,6,386;429;437;454;481;530
+APT-00680,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.139.97,2025-08-16 12:39:21,2025-08-23 01:45:09,6,337;385;407;442;476;485
+APT-00681,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.173.217,2025-12-19 18:11:06,2025-12-26 01:28:04,6,3697;3708;3800;3818;3822;3898
+APT-00682,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.215.206,2025-11-19 16:49:14,2025-11-25 16:37:24,6,2843;2892;2909;2945;2956;2964
+APT-00683,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.198.5,2025-12-20 21:05:03,2025-12-27 02:34:04,6,3701;3764;3775;3836;3920;3939
+APT-00684,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.69.160,2025-12-23 00:31:36,2025-12-29 16:52:21,6,3825;3843;3916;3957;3993;4013
+APT-00685,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.96.161,2026-01-25 02:40:06,2026-01-31 00:01:46,6,4760;4761;4770;4830;4834;4878
+APT-00686,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.29.95,2025-09-17 09:29:22,2025-09-22 15:23:02,6,1107;1153;1155;1194;1201;1222
+APT-00687,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.252.82,2025-10-20 03:56:16,2025-10-26 04:49:50,6,1956;1959;2017;2029;2059;2075
+APT-00688,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.117.125,2025-12-21 16:13:03,2025-12-28 11:53:01,6,3755;3848;3859;3873;3891;3983
+APT-00689,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.46.185,2025-11-05 01:43:43,2025-11-11 21:49:09,6,2418;2465;2522;2561;2593;2595
+APT-00690,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.9.221,2025-09-24 04:59:34,2025-09-30 21:59:44,6,1276;1282;1322;1407;1425;1470
+APT-00691,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.53.191,2026-02-09 00:55:21,2026-02-15 01:11:02,6,5161;5180;5182;5219;5235;5236
+APT-00692,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.37.239,2025-10-28 01:17:11,2025-11-03 23:10:06,6,2124;2133;2200;2209;2281;2329
+APT-00693,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.86.228,2026-02-04 15:56:10,2026-02-09 02:23:33,6,5020;5030;5038;5054;5080;5105
+APT-00694,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.72.184,2025-12-16 18:27:10,2025-12-22 14:36:08,6,3577;3587;3596;3651;3653;3749
+APT-00695,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.8.220,2025-12-17 14:00:53,2025-12-24 08:22:30,6,3595;3620;3636;3673;3734;3833
+APT-00696,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.131.242,2025-09-01 13:07:29,2025-09-06 00:00:12,6,694;708;719;733;735;786
+APT-00697,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.116.209,2026-03-12 03:12:02,2026-03-17 00:05:37,6,5942;5951;5981;6015;6033;6037
+APT-00698,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.104.46,2025-11-14 17:46:56,2025-11-21 00:33:24,6,2674;2706;2722;2762;2776;2845
+APT-00699,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.100.33,2026-02-06 23:40:26,2026-02-12 17:04:58,6,5068;5125;5135;5166;5177;5184
+APT-00700,sub,6,0;1;2;3;4;5,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation,149.170.188.169,2026-01-16 07:47:12,2026-01-23 06:39:08,6,4514;4533;4549;4560;4631;4696
+APT-00701,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.124.187,2026-03-15 06:52:13,2026-03-19 15:16:58,6,5986;6009;6026;6050;6074;6115
+APT-00702,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.9.180,2026-02-04 18:52:31,2026-02-10 03:40:25,6,4988;5039;5044;5119;5122;5129
+APT-00703,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.189.139,2026-03-06 23:38:47,2026-03-13 19:47:29,6,5783;5799;5815;5819;5824;5943
+APT-00704,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.124.50,2025-12-02 05:34:53,2025-12-08 09:39:18,6,3158;3172;3178;3259;3365;3367
+APT-00705,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.192.144,2025-09-14 18:02:30,2025-09-21 05:10:05,6,1052;1087;1119;1125;1169;1181
+APT-00706,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.167.244,2025-12-02 12:07:00,2025-12-08 04:59:22,6,3227;3235;3255;3307;3322;3354
+APT-00707,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.112.139,2026-03-16 02:02:04,2026-03-19 23:22:09,6,6038;6055;6082;6099;6100;6123
+APT-00708,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.209.21,2026-02-26 10:06:04,2026-03-05 09:22:52,6,5597;5612;5656;5664;5702;5723
+APT-00709,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.25.163,2026-03-03 10:15:08,2026-03-10 06:54:50,6,5692;5696;5709;5725;5834;5835
+APT-00710,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.183.211,2026-01-11 01:47:48,2026-01-16 10:19:51,6,4340;4372;4449;4474;4476;4495
+APT-00711,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.138.206,2025-12-05 12:54:30,2025-12-12 03:13:12,6,3335;3358;3359;3360;3362;3462
+APT-00712,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.68.116,2025-11-24 12:21:58,2025-12-01 03:25:21,6,2961;2974;3029;3040;3107;3123
+APT-00713,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.164.15,2026-01-27 23:29:15,2026-02-03 03:51:49,6,4812;4814;4822;4872;4882;4945
+APT-00714,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.113.104,2025-09-02 13:07:40,2025-09-08 22:41:56,6,772;789;802;830;849;884
+APT-00715,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.35.195,2025-09-04 12:09:34,2025-09-10 23:30:07,6,764;765;777;853;931;936
+APT-00716,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.32.37,2025-09-24 16:33:16,2025-09-29 07:33:14,6,1331;1382;1391;1423;1430;1431
+APT-00717,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.198.102,2026-03-07 19:48:23,2026-03-14 13:12:35,6,5786;5788;5793;5869;5894;5965
+APT-00718,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.75.24,2025-09-04 00:02:19,2025-09-09 07:06:06,6,798;816;837;843;858;889
+APT-00719,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.12.65,2025-12-05 14:43:05,2025-12-12 05:46:51,6,3288;3311;3340;3420;3443;3465
+APT-00720,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.159.62,2026-03-19 03:14:38,2026-03-25 07:03:39,6,6120;6182;6186;6223;6241;6273
+APT-00721,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.44.169,2025-08-31 05:36:02,2025-09-06 19:15:53,6,666;754;761;794;801;814
+APT-00722,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.164.178,2026-03-10 11:09:01,2026-03-16 17:19:50,6,5881;5893;5910;5935;5985;6028
+APT-00723,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.35.63,2025-08-28 13:15:57,2025-09-03 22:30:00,6,620;681;691;698;717;732
+APT-00724,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.91.64,2026-02-17 04:42:11,2026-02-24 03:18:49,6,5285;5296;5297;5438;5441;5465
+APT-00725,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.139.185,2025-11-09 10:39:22,2025-11-16 06:05:53,6,2534;2570;2620;2627;2663;2714
+APT-00726,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.211.206,2025-08-19 00:03:31,2025-08-24 04:24:54,6,405;418;421;433;496;510
+APT-00727,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.35.20,2025-09-04 15:47:20,2025-09-10 12:04:08,6,776;782;811;821;861;922
+APT-00728,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.9.57,2026-01-10 01:05:24,2026-01-14 09:13:35,6,4336;4385;4392;4417;4426;4434
+APT-00729,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.70.147,2026-03-15 23:48:48,2026-03-22 00:52:36,6,6124;6133;6162;6169;6176;6180
+APT-00730,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.124.214,2025-12-31 16:23:17,2026-01-06 07:32:59,6,4148;4165;4171;4193;4203;4211
+APT-00731,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.95.133,2025-10-05 13:04:20,2025-10-11 16:33:37,6,1598;1617;1634;1663;1722;1724
+APT-00732,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.75.50,2025-08-24 09:46:06,2025-08-30 03:55:58,6,544;556;570;612;628;634
+APT-00733,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.112.124,2025-10-25 06:48:32,2025-11-01 04:03:25,6,2072;2087;2148;2155;2208;2246
+APT-00734,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.105.78,2025-12-14 12:23:29,2025-12-20 21:00:01,6,3539;3584;3597;3621;3634;3693
+APT-00735,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.150.228,2025-12-16 21:03:43,2025-12-22 18:15:22,6,3615;3670;3676;3685;3730;3759
+APT-00736,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.75.153,2025-12-04 21:22:49,2025-12-10 16:24:56,6,3270;3321;3324;3371;3374;3428
+APT-00737,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.237.6,2026-02-19 10:01:54,2026-02-25 22:09:31,6,5339;5346;5501;5510;5511;5517
+APT-00738,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.95.96,2025-10-14 03:03:35,2025-10-20 08:41:31,6,1793;1805;1886;1899;1904;1927
+APT-00739,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.121.199,2026-01-29 04:22:42,2026-02-01 16:07:15,6,4847;4851;4879;4884;4889;4906
+APT-00740,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.241.39,2026-02-13 09:44:19,2026-02-20 02:50:37,6,5214;5229;5282;5287;5342;5349
+APT-00741,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.48.198,2025-08-15 09:36:27,2025-08-18 13:09:05,6,287;291;301;314;332;354
+APT-00742,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.162.48,2025-08-05 12:31:18,2025-08-12 03:11:26,6,68;95;109;149;151;193
+APT-00743,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.157.158,2025-08-19 00:53:07,2025-08-25 07:20:28,6,394;417;432;460;474;533
+APT-00744,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.71.60,2025-12-26 17:42:24,2026-01-02 04:07:57,6,3946;4002;4048;4064;4117;4118
+APT-00745,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.181.220,2025-11-03 11:00:19,2025-11-10 09:04:09,6,2402;2405;2413;2473;2535;2555
+APT-00746,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.246.119,2026-01-16 04:50:33,2026-01-22 23:27:14,6,4529;4532;4584;4651;4654;4686
+APT-00747,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.90.76,2025-12-16 18:40:55,2025-12-23 11:59:13,6,3589;3680;3703;3726;3793;3799
+APT-00748,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.46.205,2026-03-12 07:34:03,2026-03-18 19:22:03,6,5971;5996;6051;6053;6068;6094
+APT-00749,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.73.195,2025-11-30 17:07:22,2025-12-07 09:29:48,6,3117;3165;3170;3253;3330;3331
+APT-00750,sub,6,0;1;2;3;4;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Exfiltration,149.170.48.62,2025-09-03 09:14:06,2025-09-08 20:33:29,6,771;795;825;845;875;882
+APT-00751,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.245.47,2025-12-25 09:17:32,2025-12-31 02:38:49,7,3911;3923;3945;3963;3964;3989;4055
+APT-00752,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.190.68,2026-03-24 17:36:22,2026-03-29 02:08:40,7,6276;6287;6307;6318;6336;6339;6363
+APT-00753,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.169.11,2026-03-03 05:10:39,2026-03-08 18:26:54,7,5705;5714;5720;5754;5760;5784;5812
+APT-00754,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.108.192,2026-01-08 21:55:54,2026-01-15 08:12:37,7,4315;4365;4383;4420;4428;4456;4465
+APT-00755,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.182.83,2025-08-25 12:56:43,2025-08-31 19:04:25,7,574;578;591;621;635;640;668
+APT-00756,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.65.65,2026-01-29 12:43:53,2026-02-04 08:33:46,7,4852;4855;4904;4911;4934;4957;4972
+APT-00757,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.9.31,2026-02-22 00:45:10,2026-02-28 06:33:02,7,5409;5466;5468;5473;5478;5594;5604
+APT-00758,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.149.92,2025-12-03 07:04:01,2025-12-09 14:25:55,7,3193;3212;3290;3308;3342;3350;3403
+APT-00759,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.1.155,2025-09-19 23:27:37,2025-09-26 05:18:12,7,1207;1286;1291;1292;1302;1337;1349
+APT-00760,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.55.34,2025-10-19 18:32:49,2025-10-25 05:16:23,7,1911;1929;1966;1990;2026;2042;2046
+APT-00761,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.88.203,2025-10-09 00:29:24,2025-10-14 19:34:06,7,1665;1698;1720;1756;1776;1790;1804
+APT-00762,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.251.26,2026-02-01 12:32:17,2026-02-08 00:24:48,7,4923;4939;4944;4959;5022;5028;5073
+APT-00763,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.104.50,2025-11-01 00:54:06,2025-11-07 06:51:53,7,2263;2269;2297;2317;2419;2421;2456
+APT-00764,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.32.68,2026-03-04 13:34:48,2026-03-10 21:59:32,7,5755;5770;5781;5785;5805;5844;5853
+APT-00765,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.148.231,2025-09-19 16:01:17,2025-09-26 12:06:04,7,1149;1190;1278;1294;1354;1355;1357
+APT-00766,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.226.249,2025-08-02 08:04:20,2025-08-08 09:55:08,7,31;33;63;67;73;91;121
+APT-00767,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.162.116,2026-03-22 17:55:11,2026-03-28 09:18:13,7,6217;6230;6232;6251;6296;6349;6350
+APT-00768,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.230.225,2025-09-20 16:02:04,2025-09-26 22:40:15,7,1182;1215;1330;1344;1353;1363;1370
+APT-00769,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.234.172,2025-11-24 10:19:39,2025-11-30 11:23:35,7,2938;2941;2983;3057;3060;3092;3110
+APT-00770,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.203.94,2025-08-09 21:50:58,2025-08-16 06:04:13,7,203;206;233;251;263;293;307
+APT-00771,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.164.215,2026-01-20 06:41:00,2026-01-26 07:10:00,7,4618;4634;4715;4722;4752;4765;4775
+APT-00772,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.11.8,2025-08-21 08:37:34,2025-08-27 01:40:47,7,464;478;518;537;546;550;575
+APT-00773,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.211.186,2025-10-27 03:31:26,2025-11-01 12:33:41,7,2105;2117;2152;2174;2225;2248;2257
+APT-00774,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.233.172,2025-10-09 13:03:36,2025-10-16 06:03:06,7,1689;1696;1726;1761;1827;1833;1844
+APT-00775,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.41.101,2025-08-06 00:28:04,2025-08-12 16:13:28,7,101;113;127;136;155;176;208
+APT-00776,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.52.7,2025-09-03 16:42:48,2025-09-09 19:30:20,7,766;804;817;851;856;890;900
+APT-00777,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.108.230,2025-09-13 06:04:39,2025-09-19 21:39:19,7,989;1004;1011;1014;1017;1111;1146
+APT-00778,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.219.231,2026-02-08 22:47:34,2026-02-15 11:46:38,7,5104;5118;5127;5140;5191;5198;5250
+APT-00779,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.84.43,2026-03-19 00:12:52,2026-03-25 23:19:13,7,6103;6207;6218;6238;6245;6266;6299
+APT-00780,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.182.56,2026-02-10 23:46:14,2026-02-17 00:49:40,7,5159;5171;5208;5217;5218;5273;5280
+APT-00781,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.127.165,2026-01-01 07:24:14,2026-01-07 12:26:15,7,4104;4149;4169;4178;4183;4189;4248
+APT-00782,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.240.100,2025-12-22 18:28:40,2025-12-26 10:59:55,7,3769;3773;3845;3864;3870;3880;3912
+APT-00783,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.62.134,2025-10-14 23:42:30,2025-10-21 00:38:40,7,1851;1875;1878;1922;1933;1946;1948
+APT-00784,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.92.45,2025-12-02 14:00:17,2025-12-09 13:26:23,7,3234;3242;3250;3297;3328;3387;3401
+APT-00785,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.14.30,2026-01-22 20:24:23,2026-01-29 03:56:27,7,4685;4702;4725;4747;4750;4790;4828
+APT-00786,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.173.84,2025-12-15 02:42:43,2025-12-20 21:17:27,7,3544;3556;3565;3607;3612;3614;3694
+APT-00787,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.196.94,2025-10-22 17:46:29,2025-10-29 13:52:33,7,2000;2033;2053;2060;2061;2153;2160
+APT-00788,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.131.185,2026-02-22 15:17:36,2026-02-28 12:59:42,7,5460;5496;5513;5542;5543;5564;5611
+APT-00789,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.5.22,2025-11-20 19:44:56,2025-11-26 17:31:55,7,2851;2881;2910;2922;2931;2987;2994
+APT-00790,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.70.129,2025-12-06 11:49:37,2025-12-13 10:20:59,7,3306;3347;3383;3390;3471;3482;3497
+APT-00791,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.121.239,2026-03-20 09:10:38,2026-03-25 20:57:58,7,6147;6152;6170;6179;6196;6253;6295
+APT-00792,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.5.182,2026-02-09 11:38:11,2026-02-16 06:36:20,7,5112;5121;5145;5169;5187;5204;5268
+APT-00793,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.131.145,2025-08-29 11:43:52,2025-09-05 10:07:23,7,660;684;705;713;716;762;773
+APT-00794,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.15.16,2025-08-11 18:50:06,2025-08-18 06:22:49,7,227;275;277;313;327;335;343
+APT-00795,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.150.159,2026-02-05 07:57:20,2026-02-11 11:47:24,7,5008;5076;5097;5099;5100;5152;5164
+APT-00796,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.99.237,2025-11-04 20:32:11,2025-11-11 13:55:32,7,2381;2433;2474;2519;2549;2552;2587
+APT-00797,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.115.135,2025-09-05 04:53:56,2025-09-11 23:12:54,7,800;841;897;918;920;943;961
+APT-00798,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.112.19,2025-08-17 16:29:59,2025-08-24 06:54:31,7,381;427;451;462;467;501;514
+APT-00799,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.13.66,2025-08-09 18:17:42,2025-08-15 13:12:09,7,174;202;256;267;270;276;283
+APT-00800,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.102.101,2025-10-30 06:55:41,2025-11-05 17:56:29,7,2214;2243;2272;2277;2364;2395;2399
+APT-00801,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.207.54,2026-03-12 20:19:38,2026-03-19 04:17:04,7,5934;5948;6000;6008;6048;6077;6101
+APT-00802,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.160.91,2026-02-09 06:14:21,2026-02-14 02:44:34,7,5115;5149;5176;5178;5188;5210;5221
+APT-00803,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.4.176,2026-03-14 14:47:10,2026-03-21 04:35:52,7,6020;6029;6083;6095;6114;6136;6160
+APT-00804,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.116.248,2025-10-06 05:54:06,2025-10-12 23:58:23,7,1612;1683;1695;1702;1715;1739;1764
+APT-00805,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.235.209,2025-12-02 17:01:55,2025-12-09 00:00:09,7,3295;3300;3356;3361;3364;3385;3388
+APT-00806,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.152.255,2025-12-25 23:55:50,2026-01-01 06:20:15,7,3899;3926;3932;4066;4079;4086;4091
+APT-00807,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.129.172,2025-11-25 10:09:02,2025-12-01 09:37:38,7,2966;2977;2999;3050;3066;3098;3129
+APT-00808,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.31.90,2025-11-05 09:31:50,2025-11-11 10:27:07,7,2387;2394;2424;2430;2477;2558;2582
+APT-00809,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.103.206,2026-01-19 21:28:59,2026-01-26 20:56:51,7,4611;4638;4653;4698;4707;4723;4784
+APT-00810,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.117.79,2025-08-15 10:47:58,2025-08-21 22:23:19,7,297;315;324;333;366;373;459
+APT-00811,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.34.20,2025-08-05 06:14:12,2025-08-12 03:34:56,7,56;64;85;138;159;165;196
+APT-00812,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.248.57,2025-11-11 05:54:22,2025-11-17 15:07:29,7,2606;2629;2651;2667;2715;2720;2768
+APT-00813,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.210.173,2025-12-09 06:53:16,2025-12-16 01:26:26,7,3411;3422;3456;3469;3496;3543;3557
+APT-00814,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.182.148,2025-09-19 15:40:55,2025-09-26 08:28:18,7,1150;1159;1229;1233;1255;1289;1352
+APT-00815,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.191.21,2026-02-14 16:05:41,2026-02-21 15:51:53,7,5230;5249;5290;5333;5360;5373;5388
+APT-00816,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.25.172,2025-08-04 09:22:15,2025-08-10 23:49:01,7,38;41;47;112;142;164;173
+APT-00817,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.129.22,2025-12-19 09:47:37,2025-12-23 16:30:24,7,3669;3696;3700;3716;3745;3752;3807
+APT-00818,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.197.14,2025-08-28 10:31:42,2025-09-04 04:57:43,7,643;647;665;672;700;701;743
+APT-00819,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.126.53,2026-02-05 08:28:57,2026-02-11 05:25:04,7,5003;5032;5090;5139;5148;5155;5157
+APT-00820,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.183.83,2025-10-30 00:22:30,2025-11-04 15:20:19,7,2182;2187;2212;2215;2220;2229;2359
+APT-00821,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.174.251,2026-03-01 22:43:32,2026-03-08 21:23:39,7,5675;5678;5712;5732;5748;5803;5816
+APT-00822,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.152.108,2026-01-18 23:09:15,2026-01-25 21:40:50,7,4582;4594;4613;4621;4734;4749;4772
+APT-00823,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.234.230,2025-09-29 07:39:08,2025-10-05 19:09:33,7,1442;1457;1459;1475;1509;1539;1570
+APT-00824,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.50.173,2025-08-14 05:57:55,2025-08-21 01:41:58,7,254;296;298;348;399;404;426
+APT-00825,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.168.209,2026-01-09 15:27:47,2026-01-16 09:33:56,7,4304;4386;4404;4412;4448;4488;4494
+APT-00826,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.119.52,2025-10-21 16:05:22,2025-10-27 03:49:56,7,1996;2008;2020;2021;2023;2068;2104
+APT-00827,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.219.230,2025-10-06 18:38:33,2025-10-13 14:32:35,7,1603;1606;1615;1631;1697;1760;1780
+APT-00828,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.68.80,2025-08-23 07:53:08,2025-08-28 12:36:56,7,507;531;548;566;580;586;609
+APT-00829,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.192.196,2025-12-21 00:44:10,2025-12-27 04:11:57,7,3724;3772;3796;3877;3896;3902;3940
+APT-00830,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.56.6,2026-03-13 07:28:52,2026-03-20 06:45:15,7,5926;5954;5968;6107;6130;6137;6139
+APT-00831,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.188.225,2026-02-10 04:43:05,2026-02-16 23:08:35,7,5144;5203;5238;5255;5259;5274;5279
+APT-00832,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.164.43,2026-01-04 06:09:58,2026-01-10 00:10:01,7,4204;4235;4254;4264;4272;4299;4307
+APT-00833,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.189.234,2026-02-05 21:41:21,2026-02-11 11:04:21,7,5024;5045;5077;5079;5089;5137;5162
+APT-00834,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.192.85,2025-12-14 12:11:29,2025-12-20 14:40:55,7,3527;3532;3541;3627;3639;3640;3682
+APT-00835,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.225.40,2026-02-01 14:09:27,2026-02-07 14:55:11,7,4964;4965;4970;5002;5035;5040;5060
+APT-00836,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.212.210,2026-02-13 00:19:31,2026-02-19 12:27:12,7,5201;5252;5256;5264;5267;5294;5337
+APT-00837,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.50.254,2025-08-14 19:20:38,2025-08-19 05:01:56,7,274;281;284;285;328;357;369
+APT-00838,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.61.188,2025-09-05 01:36:54,2025-09-12 00:59:09,7,770;826;835;881;892;942;962
+APT-00839,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.53.106,2026-01-29 10:57:09,2026-02-04 17:50:18,7,4871;4885;4897;4927;4933;4977;4984
+APT-00840,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.101.70,2025-09-29 22:40:29,2025-10-06 04:27:50,7,1482;1483;1494;1506;1508;1517;1582
+APT-00841,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.201.182,2025-10-15 17:58:47,2025-10-22 09:10:19,7,1832;1834;1837;1854;1868;1939;1980
+APT-00842,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.244.93,2025-08-02 17:03:39,2025-08-09 01:37:06,7,24;49;71;82;83;117;131
+APT-00843,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.233.104,2026-01-18 13:39:23,2026-01-22 22:11:41,7,4574;4590;4597;4628;4650;4677;4683
+APT-00844,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.166.45,2026-03-23 15:30:10,2026-03-28 22:54:26,7,6243;6268;6334;6335;6340;6358;6359
+APT-00845,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.184.108,2025-10-28 17:08:25,2025-11-04 13:28:35,7,2147;2170;2183;2242;2311;2323;2356
+APT-00846,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.218.87,2025-09-12 13:23:21,2025-09-19 11:33:55,7,1016;1020;1069;1078;1096;1116;1135
+APT-00847,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.212.220,2025-11-18 16:58:08,2025-11-24 03:15:32,7,2811;2822;2832;2862;2873;2884;2913
+APT-00848,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.114.131,2025-09-18 16:37:57,2025-09-23 14:34:11,7,1138;1148;1154;1178;1200;1210;1257
+APT-00849,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.199.18,2025-09-01 01:34:02,2025-09-05 05:29:18,7,679;682;688;721;730;753;768
+APT-00850,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.2.181,2025-10-28 15:43:19,2025-11-03 17:09:48,7,2180;2192;2232;2258;2283;2312;2320
+APT-00851,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.234.131,2026-01-31 04:48:06,2026-02-06 10:06:20,7,4888;4892;4901;4962;5013;5017;5034
+APT-00852,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.120.5,2026-01-05 19:25:06,2026-01-12 07:54:38,7,4210;4228;4240;4287;4306;4320;4375
+APT-00853,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.18.216,2025-08-05 17:15:33,2025-08-12 01:13:24,7,59;61;88;118;146;178;191
+APT-00854,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.18.242,2026-02-17 01:34:52,2026-02-24 00:03:41,7,5299;5300;5359;5410;5427;5434;5462
+APT-00855,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.151.59,2025-09-10 07:40:05,2025-09-17 02:00:40,7,954;955;957;970;979;1003;1067
+APT-00856,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.108.189,2025-12-02 18:40:26,2025-12-07 00:26:25,7,3166;3213;3217;3238;3247;3301;3317
+APT-00857,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.250.63,2025-08-20 14:57:23,2025-08-25 13:10:28,7,419;439;452;463;480;536;541
+APT-00858,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.195.159,2025-12-30 07:11:17,2026-01-05 09:20:04,7,4032;4051;4061;4090;4121;4166;4190
+APT-00859,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.18.95,2025-10-20 16:25:06,2025-10-27 05:28:39,7,1952;1958;2015;2065;2066;2096;2106
+APT-00860,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.71.237,2025-10-12 07:47:57,2025-10-17 06:01:07,7,1747;1809;1810;1815;1829;1850;1865
+APT-00861,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.54.11,2026-03-14 03:52:39,2026-03-20 20:07:06,7,5987;5991;6002;6040;6073;6108;6150
+APT-00862,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.17.47,2025-12-19 16:15:40,2025-12-24 22:32:10,7,3655;3721;3728;3771;3804;3852;3861
+APT-00863,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.34.0,2025-12-23 10:34:20,2025-12-28 08:38:59,7,3811;3878;3889;3914;3934;3936;3977
+APT-00864,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.164.226,2025-11-13 21:57:56,2025-11-20 17:27:56,7,2671;2678;2681;2698;2778;2801;2836
+APT-00865,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.138.60,2026-02-04 12:54:19,2026-02-11 11:27:06,7,5041;5046;5055;5069;5091;5143;5163
+APT-00866,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.41.203,2026-02-22 02:33:05,2026-02-27 16:27:45,7,5432;5446;5450;5467;5528;5555;5582
+APT-00867,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.246.101,2025-12-22 09:42:40,2025-12-29 02:41:40,7,3757;3797;3816;3869;3949;3973;3998
+APT-00868,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.166.179,2026-02-01 03:06:34,2026-02-07 14:53:13,7,4925;4929;4942;4971;5010;5021;5059
+APT-00869,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.66.167,2025-10-06 05:11:21,2025-10-12 08:45:44,7,1597;1605;1642;1657;1692;1729;1740
+APT-00870,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.185.146,2026-03-14 02:04:40,2026-03-20 12:54:26,7,6007;6014;6022;6041;6078;6093;6146
+APT-00871,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.20.199,2026-01-04 21:33:42,2026-01-11 20:21:56,7,4252;4257;4297;4298;4301;4358;4359
+APT-00872,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.201.229,2026-01-24 14:50:54,2026-01-31 11:47:00,7,4735;4738;4792;4835;4861;4864;4881
+APT-00873,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.148.187,2026-02-14 04:47:53,2026-02-18 23:47:49,7,5239;5242;5260;5303;5305;5315;5321
+APT-00874,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.109.1,2025-11-30 11:55:24,2025-12-06 14:18:05,7,3174;3205;3206;3210;3239;3289;3303
+APT-00875,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.165.44,2025-12-20 15:39:01,2025-12-26 21:00:24,7,3761;3787;3812;3821;3879;3884;3928
+APT-00876,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.98.163,2025-11-05 09:18:47,2025-11-11 14:54:57,7,2457;2478;2482;2490;2510;2577;2589
+APT-00877,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.7.46,2025-12-15 01:49:13,2025-12-21 16:45:16,7,3573;3608;3613;3619;3699;3711;3720
+APT-00878,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.4.209,2026-01-22 05:54:19,2026-01-27 08:08:09,7,4682;4691;4711;4724;4737;4767;4794
+APT-00879,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.111.36,2025-10-17 12:20:00,2025-10-23 17:55:14,7,1928;1940;1954;1955;1960;1973;2016
+APT-00880,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.171.133,2026-01-13 13:18:35,2026-01-19 09:44:19,7,4415;4416;4437;4444;4481;4542;4586
+APT-00881,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.44.238,2026-01-01 03:21:11,2026-01-07 02:45:58,7,4141;4159;4173;4202;4212;4220;4233
+APT-00882,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.207.175,2025-10-07 21:24:04,2025-10-13 11:25:28,7,1626;1628;1649;1666;1673;1725;1774
+APT-00883,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.58.198,2025-10-11 14:59:25,2025-10-17 06:46:44,7,1742;1779;1788;1792;1796;1818;1867
+APT-00884,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.226.145,2025-09-23 19:31:47,2025-09-30 08:52:09,7,1290;1316;1358;1366;1443;1448;1454
+APT-00885,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.183.175,2025-10-17 08:28:39,2025-10-22 11:09:25,7,1896;1898;1908;1913;1944;1971;1982
+APT-00886,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.110.188,2025-12-21 22:25:58,2025-12-28 20:16:08,7,3760;3768;3826;3847;3855;3874;3988
+APT-00887,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.34.213,2025-09-08 20:45:29,2025-09-15 10:49:17,7,926;939;999;1008;1009;1022;1032
+APT-00888,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.94.126,2025-09-02 01:31:19,2025-09-08 18:39:28,7,712;718;725;758;838;854;878
+APT-00889,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.43.208,2025-12-26 19:28:40,2026-01-01 07:19:05,7,3935;3944;3980;3997;4015;4075;4092
+APT-00890,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.233.142,2026-03-06 08:33:30,2026-03-12 10:53:25,7,5756;5772;5782;5791;5850;5882;5900
+APT-00891,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.75.80,2025-12-14 02:01:25,2025-12-19 00:21:00,7,3511;3517;3566;3588;3618;3625;3633
+APT-00892,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.131.175,2025-09-04 12:17:03,2025-09-10 16:09:09,7,778;828;836;860;901;904;927
+APT-00893,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.211.9,2026-03-19 00:41:56,2026-03-24 19:07:53,7,6125;6141;6151;6183;6201;6250;6252
+APT-00894,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.61.100,2025-10-06 23:12:16,2025-10-13 18:08:59,7,1635;1691;1699;1721;1763;1769;1786
+APT-00895,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.169.9,2026-03-08 00:48:42,2026-03-13 14:50:38,7,5825;5826;5830;5849;5865;5912;5932
+APT-00896,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.181.153,2025-10-29 20:26:51,2025-11-05 06:08:46,7,2201;2241;2249;2328;2333;2370;2382
+APT-00897,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.127.23,2025-10-04 03:00:45,2025-10-10 02:28:42,7,1538;1543;1547;1565;1632;1636;1685
+APT-00898,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.244.189,2025-08-10 01:21:32,2025-08-13 11:44:03,7,158;160;163;185;225;229;231
+APT-00899,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.127.133,2026-01-15 14:54:41,2026-01-21 12:50:07,7,4513;4520;4528;4562;4588;4624;4642
+APT-00900,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.112.130,2025-08-14 06:47:46,2025-08-21 04:16:28,7,329;360;368;379;406;408;431
+APT-00901,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.100.212,2025-12-14 01:04:34,2025-12-20 20:31:39,7,3555;3567;3598;3658;3667;3674;3692
+APT-00902,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.53.13,2025-10-28 10:49:51,2025-11-04 04:53:57,7,2234;2289;2290;2293;2314;2331;2339
+APT-00903,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.247.195,2026-01-11 23:51:41,2026-01-17 07:50:54,7,4374;4378;4379;4396;4421;4460;4521
+APT-00904,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.194.13,2025-11-14 23:41:49,2025-11-19 22:27:22,7,2683;2693;2730;2744;2770;2781;2819
+APT-00905,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.87.126,2026-02-25 08:24:13,2026-03-02 19:35:27,7,5500;5518;5558;5579;5590;5651;5668
+APT-00906,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.24.235,2025-12-27 03:57:52,2026-01-01 11:31:45,7,4003;4005;4035;4042;4058;4097;4100
+APT-00907,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.48.186,2026-01-31 14:31:42,2026-02-06 21:58:00,7,4903;4914;4932;4973;5004;5025;5047
+APT-00908,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.78.231,2025-11-12 20:12:52,2025-11-19 06:08:13,7,2623;2675;2677;2738;2772;2797;2812
+APT-00909,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.63.202,2025-12-25 19:37:11,2026-01-01 08:17:51,7,3921;3969;3984;3987;4021;4028;4093
+APT-00910,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.10.82,2025-11-11 05:07:49,2025-11-17 04:32:42,7,2603;2619;2639;2702;2709;2711;2753
+APT-00911,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.127.22,2025-09-03 08:25:50,2025-09-08 18:13:39,7,760;781;824;834;865;866;876
+APT-00912,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.137.106,2025-10-14 04:51:57,2025-10-21 02:34:38,7,1801;1806;1889;1890;1895;1925;1951
+APT-00913,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.14.40,2025-11-21 23:37:04,2025-11-26 19:42:20,7,2874;2883;2901;2947;2969;2981;2997
+APT-00914,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.227.100,2025-11-24 00:47:30,2025-11-29 20:21:35,7,2912;2928;2935;3024;3042;3075;3082
+APT-00915,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.161.210,2025-11-28 23:37:16,2025-12-05 20:42:30,7,3116;3118;3124;3136;3257;3265;3271
+APT-00916,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.94.53,2026-02-20 00:51:30,2026-02-25 20:56:31,7,5353;5367;5406;5449;5461;5499;5516
+APT-00917,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.9.26,2025-12-17 18:30:46,2025-12-23 17:23:50,7,3600;3609;3628;3648;3729;3788;3809
+APT-00918,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.182.134,2025-11-28 19:36:48,2025-12-04 16:54:10,7,3094;3096;3155;3169;3184;3190;3228
+APT-00919,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.117.36,2026-03-22 14:14:42,2026-03-27 05:48:31,7,6206;6225;6227;6264;6293;6315;6324
+APT-00920,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.249.147,2025-08-22 21:43:05,2025-08-28 17:20:57,7,482;528;564;590;598;603;613
+APT-00921,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.200.106,2025-12-25 19:45:46,2026-01-01 11:13:53,7,3941;3968;4030;4044;4047;4072;4099
+APT-00922,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.19.8,2025-09-22 10:19:27,2025-09-29 09:27:13,7,1248;1332;1343;1359;1371;1387;1436
+APT-00923,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.127.219,2026-01-18 00:15:22,2026-01-24 11:01:12,7,4568;4576;4583;4619;4709;4716;4721
+APT-00924,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.218.218,2025-12-20 05:19:20,2025-12-26 22:59:06,7,3689;3714;3719;3827;3886;3892;3933
+APT-00925,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.129.175,2025-12-18 06:15:38,2025-12-23 09:39:15,7,3660;3688;3705;3732;3753;3779;3792
+APT-00926,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.163.104,2026-02-25 17:20:07,2026-03-02 12:22:06,7,5541;5547;5585;5595;5606;5647;5661
+APT-00927,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.157.171,2025-11-03 17:52:54,2025-11-10 08:49:10,7,2327;2360;2476;2491;2536;2538;2554
+APT-00928,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.142.14,2025-09-27 18:46:46,2025-10-03 12:21:32,7,1458;1472;1476;1477;1485;1507;1520
+APT-00929,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.47.95,2025-12-12 18:58:58,2025-12-17 08:11:09,7,3483;3507;3525;3562;3563;3580;3585
+APT-00930,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.3.195,2025-12-08 07:20:23,2025-12-14 10:51:09,7,3434;3440;3464;3493;3512;3515;3516
+APT-00931,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.82.224,2025-11-03 10:15:10,2025-11-09 05:38:48,7,2348;2351;2358;2461;2486;2509;2518
+APT-00932,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.221.213,2025-12-01 09:49:03,2025-12-08 06:04:14,7,3138;3163;3211;3244;3280;3285;3357
+APT-00933,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.143.218,2026-01-23 11:40:40,2026-01-30 07:03:42,7,4713;4728;4731;4769;4802;4853;4859
+APT-00934,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.215.198,2025-10-29 16:11:12,2025-11-05 04:46:59,7,2207;2250;2299;2319;2343;2347;2379
+APT-00935,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.138.207,2025-09-18 22:13:00,2025-09-25 15:09:53,7,1127;1156;1183;1227;1249;1251;1326
+APT-00936,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.144.239,2025-09-18 14:01:08,2025-09-24 08:53:35,7,1118;1157;1216;1217;1244;1265;1280
+APT-00937,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.105.202,2026-02-22 04:25:08,2026-02-28 22:39:58,7,5448;5451;5457;5535;5539;5563;5624
+APT-00938,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.34.176,2025-11-04 21:28:14,2025-11-11 14:10:37,7,2407;2514;2533;2539;2544;2553;2588
+APT-00939,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.52.237,2025-12-01 07:55:01,2025-12-07 23:07:38,7,3150;3159;3195;3268;3296;3315;3349
+APT-00940,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.222.229,2026-01-06 11:51:29,2026-01-11 11:22:19,7,4226;4290;4316;4319;4333;4351;4353
+APT-00941,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.216.95,2026-01-31 14:22:12,2026-02-06 17:22:05,7,4898;4910;4916;5014;5027;5029;5042
+APT-00942,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.187.148,2025-11-24 10:19:20,2025-11-30 07:27:58,7,2943;2944;3022;3058;3089;3097;3100
+APT-00943,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.249.212,2026-03-10 19:27:14,2026-03-17 15:24:35,7,5860;5866;5898;5904;5967;6016;6064
+APT-00944,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.153.168,2026-01-05 09:50:32,2026-01-10 11:21:18,7,4194;4214;4219;4227;4231;4317;4329
+APT-00945,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.233.187,2025-09-03 16:27:15,2025-09-10 04:22:14,7,739;757;775;779;863;909;912
+APT-00946,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.29.128,2026-03-03 06:51:16,2026-03-09 21:08:04,7,5708;5719;5731;5747;5749;5780;5828
+APT-00947,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.51.29,2025-08-04 18:05:46,2025-08-11 09:20:42,7,45;55;74;75;92;167;180
+APT-00948,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.27.153,2025-10-11 03:59:43,2025-10-17 22:29:46,7,1716;1758;1783;1824;1838;1873;1882
+APT-00949,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.7.65,2025-09-24 07:22:03,2025-09-28 11:11:57,7,1329;1345;1372;1374;1408;1413;1414
+APT-00950,full,7,0;1;2;3;4;5;6,Initial Access;Establish Foothold;Defense Evasion;Privilege Escalation;Lateral Movement;Data Collection & Preparation;Data Exfiltration,149.170.218.199,2025-12-18 20:05:50,2025-12-24 23:50:33,7,3663;3668;3702;3717;3790;3823;3863

@@ -11,4 +11,4 @@ src/apt/dataset/*.csv
 static/dataset
 backup/apt/dataset
 venv
-data_generation_no_feedback/process/data/processed_filtered_clusters.csv
+*processed_filtered_clusters.csv
