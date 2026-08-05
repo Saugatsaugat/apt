@@ -238,7 +238,7 @@ def plot_log_likelihood(log_likelihoods):
     plt.plot(log_likelihoods, linewidth=2, color="steelblue")
     plt.title("HMM Training Convergence - Log-Likelihood", fontsize=14)
     plt.xlabel("EM Iteration", fontsize=12)
-    plt.ylabel(r"$\sum_k \log P(O|\lambda)$", fontsize=12)
+    plt.ylabel(r"$\log P(O|\lambda)$", fontsize=12)
     plt.grid(True, alpha=0.4)
     plt.tight_layout()
     plt.savefig("hmm_convergence.png", dpi=150)
