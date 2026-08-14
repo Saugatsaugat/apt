@@ -4,7 +4,7 @@ alert sequences.
 
 Pipeline
 --------
-1. Load apt.csv and build one *observation sequence* per infected host,
+1. Load old_apt.csv and build one *observation sequence* per infected host,
    ordered by timestamp (alert_type -> OBS_MAP, alert_type -> STATE_MAP).
 2. nc_alert rows have no `infected_host` value in the raw data (their src
    fields are also blank). They are temporally adjacent to a host's other
