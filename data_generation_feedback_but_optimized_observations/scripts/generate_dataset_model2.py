@@ -110,7 +110,8 @@ def random_ip(campus=True):
     return _random_public_ip(["149.170.", "198.51.100."])
 
 def random_timestamp(start=SIM_START, end=SIM_END):
-    return start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))
+    return int((start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))).timestamp())
+    # return start + datetime.timedelta(seconds=random.randint(0, int((end - start).total_seconds())))
 
 def _dst_ip(alert_type):
     if alert_type in EXTERNAL_DST: return random_ip(campus=False)
@@ -131,7 +132,7 @@ def build_alert_row(alert_type, timestamp, src_ip, scenario_id="", scenario_stag
     stage = ALERT_TYPE_STAGE.get(alert_type, -1)
     return {
         "alert_type":           alert_type,
-        "timestamp":            timestamp.strftime("%Y-%m-%d %H:%M:%S"),
+        "timestamp":            timestamp,
         "src_ip":               src_ip,
         "src_port":             random.randint(49152, 65535),
         "dst_ip":               _dst_ip(alert_type),
@@ -158,10 +159,8 @@ def generate_planted_scenario(scenario_id, obs_sequence, stage_sequence):
 
     alert_rows = []
     for idx, (alert_type, offset) in enumerate(zip(obs_sequence, offsets)):
-        ts  = scenario_start + datetime.timedelta(seconds=offset)
-        alert_rows.append(build_alert_row(alert_type, ts, infected_host,
-                                          scenario_id=scenario_id,
-                                          scenario_stage_index=idx))
+        ts  = scenario_start + offset
+        alert_rows.append(build_alert_row(alert_type, ts, infected_host,  scenario_id=scenario_id, scenario_stage_index=idx))
 
     stages_included = [ALERT_TYPE_STAGE.get(a, -1) for a in obs_sequence]
     gt = {
@@ -172,8 +171,8 @@ def generate_planted_scenario(scenario_id, obs_sequence, stage_sequence):
         "stages_included":     ";".join(str(s) for s in stages_included),
         "stage_names":         ";".join(STAGE_NAMES.get(s, "?") for s in stages_included),
         "infected_host":       infected_host,
-        "scenario_start":      scenario_start.strftime("%Y-%m-%d %H:%M:%S"),
-        "scenario_end":        (scenario_start + datetime.timedelta(seconds=offsets[-1])).strftime("%Y-%m-%d %H:%M:%S"),
+        "scenario_start":      scenario_start,
+        "scenario_end":        (scenario_start +offsets[-1]),
         "n_alerts":            n,
         "alert_ids":           "",
     }
@@ -298,7 +297,7 @@ def main():
     MISSING_CSV = "missing_observation_sequences.csv"
     EXISTING_OBS_CSV = "unique_rows_by_observations.csv"
     EXISTING_COUNT = 3
-    N_RANDOM = 53695
+    N_RANDOM = 0
     OUTPUT_DIR = ""
     SEED = None
 
