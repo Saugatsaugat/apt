@@ -172,7 +172,7 @@ def flatten_to_final_dataset(filtered_clustered_dataset):
         "alert_id", "alert_type", "timestamp", "src_ip", "src_port",
         "dest_ip", "dest_port", "infected_host", "stage",
     ])
-    final_df.to_csv(OUTPUT_FINAL_DATASET)  # keep default index, matching apt.csv's leading index column
+    final_df.to_csv(OUTPUT_FINAL_DATASET)  # keep default index, matching old_apt.csv's leading index column
 
     n_complete = sum(1 for c in filtered_clustered_dataset if sorted(c.keys())[-1] == FINAL_REAL_STAGE)
     n_incomplete = len(filtered_clustered_dataset) - n_complete
