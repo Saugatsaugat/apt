@@ -12,3 +12,4 @@ static/dataset
 backup/apt/dataset
 venv
 *processed_filtered_clusters.csv
+*.csv
