@@ -6,8 +6,8 @@ import time
 from pathlib import Path
 
 MISSING_CSV        = "missing_observation_sequences.csv"
-OUT_ALERTS_CSV     = "missing_elementary_alerts.csv"
-OUT_GT_CSV         = "missing_ground_truth.csv"
+OUT_ALERTS_CSV     = "missing_elementary_alerts1.csv"
+OUT_GT_CSV         = "missing_ground_truth1.csv"
 SEED               = 42
 ID_START           = 1
 SCENARIO_PREFIX    = "MISSING"
@@ -195,9 +195,16 @@ ALERT_FIELDS = [
 ]
 
 def unique_campus_ips(n):
-    base = int(ipaddress.IPv4Address("149.170.0.0"))
-    all_ips = [str(ipaddress.IPv4Address(base + i)) for i in range(1, 254 * 256 - 1)]
-    return random.sample(all_ips, n)
+    base = int(ipaddress.IPv4Address("149.0.0.0"))
+    return [
+        str(ipaddress.IPv4Address(base + random.randint(1, 2999)))
+        for _ in range(n)
+    ]
+
+# def unique_campus_ips(n):
+#     base = int(ipaddress.IPv4Address("149.0.0.0"))
+#     all_ips = [str(ipaddress.IPv4Address(base + i)) for i in range(1, 254 * 256 - 1)]
+#     return random.sample(all_ips, n)
 
 def generate(entries, out_alerts, out_gt, id_start):
     all_alerts  = []

@@ -343,7 +343,7 @@ if __name__ == "__main__":
     start_all = time.time()
     print("Data Generation Start at:", datetime.datetime.now())
 
-    scenario_config_path = FilePaths.FOLDER_PATH / current_folder_name / "new/data/apt_scenario_config.csv"
+    scenario_config_path = FilePaths.FOLDER_PATH / current_folder_name / "planted/data/apt_scenario_config.csv"
 
     if not scenario_config_path.exists():
         scenario_config_path.parent.mkdir(parents=True, exist_ok=True)

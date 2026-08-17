@@ -4,7 +4,7 @@ import time
 from collections import defaultdict, deque
 import gc
 
-INPUT_FILE = "missing_elementary_alerts.csv"
+INPUT_FILE = "dataset.csv"
 
 OUTPUT_CLUSTERED             = "clustered_dataset.csv"
 PROCESSED_FILTERED_CLUSTER   = "processed_filtered_cluster.csv"
