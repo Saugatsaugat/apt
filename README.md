@@ -75,7 +75,6 @@ Raw APT Log Data
 **Saugat Thapa Chhetri** 
 
 - 🔗 [LinkedIn](https://linkedin.com/in/saugatsaugat)
-- 🐙 [GitHub](https://github.com/saugatsaugat)
 - 📧 saugat.thapa.dev@gmail.com
 
 ---
